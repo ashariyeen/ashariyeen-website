@@ -507,3 +507,123 @@ alter table public.registration_requests drop constraint if exists reg_len;
 alter table public.registration_requests add constraint reg_len check (length(coalesce(notes,'')) < 2000 and length(guardian_name) < 200 and jsonb_array_length(children) <= 15) not valid;
 alter table public.messages drop constraint if exists msg_len;
 alter table public.messages add constraint msg_len check (length(name) < 200 and length(phone) < 40) not valid;
+
+
+-- =====================================================================
+-- 12) المرحلة الثانية: الأخبار والأنشطة + الدخول بالهاتف + إشعارات المتبرعين
+-- =====================================================================
+
+-- ---------- الأخبار والأنشطة ----------
+create table if not exists public.news (
+  id         uuid primary key default gen_random_uuid(),
+  title      text not null,
+  body       text,
+  image_path text,
+  news_date  date not null default current_date,
+  published  boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table public.news enable row level security;
+drop policy if exists "news_public_read" on public.news;
+drop policy if exists "news_admin_all" on public.news;
+create policy "news_public_read" on public.news for select using (published or public.is_admin());
+create policy "news_admin_all" on public.news for all using (public.is_admin()) with check (public.is_admin());
+grant select on public.news to anon;
+grant select, insert, update, delete on public.news to authenticated;
+
+-- مخزن عام لصور الأخبار (الصور تُعرض للجميع، ولا يرفعها أو يحذفها إلا المدير)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('news-images', 'news-images', true, 3145728, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "news_img_admin_insert" on storage.objects;
+drop policy if exists "news_img_admin_delete" on storage.objects;
+drop policy if exists "news_img_admin_update" on storage.objects;
+create policy "news_img_admin_insert" on storage.objects for insert to authenticated with check (bucket_id = 'news-images' and public.is_admin());
+create policy "news_img_admin_update" on storage.objects for update to authenticated using (bucket_id = 'news-images' and public.is_admin());
+create policy "news_img_admin_delete" on storage.objects for delete to authenticated using (bucket_id = 'news-images' and public.is_admin());
+
+-- ---------- ربط ملف الأسرة ببريد أو رقم هاتف ----------
+create or replace function public.admin_find_user(p_email text) returns uuid
+language plpgsql stable security definer set search_path = public as $$
+declare r uuid; d text;
+begin
+  if not public.is_admin() then raise exception 'not allowed'; end if;
+  if position('@' in p_email) > 0 then
+    select id into r from auth.users where lower(email) = lower(trim(p_email));
+  else
+    d := regexp_replace(p_email, '\D', '', 'g');
+    if d like '0%' then d := '249' || substr(d, 2); end if;
+    select id into r from auth.users where regexp_replace(coalesce(phone,''), '\D', '', 'g') = d;
+  end if;
+  return r;
+end $$;
+
+-- عند الدخول بالهاتف: يُربط بالتبرعات المسجلة بالرقم نفسه (بصيغة 09… أو +249…)
+create or replace function public.claim_my_donations() returns int
+language plpgsql security definer set search_path = public as $$
+declare p text; m text; n int;
+begin
+  select regexp_replace(coalesce(phone,''), '\D', '', 'g'), lower(email) into p, m from auth.users where id = auth.uid();
+  if coalesce(p,'') = '' and m is null then return 0; end if;
+  update public.donations set donor_id = auth.uid()
+   where donor_id is null
+     and ((m is not null and lower(email) = m)
+       or (p <> '' and (regexp_replace(phone, '\D', '', 'g') = p
+                        or '249' || substr(regexp_replace(phone, '\D', '', 'g'), 2) = p)));
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- ---------- إشعار المتبرع بالبريد عند استلام تبرعه وعند صرفه ----------
+-- يحتاج مفتاح Resend محفوظاً في الخزنة باسم resend_api_key (انظر التعليمات)
+create extension if not exists pg_net;
+
+create or replace function public.notify_donor() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  to_email text; key text; camp text; uses text; subj text; head text; msg text; html text;
+begin
+  if new.status = old.status or new.status not in ('confirmed','spent') then return new; end if;
+  to_email := coalesce(nullif(new.email,''), (select email from auth.users where id = new.donor_id));
+  if to_email is null then return new; end if;
+  select decrypted_secret into key from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
+  if key is null then return new; end if;
+  select title into camp from public.campaigns where id = new.campaign_id;
+
+  if new.status = 'confirmed' then
+    subj := 'استلمنا تبرعك — جزاك الله خيراً';
+    head := 'وصل تبرعك إلى المنظمة';
+    msg  := 'نشكرك على تبرعك بمبلغ <b>' || to_char(new.amount, 'FM999,999,999') || ' ج.س</b> لـ«' || coalesce(camp, 'المنظمة') ||
+            '». تأكدنا من استلامه، وسنخبرك حين يُصرف وأين.';
+  else
+    select string_agg('<li>' || replace(replace(note, '<', '&lt;'), '>', '&gt;') || ' — ' || to_char(amount, 'FM999,999,999') || ' ج.س</li>', '' order by spent_on)
+      into uses from public.donation_uses where donation_id = new.id;
+    subj := 'صُرف تبرعك — هذا أثره';
+    head := 'وصل تبرعك إلى مستحقيه';
+    msg  := 'تبرعك بمبلغ <b>' || to_char(new.amount, 'FM999,999,999') || ' ج.س</b> لـ«' || coalesce(camp, 'المنظمة') || '» صُرف كالتالي:' ||
+            coalesce('<ul>' || uses || '</ul>', '<p>تفاصيل الصرف متاحة في حسابك على الموقع.</p>');
+  end if;
+
+  html := '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:540px;margin:auto;padding:24px;color:#1d2614">' ||
+          '<h2 style="color:#2e4714;margin:0 0 4px">منظمة الأشعريين للتكافل وكفالة الأيتام</h2>' ||
+          '<h3 style="color:#557a2a;margin:0 0 16px">' || head || '</h3>' ||
+          '<p>السلام عليكم ورحمة الله،</p><p>' || msg || '</p>' ||
+          '<p style="color:#5b6450;font-size:13px">الرقم المرجعي: ' || coalesce(new.ref, '') || '</p>' ||
+          '<p style="margin:22px 0"><a href="https://ashariyeen.com/#portal" style="background:#557a2a;color:#fff;padding:11px 24px;border-radius:8px;text-decoration:none;font-weight:bold">عرض تبرعاتي في حسابي</a></p>' ||
+          '<p style="color:#5b6450;font-size:13px">«أنا وكافل اليتيم كهاتين في الجنة»<br>ashariyeen.com</p></div>';
+
+  begin
+    perform net.http_post(
+      url := 'https://api.resend.com/emails',
+      headers := jsonb_build_object('Authorization', 'Bearer ' || key, 'Content-Type', 'application/json'),
+      body := jsonb_build_object('from', 'منظمة الأشعريين <info@ashariyeen.com>', 'to', jsonb_build_array(to_email),
+                                 'subject', subj, 'html', html, 'reply_to', 'info@ashariyeen.com'));
+  exception when others then
+    raise warning 'notify_donor failed: %', sqlerrm;   -- لا يمنع حفظ التبرع إن فشل الإرسال
+  end;
+  return new;
+end $$;
+
+drop trigger if exists donation_status_email on public.donations;
+create trigger donation_status_email after update of status on public.donations
+  for each row execute function public.notify_donor();
