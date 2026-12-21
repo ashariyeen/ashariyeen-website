@@ -490,6 +490,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.dncamps{margin-top:14px}.dncamps h3{margin:0 0 4px}
+.dncamps .cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.dncamps .ci{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:var(--card)}
+.dncamps .ci .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.dncamps .ci b{font-size:15.5px;line-height:1.45}
+.dncamps .ci small{color:var(--mute);font-size:13px}.dncamps .ci .bar{height:6px}
+.dncamps .ci .btn{min-height:38px;font-size:15px}
+.dncamps .k{flex:none;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--gl);color:var(--g)}.dncamps .k.u{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+</style>
 <section id="portal"><div class="wrap">
  <h2 data-c="portal_title">حسابي</h2>
  <p data-c="portal_text" class="lead">للمتبرع: تابع كل جنيه تبرعت به وأين صُرف. وللأسرة المكفولة: تابع الكفالة ومواعيد الصرف والتوزيع وخدمات الصيدلية.</p>
@@ -780,7 +789,7 @@ const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_bla
 let showAllU=false,showAllP=false;
 const lim=all=>all?99:3;
 const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
-const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}% مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · ${ar(p)}%</span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
+const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}% مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
 renderUrgent();
 
 /* المشاريع المفتوحة */
@@ -792,7 +801,7 @@ let projects=[
  {id:'kafala',chip:'دائم',t:'اكفل يتيماً',d:'كفالة شهرية لطفل ينتظر كافلاً في قائمة الانتظار.',unit:'كفالة شهر',price:30000,goal:21600000,got:12000000},
  {id:'waqf',chip:'صدقة جارية',t:'تطوير الوقف',d:'تطوير وقف المنظمة ليصبح دخلاً دائماً للكفالات.',unit:'السهم',price:100000,goal:150000000,got:27000000}
 ];
-const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · ${ar(r)}%</span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
+const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · <bdi dir="ltr">${ar(r)}%</bdi></span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
 renderProjects();
 $('urgentMore').onclick=()=>{showAllU=!showAllU;renderUrgent()};$('projMore').onclick=()=>{showAllP=!showAllP;renderProjects();if(!showAllP)$('projects').scrollIntoView()};
 
@@ -985,7 +994,7 @@ const renderDonor=()=>{const tot=donor.gifts.reduce((s,g)=>s+g.a,0),spent=donor.
  const by={};donor.gifts.forEach(g=>{const k=g.to.split(' — ')[0];by[k]=(by[k]||0)+g.a});
  $('donorDash').innerHTML=`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.user}</svg></span><div class="who"><b>مرحباً، ${esc(donor.name)}</b><small>حساب تجريبي ببيانات توضيحية</small></div><button class="btn ghost" id="donorOut">تسجيل الخروج</button></div>
  <div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(spent)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-spent)}</strong><span>محجوز لمشاريع قادمة</span></div><div class="card"><strong>${ar(7)}</strong><span>أيتام وصلهم أثر تبرعك</span></div></div>
- <div class="dcols"><div class="card"><h3>أين ذهبت أموالك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=Math.round(v/tot*100);return `<div class="r"><span>${esc(k)}</span><b>${ar(p)}%</b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
+ <div class="dcols"><div class="card"><h3>أين ذهبت أموالك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=Math.round(v/tot*100);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل الصرف</h3><div class="feed">${donor.gifts.map(g=>`<div class="it"><span class="badge ${g.st==='مصروف'?'':'wait'}">${esc(g.st)}</span><b>${esc(g.to)} · ${sdg(g.a)}</b><span>${esc(g.use)}</span><span>${esc(g.date)}</span></div>`).join('')}</div></div></div>
  <div class="card" style="margin-top:20px"><h3>تقارير دورية</h3><div class="scroll"><table class="stack"><thead><tr><th>التقرير</th><th>الفترة</th><th>المحتوى</th></tr></thead><tbody>
  <tr><td>تقرير الربع الرابع</td><td>أكتوبر – ديسمبر 2026</td><td>الكفالات المصروفة وحالات العلاج وأرقام الصيدلية</td></tr>
@@ -1114,9 +1123,18 @@ const loadLive=async()=>{if(!sb)return;try{
  const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
  urgent=c.data.filter(x=>x.kind==='urgent'&&+x.goal).map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal,got:tot[x.id]||0}));
  projects=c.data.filter(x=>['project','waqf'].includes(x.kind)&&+x.goal).map(x=>({id:x.id,chip:x.chip||'',t:x.title,d:x.description||'',unit:x.unit||'',price:+x.unit_price||0,goal:+x.goal,got:tot[x.id]||0}));
- renderUrgent();renderProjects();renderTargets(c.data);renderAbout();
+ renderUrgent();renderProjects();renderTargets(c.data);renderAbout();renderDnCamps();
 }catch(err){console.warn('تعذر تحميل البيانات من قاعدة البيانات، تُعرض البيانات المدمجة.',err)}};
 
+
+/* قائمة الحالات والمشاريع داخل حساب المتبرع */
+const renderDnCamps=()=>{const box=$('dnCamps');if(!box)return;
+ const list=[...(C.urgent_hidden==='on'?[]:urgent.map(x=>({...x,k:'u',kl:'عاجل'}))),...projects.map(x=>({...x,k:'p',kl:x.chip||'مشروع'}))];
+ box.innerHTML=`<div class="card dncamps"><h3>تبرّع لحالة أو مشروع</h3><p class="note" style="margin:0">اختر من القائمة، وسيُسجَّل التبرع في حسابك مباشرة.</p>
+ <div class="cl">${list.map(x=>{const p=pct(x.got,x.goal);return `<div class="ci"><div class="t"><b>${esc(x.t)}</b><span class="k ${x.k}">${esc(x.kl)}</span></div>
+  <div class="bar"><i style="width:${p}%"></i></div><small>${sdg(x.got)} من ${sdg(x.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></small>
+  <button class="btn ${x.k==='u'?'':'gold'}" type="button" data-donate="${esc(x.id)}">تبرّع</button></div>`}).join('')}
+  <div class="ci"><div class="t"><b>حيث الحاجة أشد</b><span class="k">عام</span></div><small>تضعه المنظمة في أكثر الأبواب حاجة وقت التبرع.</small><button class="btn ghost" type="button" data-donate="general">تبرّع</button></div></div></div>`};
 const uLabel=u=>u.email||(u.phone?'+'+String(u.phone).replace(/^\+/,''):'');
 const ubar=(t,sub,ic)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div><button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>`;
 const renderDonorLive=(user,gifts)=>{const g=gifts.filter(x=>x.status!=='cancelled');
@@ -1125,9 +1143,9 @@ const renderDonorLive=(user,gifts)=>{const g=gifts.filter(x=>x.status!=='cancell
  const by={};g.forEach(x=>{const k=names[x.campaign_id]||x.campaign_id;by[k]=(by[k]||0)+ +x.amount});
  $('donorDash').innerHTML=`${ubar('مرحباً بك',esc(uLabel(user)),'user')}
  ${g.length?`<div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(got)}</strong><span>استلمته المنظمة</span></div><div class="card"><strong>${sdg(used)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-got)}</strong><span>بانتظار الاستلام</span></div></div>
- <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b>${ar(p)}%</b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
+ <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل تبرعاتك وصرفها</h3><div class="feed">${gifts.map(x=>{const [l,c]=x.status==='pledged'&&x.receipt_at?['إشعارك قيد المراجعة','wait']:stLabel[x.status]||[x.status,'wait'];return `<div class="it"><span class="badge ${c}">${esc(l)}</span><b>${esc(names[x.campaign_id]||x.campaign_id)} · ${sdg(x.amount)}</b>${(x.donation_uses||[]).map(u=>`<span>${esc(u.note)} (${sdg(u.amount)} · ${fmtD(u.spent_on)})</span>`).join('')}<span>${fmtD(x.created_at)} · الرقم المرجعي ${esc(x.ref||'')}${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</span>${x.status==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" style="justify-self:start;margin-top:4px" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">أرسل إشعار الدفع</button>`:''}</div>`}).join('')}</div></div></div>`
- :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}`};
+ :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}<div id="dnCamps"></div>`;renderDnCamps()};
 
 const renderFamilyLive=(f)=>{const today=new Date().toISOString().slice(0,10);const ev=(f.family_events||[]).slice().sort((a,b)=>a.event_date<b.event_date?-1:1);
  const up=ev.filter(x=>!x.done&&x.event_date>=today),past=ev.filter(x=>x.done||x.event_date<today).reverse();
@@ -1143,6 +1161,7 @@ const renderFamilyLive=(f)=>{const today=new Date().toISOString().slice(0,10);co
   ok.textContent=error?'تعذر إرسال الطلب، حاول مرة أخرى.':'وصل طلبكم إلى لجنة الحالات العلاجية، وسيُطلب منكم التقرير الطبي.';if(!error)e.target.reset()})};
 
 const loadAccount=async user=>{
+ if(user.email&&!$('dEmail').value)$('dEmail').value=user.email;
  await sb.rpc('claim_my_donations');
  const [d,f]=await Promise.all([
   sb.from('donations').select('id,ref,amount,status,method,phone,txn_no,receipt_at,campaign_id,created_at,donation_uses(amount,note,spent_on)').order('created_at',{ascending:false}),

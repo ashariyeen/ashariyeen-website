@@ -136,7 +136,7 @@ const SB_URL='https://gqhiwgutbkbmfmpblvfi.supabase.co',SB_KEY='sb_publishable_t
 const REM=()=>{try{return localStorage.getItem('admRemember')!=='0'}catch(_){return true}};
 const authStore={getItem:k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(_){return null}},
  setItem:(k,v)=>{try{(REM()?localStorage:sessionStorage).setItem(k,v)}catch(_){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(_){}}};
-let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:authStore,persistSession:true,autoRefreshToken:true}})}catch(e){console.warn(e)}
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:authStore,storageKey:'ash-admin-auth',persistSession:true,autoRefreshToken:true}})}catch(e){console.warn(e)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>Number(n||0).toLocaleString('en-US');
