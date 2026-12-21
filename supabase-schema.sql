@@ -404,3 +404,65 @@ from (values
  ('join_text', '"إن كنت عاملاً أو موظفاً، يمكنك المشاركة بمبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاق القائم مع اتحاد العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً."'::jsonb, '"على هذه السُّنّة قامت المنظمة: مبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاقات القائمة مع اتحادات ونقابات العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً."'::jsonb)
 ) as v(key, ov, nv)
 where c.key = v.key and c.value = v.ov;
+
+-- =====================================================================
+-- 9) صلاحيات الجداول (مشاريع Supabase الجديدة لا تمنحها تلقائياً)
+--    قواعد الحماية RLS تبقى هي التي تحدد من يرى ماذا.
+-- =====================================================================
+grant usage on schema public to anon, authenticated;
+grant select on public.campaigns, public.site_content, public.site_stats to anon;
+grant insert on public.registration_requests, public.messages to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on function public.campaign_totals(), public.create_pledge(text, numeric, text, text, text, text) to anon, authenticated;
+grant execute on function public.claim_my_donations(), public.is_admin(), public.my_role(), public.admin_users(), public.admin_find_user(text) to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+
+-- حذف جمعية الشارقة وهيئة الإغاثة من قائمة الشركاء (يمكن إضافة الشركاء من لوحة التحكم)
+update public.site_content
+set value = (select coalesce(jsonb_agg(x), '[]'::jsonb) from jsonb_array_elements(value) x
+             where x->>'t' not like '%الشارقة%' and x->>'t' not like '%الإغاثة%'),
+    updated_at = now()
+where key = 'partners';
+
+update public.site_content set value = '"اتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري، وجهات داعمة تشاركنا رعاية الأيتام."'::jsonb, updated_at = now()
+where key = 'partners_text' and value = '"جهات خيرية داخل السودان وخارجه، واتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري."'::jsonb;
+
+-- أيقونات للمسيرة (إن لم تُعدَّل من لوحة التحكم)
+update public.site_content set value = '[{"i": "sprout", "y": "١٩٩٤م", "t": "البداية في مدينة عطبرة بكفالة ٣٠ يتيماً من العاملين في إدارة الكهرباء والمياه."}, {"i": "shirt", "y": "٢٠١٠م", "t": "مشروع كساء العيد العاشر للأيتام (١٤٣١هـ)."}, {"i": "handshake", "y": "٢٠١٤م", "t": "مشروع كساء الأيتام (١٤٣٥هـ)، واتساع الشراكات داخل السودان وخارجه."}, {"i": "map", "y": "اليوم", "t": "مكاتب في ولايات نهر النيل والخرطوم وشمال دارفور والنيل الأبيض."}]'::jsonb, updated_at = now()
+where key = 'journey' and not (value::text like '%"i"%');
+
+-- =====================================================================
+-- 10) نموذج تسجيل الأسرة المفصّل + حفظ المستندات
+-- =====================================================================
+alter table public.registration_requests
+  add column if not exists deceased_name   text,
+  add column if not exists death_date      date,
+  add column if not exists death_cert_path text,
+  add column if not exists children        jsonb not null default '[]'::jsonb;
+
+alter table public.families
+  add column if not exists deceased_name text,
+  add column if not exists death_date    date,
+  add column if not exists children      jsonb not null default '[]'::jsonb,
+  add column if not exists request_id    uuid;
+
+-- مخزن خاص للمستندات (غير عام): حد الملف 5 ميغابايت، صور أو PDF فقط
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('family-docs', 'family-docs', false, 5242880,
+        array['image/jpeg','image/png','image/webp','image/heic','application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+-- أي زائر يرفع مستنداً، ولا يقرأ المستندات ولا يعدّلها إلا الإدارة
+drop policy if exists "family_docs_upload" on storage.objects;
+drop policy if exists "family_docs_admin_read" on storage.objects;
+drop policy if exists "family_docs_admin_delete" on storage.objects;
+create policy "family_docs_upload" on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'family-docs');
+create policy "family_docs_admin_read" on storage.objects for select to authenticated
+  using (bucket_id = 'family-docs' and public.is_admin());
+create policy "family_docs_admin_delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'family-docs' and public.is_admin());
+
+grant insert on public.registration_requests to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
