@@ -1,0 +1,12 @@
+# روابط قصيرة للحملات (تعمل على Cloudflare Pages)
+/c/:id      /campaign.html?c=:id   302
+/ramadan    /campaign.html?c=ramadan 302
+/kafala     /campaign.html?c=kafala  302
+/eid        /campaign.html?c=eid     302
+/adha       /campaign.html?c=adha    302
+/school     /campaign.html?c=school  302
+/waqf       /campaign.html?c=waqf    302
+/pharmacy   /campaign.html?c=pharmacy 302
+/news       /news.html             302
+/family     /family.html           302
+/transparency /transparency.html   302

@@ -180,7 +180,7 @@ nav .mOnly{display:none}
  </form>
 </div>
 <div class="wrap stats" id="statsBar" aria-label="أرقام المنظمة"></div>
-<p class="wrap note" data-c="stats_note" style="color:#a9b79a;padding-bottom:10px;margin:0">أرقام توضيحية، تُحدَّث من لوحة التحكم.</p>
+<p class="wrap note" style="color:#a9b79a;padding-bottom:10px;margin:0;display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between"><span data-c="stats_note">أرقام توضيحية، تُحدَّث من لوحة التحكم.</span><a href="transparency.html" style="color:#e2a227;font-weight:700;text-decoration:none">تقرير الشفافية: أين تذهب تبرعاتكم ←</a></p>
 </section>
 
 <style>
@@ -637,7 +637,7 @@ footer .wrap{padding-inline-end:84px}
   <ul class="fcontact" id="fContact"></ul>
   <div class="fside"><div class="soc" id="socList"></div><button class="btn gold" type="button" data-msg="استفسار">أرسل لنا رسالة</button></div>
  </div>
- <div class="fbar"><span><span data-c="footer_copy">© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ 1994م / 1414هـ</span> · <a href="privacy.html">سياسة الخصوصية</a></span><span data-c="footer_quote">«أنا وكافل اليتيم كهاتين في الجنة»</span><a class="credit" href="https://www.alrubactcb.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 6.5 14 15 5.5a2.1 2.1 0 0 1 3 3L9.5 17z"/><path d="m13.5 7 3 3"/><path d="M5 19h4.5"/><path class="ink" d="M18.5 16.5c0 1.1-.7 2-1.5 2s-1.5-.9-1.5-2 1.5-3 1.5-3 1.5 1.9 1.5 3z"/></svg><span>صُمّم الموقع بواسطة <b>مركز الرُبى</b> · <bdi dir="ltr">www.alrubactcb.com</bdi></span></a></div>
+ <div class="fbar"><span><span data-c="footer_copy">© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ 1994م / 1414هـ</span> · <a href="transparency.html">تقرير الشفافية</a> · <a href="privacy.html">سياسة الخصوصية</a></span><span data-c="footer_quote">«أنا وكافل اليتيم كهاتين في الجنة»</span><a class="credit" href="https://www.alrubactcb.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 6.5 14 15 5.5a2.1 2.1 0 0 1 3 3L9.5 17z"/><path d="m13.5 7 3 3"/><path d="M5 19h4.5"/><path class="ink" d="M18.5 16.5c0 1.1-.7 2-1.5 2s-1.5-.9-1.5-2 1.5-3 1.5-3 1.5 1.9 1.5 3z"/></svg><span>صُمّم الموقع بواسطة <b>مركز الرُبى</b> · <bdi dir="ltr">www.alrubactcb.com</bdi></span></a></div>
 </div></footer>
 
 <style>
@@ -712,6 +712,12 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 .rcpt .rok{margin-top:10px;font-weight:700;color:var(--g)}.rcpt .rok.bad{color:var(--red)}
 .rcpt.done{border-style:solid}
 @media(max-width:560px){.rcpt .r2{grid-template-columns:1fr}}
+</style>
+<style>
+.bankbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bankbox>div{flex:1 1 240px}
+.acc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px dashed var(--g);border-radius:10px;padding:8px 10px;margin:8px 0}.acc span{font-size:13px;color:var(--mute)}.acc b{font-size:20px;letter-spacing:1px}
+.cpy{border:1px solid var(--g);background:var(--g);color:#fff;border-radius:8px;padding:4px 12px;font:700 13px Tajawal,sans-serif;cursor:pointer;margin-inline-start:auto}.cpy.light{background:#fff;color:var(--g);margin:6px 0 0}
+.qr{margin:0;text-align:center}.qr img{width:130px;height:130px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}.qr figcaption{font-size:12px;color:var(--mute)}
 </style>
 <dialog id="msgDlg" aria-labelledby="mTitle"><form class="dl" id="msgForm" method="dialog">
  <h3 id="mTitle">أرسل لنا رسالة <button class="x" type="button" id="mClose" aria-label="إغلاق">×</button></h3>
@@ -854,7 +860,7 @@ const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
 /* مشاركة على واتساب */
 const WA_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.6.8"/></svg>';
 const siteUrl=()=>(C.website||location.origin).replace(/\/$/,'');
-const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.slice(0,180)+(d.length>180?'…':'')+'\n':''}${q.startsWith('n=')?'اقرأ الخبر':'ساهم معنا'}: ${siteUrl()}/${q.startsWith('n=')?'news.html?id='+q.slice(2):'?'+q}`);
+const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.slice(0,180)+(d.length>180?'…':'')+'\n':''}${q.startsWith('n=')?'اقرأ الخبر':'ساهم معنا'}: ${siteUrl()}/${q.startsWith('n=')?'news.html?id='+q.slice(2):q.startsWith('c=')?'c/'+q.slice(2):'?'+q}`);
 const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_blank" rel="noopener" aria-label="شارك على واتساب" title="شارك على واتساب">${WA_IC}</a>`;
 
 let showAllU=false,showAllP=false;
@@ -901,7 +907,7 @@ const payText={
  deduct:'سيتواصل معك مندوب المنظمة لاستكمال نموذج الاستقطاع عبر جهة عملك واتحاد العمال.'
 };
 const setPay=()=>{const v=document.querySelector('input[name=pm]:checked').value;
- payText.bank=`حوّل المبلغ إلى حساب المنظمة${C.bank_name?' في '+esc(C.bank_name):''}: <b>رقم الحساب: <span dir="ltr">${esc(C.bank_account||'')}</span></b>${C.bank_holder?' باسم '+esc(C.bank_holder):''}. بعد تأكيد التبرع يظهر لك رقم مرجعي، اكتبه في خانة الملاحظات عند التحويل.`;
+ payText.bank=`<div class="bankbox"><div>حوّل المبلغ إلى حساب المنظمة${C.bank_name?' في '+esc(C.bank_name):''}${C.bank_holder?' باسم '+esc(C.bank_holder):''}:<div class="acc"><span>رقم الحساب</span><b dir="ltr">${esc(C.bank_account||'')}</b><button class="cpy" type="button" data-copy="${esc(C.bank_account||'')}">نسخ</button></div><span class="note">بعد تأكيد التبرع يظهر لك رقم مرجعي، اكتبه في خانة الملاحظات عند التحويل.</span></div>${C.bank_qr?`<figure class="qr"><img src="${SB_URL}/storage/v1/object/public/news-images/${encodeURI(C.bank_qr)}" alt="رمز QR للتحويل عبر بنكك"><figcaption>امسح الرمز من تطبيق بنكك</figcaption></figure>`:''}</div>`;
  $('payInfo').innerHTML=payText[v]};
 document.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change',setPay));
 
@@ -951,6 +957,7 @@ $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  btn.disabled=false;
  if(error){console.warn(error);return msg(/limit|حد/i.test(error.message||'')?'سُجّلت تبرعات كثيرة بهذا الرقم اليوم. إن كنت تريد تبرعاً آخر، فتواصل معنا مباشرة.':'تعذر تسجيل التبرع الآن. حاول مرة أخرى بعد قليل أو تواصل معنا.')}
  msg(`جزاك الله خيراً. سُجّل تعهدك بمبلغ ${sdg(a)} لـ«${t}». رقمك المرجعي: ${data}. ${pm==='bank'?'اكتب هذا الرقم في خانة الملاحظات عند التحويل.':'يظهر التبرع في حسابك بعد أن تؤكد المنظمة استلامه.'}`);
+ $('donOk').insertAdjacentHTML('beforeend',` <button class="cpy light" type="button" data-copy="${esc(data)}">نسخ الرقم المرجعي</button>`);
  if($('dRem').checked){const em=$('dEmail').value.trim();if(em){let uid=null;try{uid=(await sb.auth.getUser()).data?.user?.id||null}catch(_){}
    const {error:re}=await sb.from('reminders').insert({user_id:uid,name:$('dName').value.trim()||null,email:em.toLowerCase(),whatsapp:ph,campaign_id:$('dProj').value||null,amount:a,day_of_month:Math.min(new Date().getDate(),28)});
    if(!re)$('donOk').insertAdjacentText('beforeend',` سنذكّرك بهذا التبرع يوم ${Math.min(new Date().getDate(),28)} من كل شهر.`)}}
@@ -1116,7 +1123,7 @@ const loadNews=async()=>{if(!sb)return;const r=await sb.from('news').select('id,
 /* روابط المشاركة: ?c=معرّف الحالة يفتح نافذة التبرع، و?n=معرّف الخبر يفتح الخبر */
 const deepLink=()=>{const q=new URLSearchParams(location.search);const c=q.get('c'),n=q.get('n');
  if(n){location.replace('news.html?id='+encodeURIComponent(n));return}
- else if(c&&names[c]){const a=document.createElement('a');a.dataset.donate=c;document.body.append(a);a.click();a.remove()}};
+ else if(c&&names[c]){const a=document.createElement('a');a.dataset.donate=c;const am=+q.get('a');if(am>0)a.dataset.amt=am;document.body.append(a);a.click();a.remove();history.replaceState(null,'',location.pathname)}};
 
 /* الدخول بالبريد أو برقم الهاتف */
 const FM={dn:'donorForm',fm:'familyForm'};
@@ -1206,6 +1213,15 @@ $('fabTop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(p
 addEventListener('scroll',()=>$('fabTop').classList.toggle('on',scrollY>700),{passive:true});
 const setWa=()=>{const d=String(C.contact_phone||'').replace(/\D/g,'').replace(/^0/,'249');$('fabWa').hidden=!d;if(d)$('fabWa').href=`https://wa.me/${d}?text=${encodeURIComponent('السلام عليكم، أتواصل معكم من موقع منظمة الأشعريين.')}`};
 setWa();
+/* أزرار النسخ */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy,t=b.textContent;
+ try{await navigator.clipboard.writeText(v)}catch(_){const x=document.createElement('textarea');x.value=v;document.body.append(x);x.select();try{document.execCommand('copy')}catch(__){}x.remove()}
+ b.textContent='✓ نُسخ';setTimeout(()=>b.textContent=t,1600)});
+/* الأرقام الحية في الواجهة (تُفعَّل من لوحة التحكم) */
+const loadLiveStats=async()=>{if(!sb||C.stats_live!=='on')return;const {data:d,error}=await sb.rpc('public_impact');if(error||!d)return;
+ const st=[['child',`${ar(d.orphans)}`,'يتيماً مكفولاً الآن'],['home',`${ar(d.families)}`,'أسرة تتلقى كفالة شهرية'],['hand',sdg(d.received),'جُمعت لصالح الأيتام'],['heart',`${ar(d.donors)}`,'متبرعاً وثقوا بنا']];
+ $('statsBar').innerHTML=st.map(([i,v,l])=>`<div><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]||I.heart}</svg></span><div><strong>${v}</strong><span>${l}</span></div></div>`).join('');
+ const n=document.querySelector('[data-c="stats_note"]');if(n)n.textContent='أرقام حقيقية تُحدَّث تلقائياً من سجلات المنظمة.'};
 /* ===== البيانات الحية من Supabase ===== */
 function sendLink(email,out){out.style.display='block';
  if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
@@ -1292,7 +1308,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-demo-out]'))re
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-out]'))return;state.donor=state.family=false;if(sb)await sb.auth.signOut();show(state.tab)});
 
 if(sb){
- Promise.allSettled([loadLive(),loadNews()]).then(deepLink);
+ Promise.allSettled([loadLive(),loadNews()]).then(()=>{deepLink();loadLiveStats()});
  sb.auth.onAuthStateChange((ev,session)=>{if(session?.user&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')){setTimeout(()=>loadAccount(session.user).catch(err=>console.warn(err)),0);if(ev==='SIGNED_IN')justIn=true}});
 }
 show('donor');
