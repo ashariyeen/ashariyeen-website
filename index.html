@@ -55,7 +55,7 @@ section p,section li,.need span,footer p{text-align:justify;text-justify:inter-w
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:12px;min-height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px/1.35 "Noto Kufi Arabic",sans-serif;color:var(--g)}
-.brand img{width:46px;height:49px}.brand small{font-size:13px;font-weight:600}
+.brand img{width:46px;height:49px;flex:none}.bt{display:grid;line-height:1.3;white-space:nowrap}.bt b{font-size:17px;font-weight:700}.bt small{font-size:12.5px;font-weight:600;color:#6d8a45;letter-spacing:.1px}
 nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
 nav>a,.ddBtn{text-decoration:none;padding:9px 11px;border-radius:9px;font:500 16px Tajawal,sans-serif;white-space:nowrap;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;position:relative}
 nav>a:hover,.ddBtn:hover,.dd.open .ddBtn{background:var(--gl)}
@@ -83,10 +83,10 @@ nav .mOnly{display:none}
  .ddMenu{position:static;width:auto;box-shadow:none;border:0;background:var(--gl);margin:2px 0 6px}
  #menuBtn{display:block;margin-inline-start:auto}.acct{display:none!important}
 }
-@media(max-width:480px){.brand{font-size:14px}.brand img{width:40px;height:43px}.hacts .btn.gold{padding:0 14px}}
+@media(max-width:480px){.brand{gap:8px}.bt b{font-size:15px}.bt small{font-size:11px}.brand img{width:38px;height:41px}.hacts .btn.gold{padding:0 14px}}
 </style>
 <header><div class="wrap">
- <a class="brand" href="#top"><img src="logo.png" alt="">منظمة الأشعريين<br><small>للتكافل وكفالة الأيتام</small></a>
+ <a class="brand" href="#top"><img src="logo.png" alt=""><span class="bt"><b>منظمة الأشعريين</b><small>للتكافل وكفالة الأيتام</small></span></a>
  <nav id="nav" aria-label="القائمة الرئيسية">
   <a href="#about">عن المنظمة</a>
   <a href="#programs">برامجنا</a>
@@ -433,20 +433,23 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 #news .nhead{display:flex;align-items:end;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-bottom:12px}
 #news .nhead h2{margin:0;font-size:clamp(22px,2.6vw,28px)}#news .nhead p{margin:2px 0 0;font-size:14.5px;color:var(--mute);text-align:start!important}
 #news .nall{font-weight:700;color:var(--g);text-decoration:none;white-space:nowrap}#news .nall:hover{text-decoration:underline}
-.film{position:relative;background:#1c1c1c;border-radius:8px;padding:20px 44px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.film{position:relative;background:#1c1c1c;border-radius:8px;padding:17px 44px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .film::before,.film::after{content:"";position:absolute;inset-inline:10px;height:8px;border-radius:2px;
- background:repeating-linear-gradient(to left,#f3f1ea 0 10px,transparent 10px 22px)}
-.film::before{top:6px}.film::after{bottom:6px}
-.frames{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px)/4);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+ background:repeating-linear-gradient(to left,#f3f1ea 0 10px,transparent 10px 22px);animation:holes 0.75s linear infinite}
+@keyframes holes{from{background-position:0 0}to{background-position:-22px 0}}
+.film.paused::before,.film.paused::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.film::before,.film::after{animation:none}}
+.film::before{top:5px}.film::after{bottom:5px}
+.frames{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px)/4);gap:10px;overflow-x:auto;scrollbar-width:none}
 .frames::-webkit-scrollbar{display:none}
-.frame{scroll-snap-align:start;background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#1d2614;min-width:0}
-.frame .fi{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#557a2a,#2e4714);display:grid;place-items:center;overflow:hidden}
+.frame{background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#1d2614;min-width:0}
+.frame .fi{position:relative;aspect-ratio:2.3/1;background:linear-gradient(135deg,#557a2a,#2e4714);display:grid;place-items:center;overflow:hidden}
 .frame .fi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .frame:hover .fi img{transform:scale(1.05)}
 .frame .fi svg{width:46px;height:46px;fill:none;stroke:#e2a227;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .frame .fi .tag{position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px}
-.frame .cap{padding:7px 10px 9px;display:grid;gap:2px}
-.frame .cap b{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.frame .cap{padding:6px 10px 7px;display:grid;gap:1px}
+.frame .cap b{font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .frame .cap small{font-size:11.5px;color:#6b7360}
 .frame:hover .cap b{color:#557a2a}
 .fnav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:#e2a227;color:#1d2614;font:800 16px/1 Tajawal;cursor:pointer;display:grid;place-items:center;z-index:2}
@@ -1086,13 +1089,25 @@ let news=[],showAllN=false;
 const nImg=p=>p?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:'';
 const NIC=t=>{t=String(t||'');const k=/كسو/.test(t)?'shirt':/أضاح|اضاح|رمضان|عيد/.test(t)?'moon':/مدرس|دراس|تعليم/.test(t)?'book':/صيدل|دواء|علاج/.test(t)?'pill':/كفال/.test(t)?'hand':'heart';return I[k]||I.heart};
 const newsUrl=n=>'news.html?id='+encodeURIComponent(n.id);
+const frameHtml=(n,dup)=>`<a class="frame" href="${newsUrl(n)}"${dup?' aria-hidden="true" tabindex="-1"':''}><span class="fi">${n.image_path?`<img src="${nImg(n.image_path)}" alt="" loading="lazy">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC(n.title)}</svg>`}${n.link&&srcOf(n.link)?`<span class="tag">${srcOf(n.link)}</span>`:''}</span>
+  <span class="cap"><b>${esc(n.title)}</b><small>${fmtD(n.news_date)}</small></span></a>`;
+/* حركة الشريط: يتحرك ببطء باستمرار، ويتوقف عند الوقوف عليه أو لمسه */
+let fRaf=0,fHold=false,fLast=0,fHalf=0,fPos=0;
+const fDir=()=>getComputedStyle($('newsGrid')).direction==='rtl'?-1:1;
+const fTick=t=>{const g=$('newsGrid');if(fLast&&!fHold&&fHalf){fPos+=(t-fLast)*0.03;if(fPos>=fHalf)fPos-=fHalf;g.scrollLeft=fDir()*fPos}fLast=t;fRaf=requestAnimationFrame(fTick)};
+const fStart=()=>{cancelAnimationFrame(fRaf);fLast=0;if(fHalf&&!matchMedia('(prefers-reduced-motion:reduce)').matches)fRaf=requestAnimationFrame(fTick)};
 const renderNews=()=>{const on=news.length>0;$('news').hidden=!on;$('navNews').hidden=!on;if(!on)return;
- $('newsGrid').innerHTML=news.slice(0,12).map(n=>`<a class="frame" href="${newsUrl(n)}"><span class="fi">${n.image_path?`<img src="${nImg(n.image_path)}" alt="" loading="lazy">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC(n.title)}</svg>`}${n.link&&srcOf(n.link)?`<span class="tag">${srcOf(n.link)}</span>`:''}</span>
-  <span class="cap"><b>${esc(n.title)}</b><small>${fmtD(n.news_date)}</small></span></a>`).join('');
- const g=$('newsGrid'),upd=()=>{const max=g.scrollWidth-g.clientWidth,x=Math.abs(g.scrollLeft);$('fPrev').disabled=x<4;$('fNext').disabled=x>=max-4;$('fPrev').hidden=$('fNext').hidden=max<4};
- g.onscroll=()=>requestAnimationFrame(upd);setTimeout(upd,50)};
-const fStep=d=>{const g=$('newsGrid'),w=(g.firstElementChild?.offsetWidth||200)+10;g.scrollBy({left:d*w,behavior:'smooth'})};
-$('fPrev').onclick=()=>fStep(1);$('fNext').onclick=()=>fStep(-1);
+ const list=news.slice(0,12),g=$('newsGrid');g.innerHTML=list.map(n=>frameHtml(n)).join('');
+ requestAnimationFrame(()=>{const fits=g.scrollWidth<=g.clientWidth+4;
+  if(!fits){g.insertAdjacentHTML('beforeend',list.map(n=>frameHtml(n,1)).join(''));fHalf=g.scrollWidth/2}else fHalf=0;
+  $('fPrev').hidden=$('fNext').hidden=fits;$('news').querySelector('.film').classList.toggle('paused',fits);fPos=0;g.scrollLeft=0;fStart()})};
+const fStep=d=>{const g=$('newsGrid'),w=(g.firstElementChild?.offsetWidth||200)+10;fPos=Math.max(0,fPos+d*w);if(fHalf&&fPos>=fHalf)fPos-=fHalf;g.scrollTo({left:fDir()*fPos,behavior:'smooth'})};
+$('fPrev').onclick=()=>fStep(-1);$('fNext').onclick=()=>fStep(1);
+{const film=$('news').querySelector('.film'),hold=v=>{fHold=v;film.classList.toggle('paused',v)};
+ film.addEventListener('mouseenter',()=>hold(true));film.addEventListener('mouseleave',()=>hold(false));
+ film.addEventListener('focusin',()=>hold(true));film.addEventListener('focusout',()=>hold(false));
+ film.addEventListener('touchstart',()=>hold(true),{passive:true});film.addEventListener('touchend',()=>{fPos=Math.abs($('newsGrid').scrollLeft);setTimeout(()=>hold(false),2500)},{passive:true});
+ let fw=innerWidth;addEventListener('resize',()=>{if(news.length&&Math.abs(innerWidth-fw)>40){fw=innerWidth;renderNews()}})}
 $('newsMore').onclick=()=>{showAllN=!showAllN;renderNews();if(!showAllN)$('news').scrollIntoView()};
 const nd=$('newsDlg');
 const openNews=id=>{location.href='news.html?id='+encodeURIComponent(id);return;const n=news.find(x=>x.id===id);if(!n)return;$('nT').textContent=n.title;
