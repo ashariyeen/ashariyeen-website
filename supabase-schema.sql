@@ -466,3 +466,44 @@ create policy "family_docs_admin_delete" on storage.objects for delete to authen
 
 grant insert on public.registration_requests to anon;
 grant select, insert, update, delete on all tables in schema public to authenticated;
+
+-- =====================================================================
+-- 11) الحماية من الإرسال الآلي: حدود يومية لكل رقم هاتف وحد عام في الساعة
+-- =====================================================================
+create or replace function public.limit_submissions() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare per_phone int; per_hour int; ph text;
+begin
+  if public.is_admin() then return new; end if;   -- الإدارة بلا حدود
+  ph := regexp_replace(coalesce(new.phone, ''), '\D', '', 'g');
+  if TG_TABLE_NAME = 'registration_requests' then
+    select count(*) into per_phone from public.registration_requests
+      where regexp_replace(phone, '\D', '', 'g') = ph and created_at > now() - interval '1 day';
+    select count(*) into per_hour from public.registration_requests where created_at > now() - interval '1 hour';
+    if per_phone >= 3 or per_hour >= 40 then raise exception 'submission limit reached'; end if;
+  elsif TG_TABLE_NAME = 'messages' then
+    select count(*) into per_phone from public.messages
+      where regexp_replace(phone, '\D', '', 'g') = ph and created_at > now() - interval '1 day';
+    select count(*) into per_hour from public.messages where created_at > now() - interval '1 hour';
+    if per_phone >= 5 or per_hour >= 60 then raise exception 'submission limit reached'; end if;
+  elsif TG_TABLE_NAME = 'donations' then
+    select count(*) into per_phone from public.donations
+      where regexp_replace(phone, '\D', '', 'g') = ph and created_at > now() - interval '1 day';
+    select count(*) into per_hour from public.donations where created_at > now() - interval '1 hour' and status = 'pledged';
+    if per_phone >= 10 or per_hour >= 120 then raise exception 'submission limit reached'; end if;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists limit_reg on public.registration_requests;
+create trigger limit_reg before insert on public.registration_requests for each row execute function public.limit_submissions();
+drop trigger if exists limit_msg on public.messages;
+create trigger limit_msg before insert on public.messages for each row execute function public.limit_submissions();
+drop trigger if exists limit_don on public.donations;
+create trigger limit_don before insert on public.donations for each row execute function public.limit_submissions();
+
+-- طول النصوص المقبولة من الزوار
+alter table public.registration_requests drop constraint if exists reg_len;
+alter table public.registration_requests add constraint reg_len check (length(coalesce(notes,'')) < 2000 and length(guardian_name) < 200 and jsonb_array_length(children) <= 15) not valid;
+alter table public.messages drop constraint if exists msg_len;
+alter table public.messages add constraint msg_len check (length(name) < 200 and length(phone) < 40) not valid;

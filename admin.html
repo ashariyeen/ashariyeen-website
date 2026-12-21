@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>لوحة التحكم — منظمة الأشعريين</title>
 <meta name="claude:search" content="لوحة تحكم عربية لإدارة موقع منظمة خيرية لكفالة الأيتام: تأكيد التبرعات وتسجيل صرفها، وإدارة الحالات العاجلة والمشاريع، وطلبات تسجيل الأسر وملفاتها ومواعيدها، وطلبات المساعدة العلاجية، ونصوص الموقع وأرقامه، والمستخدمين. تصميم أخضر بسيط بقائمة جانبية وجداول.">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
@@ -166,6 +167,13 @@ const form=(title,fields,vals,onSave,extraHtml='',onClick=null,btns=null)=>new P
  d.showModal();setTimeout(()=>$('dlgForm').querySelector('input:not([readonly]),textarea,select')?.focus(),30)});
 const confirmDel=async(what)=>{const r=await form(`حذف ${what}`,[],{},()=>true,`<p>هل أنت متأكد من حذف ${esc(what)}؟ لا يمكن التراجع عن هذا.</p>`,null,['نعم، احذف','إلغاء',1]);return !!r};
 const ok=r=>{if(r.error)throw r.error;return r.data};
+/* تصدير إلى Excel (ملف CSV يفتحه Excel بالعربية) */
+const exportCSV=(name,cols,rows)=>{
+ const cell=v=>{v=v==null?'':String(v).trim();if(/^(0\d{5,}|\+\d{6,}|\d{12,})$/.test(v))return '"=""'+v+'"""';if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const csv='\ufeff'+[cols.map(c=>cell(c[0])).join(','),...rows.map(r=>cols.map(c=>cell(c[1](r))).join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download=`${name}-${today()}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast(`نُزّل ملف ${name} (${ar(rows.length)} صف)`)};
+const xbtn='<button class="btn ghost" id="xls" type="button">⤓ تصدير إلى Excel</button>';
 
 /* ===== الأقسام ===== */
 const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['partners','الشركاء'],['pharmacy','أصناف الصيدلية'],['content','محتوى الموقع'],['users','المستخدمون']];
@@ -222,10 +230,11 @@ V.donations=async()=>{
    <td>${used?sdg(used):'—'}</td>
    <td><button class="btn ghost sm" data-use="${x.id}">الصرف</button> <button class="btn ghost sm" data-ed="${x.id}">تعديل</button></td></tr>`}).join('')}</tbody></table>`
    :'<div class="empty">لا توجد تبرعات مطابقة.</div>'};
- M(`<div class="phead"><h2>التبرعات</h2><button class="btn gold" id="dAdd">+ تسجيل تبرع يدوياً</button></div>
+ M(`<div class="phead"><h2>التبرعات</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${xbtn}<button class="btn gold" id="dAdd">+ تسجيل تبرع يدوياً</button></div></div>
  <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt">${opts(DST,dFilter.st,'كل الحالات')}</select></div>
  <div class="card scroll" id="dTable"></div><p class="note">الحالات: «بانتظار الاستلام» عند التسجيل من الموقع ← «استُلم» عند وصول المبلغ ← «صُرف» بعد صرفه كاملاً. المبالغ المستلمة والمصروفة فقط تُحسب في أشرطة التقدم على الموقع.</p>`);
  draw();
+ $('xls').onclick=()=>exportCSV('التبرعات',[['التاريخ',x=>(x.created_at||'').slice(0,10)],['الرقم المرجعي',x=>x.ref],['المتبرع',x=>x.donor_name],['الهاتف',x=>x.phone],['البريد',x=>x.email],['الوجهة',x=>campName(x.campaign_id)],['المبلغ',x=>x.amount],['طريقة الدفع',x=>METH[x.method]||x.method],['الحالة',x=>DST[x.status]||x.status],['المصروف منه',x=>(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0)],['أين صُرف',x=>(x.donation_uses||[]).map(u=>u.note).join(' | ')]],rows);
  $('dQ').oninput=e=>{dFilter.q=e.target.value;draw()};$('dSt').onchange=e=>{dFilter.st=e.target.value;draw()};
  const campOpts=Object.fromEntries(camps.map(c=>[c.id,(c.kind==='urgent'?'حالة عاجلة: ':'')+c.title]));
  const dFields=[{k:'campaign_id',l:'الوجهة',type:'select',opts:campOpts,req:1,wide:1},{k:'amount',l:'المبلغ (ج.س)',type:'number',req:1},{k:'method',l:'طريقة الدفع',type:'select',opts:METH},
@@ -274,7 +283,7 @@ const kidsTable=async kids=>{if(!kids?.length)return '<p class="note">لم تُ�
  return `<table class="stack"><thead><tr><th>#</th><th>الاسم</th><th>الرقم الوطني</th><th>الميلاد</th><th>النوع</th><th>المستند</th></tr></thead><tbody>${kids.map((k,i)=>`<tr><td>${ar(i+1)}</td><td><b>${esc(k.name)}</b></td><td dir="ltr" style="text-align:end">${esc(k.nid||'—')}</td><td>${fmtD(k.dob)}<span class="sub">${age(k.dob)}</span></td><td>${esc(k.gender||'')}</td><td>${links[i]?`<a href="${esc(links[i])}" target="_blank" rel="noopener">عرض المستند</a>`:'<span class="sub">لم يُرفع</span>'}</td></tr>`).join('')}</tbody></table>`};
 V.registrations=async()=>{
  const rows=ok(await sb.from('registration_requests').select('*').order('created_at',{ascending:false}));
- M(`<div class="phead"><h2>طلبات تسجيل الأسر</h2></div>
+ M(`<div class="phead"><h2>طلبات تسجيل الأسر</h2>${xbtn}</div>
  <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>الأسرة</th><th>الأب المتوفى</th><th>المنطقة</th><th>الأبناء</th><th>المستندات</th><th>الحالة</th><th></th></tr></thead><tbody>
  ${rows.map(x=>{const kids=x.children||[],docs=(x.death_cert_path?1:0)+kids.filter(k=>k.doc).length,need=1+kids.length;return `<tr><td>${fmtD(x.created_at)}</td><td><b>${esc(x.guardian_name)}</b><span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span></td>
  <td>${esc(x.deceased_name||'—')}${x.death_date?`<span class="sub">توفي ${fmtD(x.death_date)}</span>`:''}</td><td>${esc(x.area)}</td><td>${ar(x.orphan_count)}</td>
@@ -282,6 +291,7 @@ V.registrations=async()=>{
  <td><select data-rs="${x.id}" aria-label="حالة الطلب">${opts(RST,x.status)}</select></td>
  <td><button class="btn ghost sm" data-vw="${x.id}">عرض الطلب</button> <button class="btn ghost sm" data-mk="${x.id}">إنشاء ملف أسرة</button> <button class="btn red sm" data-dr="${x.id}">حذف</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">لا توجد طلبات بعد.</div>'}</div>
  <p class="note">المستندات محفوظة في مخزن خاص، وروابط عرضها صالحة لساعة واحدة فقط.</p>`);
+ $('xls').onclick=()=>exportCSV('طلبات-التسجيل',[['التاريخ',x=>(x.created_at||'').slice(0,10)],['الأرملة / ولي الأمر',x=>x.guardian_name],['الهاتف',x=>x.phone],['المنطقة',x=>x.area],['الأب المتوفى',x=>x.deceased_name],['تاريخ الوفاة',x=>x.death_date],['عدد الأبناء',x=>x.orphan_count],['الأبناء',x=>(x.children||[]).map(k=>`${k.name} (${k.gender||''} ${k.dob||''} ${k.nid||''})`).join(' | ')],['الاحتياج',x=>x.need],['ملاحظات',x=>x.notes],['الحالة',x=>RST[x.status]||x.status]],rows);
  $('main').onchange=async e=>{const s=e.target.closest('[data-rs]');if(!s)return;try{ok(await sb.from('registration_requests').update({status:s.value}).eq('id',s.dataset.rs));toast('حُدّثت الحالة');counts()}catch(err){fail(err,'التحديث')}};
  $('main').onclick=async e=>{
   const vw=e.target.closest('[data-vw]');if(vw){const x=rows.find(r=>r.id===vw.dataset.vw);const cert=await docLink(x.death_cert_path);
@@ -308,7 +318,7 @@ const familyForm=(v,isNew)=>form(isNew?'ملف أسرة جديد':'تعديل م
 V.families=async()=>{
  const [f,u]=await Promise.all([sb.from('families').select('*').order('file_no'),sb.rpc('admin_users')]);
  const rows=ok(f),mail=Object.fromEntries((u.data||[]).map(x=>[x.id,x.email]));
- M(`<div class="phead"><h2>الأسر المكفولة</h2><button class="btn gold" id="fAdd">+ ملف أسرة جديد</button></div>
+ M(`<div class="phead"><h2>الأسر المكفولة</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${xbtn}<button class="btn gold" id="fAdd">+ ملف أسرة جديد</button></div></div>
  <div class="tools"><input id="fQ" type="search" placeholder="ابحث بالاسم أو رقم الملف أو الهاتف"></div>
  <div class="card scroll" id="fTable"></div>`);
  const draw=q=>{q=(q||'').trim().toLowerCase();const list=rows.filter(x=>!q||[x.file_no,x.guardian_name,x.phone,x.area].some(v=>String(v||'').toLowerCase().includes(q)));
@@ -317,6 +327,7 @@ V.families=async()=>{
   <td>${badge(FST,x.status,['paused'],['closed'])}</td><td>${x.user_id?`<span class="sub" dir="ltr">${esc(mail[x.user_id]||'مرتبط')}</span>`:'<span class="sub">غير مرتبط</span>'}</td>
   <td><button class="btn ghost sm" data-ev="${x.id}">المواعيد والاستلام</button> <button class="btn ghost sm" data-ef="${x.id}">تعديل</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد ملفات أسر بعد. يمكنك إنشاؤها من طلبات التسجيل أو بزر «ملف أسرة جديد».</div>'};
  draw();$('fQ').oninput=e=>draw(e.target.value);
+ $('xls').onclick=()=>exportCSV('الأسر-المكفولة',[['رقم الملف',x=>x.file_no],['الأرملة / ولي الأمر',x=>x.guardian_name],['الهاتف',x=>x.phone],['المنطقة',x=>x.area],['الأب المتوفى',x=>x.deceased_name],['تاريخ الوفاة',x=>x.death_date],['عدد الأيتام',x=>x.orphans_count],['الأبناء',x=>(x.children||[]).map(k=>`${k.name} (${k.gender||''} ${k.dob||''})`).join(' | ')],['الكفالة الشهرية',x=>x.monthly_amount],['الحالة',x=>FST[x.status]||x.status],['بريد البوابة',x=>mail[x.user_id]||'']],rows);
  $('fAdd').onclick=async()=>{if(await familyForm({status:'active',orphans_count:1,monthly_amount:0},true))V.families()};
  $('main').onclick=async e=>{
   const ef=e.target.closest('[data-ef]');if(ef){const x=rows.find(r=>r.id===ef.dataset.ef);if(await familyForm({...x,login_email:mail[x.user_id]||''},false))V.families();return}
@@ -443,11 +454,12 @@ V.pharmacy=listView('pharmacy','أصناف الصيدلية وأسعارها','�
 const MST={new:'جديدة',replied:'تم الرد',closed:'مغلقة'};
 V.messages=async()=>{
  const rows=ok(await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(500));
- M(`<div class="phead"><h2>الرسائل</h2></div>
+ M(`<div class="phead"><h2>الرسائل</h2>${xbtn}</div>
  <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرسل</th><th>الموضوع</th><th>الرسالة</th><th>الحالة</th><th></th></tr></thead><tbody>
  ${rows.map(x=>{const d=String(x.phone||'').replace(/\D/g,'').replace(/^0/,'249');return `<tr><td>${fmtD(x.created_at)}</td><td><b>${esc(x.name)}</b><span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span></td><td>${esc(x.subject||'')}</td><td style="max-width:420px">${esc(x.body)}</td>
  <td><select data-ms="${x.id}" aria-label="حالة الرسالة">${opts(MST,x.status)}</select></td><td><a class="btn ghost sm" href="https://wa.me/${d}" target="_blank" rel="noopener">رد بواتساب</a> <button class="btn red sm" data-dm="${x.id}">حذف</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">لا توجد رسائل بعد.</div>'}</div>
  <p class="note">تصل هنا الرسائل من زر «أرسل لنا رسالة» و«كن شريكاً» و«تطوّع معنا» في الموقع.</p>`);
+ $('xls').onclick=()=>exportCSV('الرسائل',[['التاريخ',x=>(x.created_at||'').slice(0,10)],['الاسم',x=>x.name],['الهاتف',x=>x.phone],['الموضوع',x=>x.subject],['الرسالة',x=>x.body],['الحالة',x=>MST[x.status]||x.status]],rows);
  $('main').onchange=async e=>{const s=e.target.closest('[data-ms]');if(!s)return;try{ok(await sb.from('messages').update({status:s.value}).eq('id',s.dataset.ms));toast('حُدّثت الحالة');counts()}catch(err){fail(err,'التحديث')}};
  $('main').onclick=async e=>{const d=e.target.closest('[data-dm]');if(!d)return;if(await confirmDel('هذه الرسالة')){try{ok(await sb.from('messages').delete().eq('id',d.dataset.dm));toast('حُذفت')}catch(err){fail(err,'الحذف')}V.messages()}};
 };
