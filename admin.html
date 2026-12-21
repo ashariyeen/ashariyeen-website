@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
+.rolenote{background:var(--gl);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 6px;line-height:1.7}
 .bk{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--g);font:800 20px/1 Tajawal;cursor:pointer;display:inline-grid;place-items:center}.bk:hover{border-color:var(--g)}.phead .bk{margin-inline-end:4px}.dh{display:flex;align-items:center;gap:10px}
 .rbadge{display:inline-block;background:var(--gold);color:#1d2614;font-weight:800;font-size:12px;border-radius:20px;padding:2px 10px;margin-inline-start:6px}
 .perm td,.perm th{font-size:14px}
@@ -99,17 +100,19 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
  <div class="card">
   <h2>دخول الإدارة</h2>
   <p class="note" id="gateMsg">ادخل ببريد الإدارة وكلمة المرور.</p>
+  <p class="rolenote">صفحة دخول واحدة لكل فريق العمل: <b>مدير الموقع</b>، و<b>مشرف المحتوى</b>، و<b>موظف الطلبات والمتابعة</b>. يُعرف دورك تلقائياً من بريدك، فتظهر لك الأقسام المسموحة لدورك فقط.</p>
   <form id="pwForm" autocomplete="on">
    <label for="pwEmail">البريد الإلكتروني</label><input id="pwEmail" name="username" type="email" autocomplete="username" dir="ltr" required>
    <label for="pwPass">كلمة المرور</label><input id="pwPass" name="password" type="password" autocomplete="current-password" dir="ltr" required>
    <label class="chk"><input type="checkbox" id="pwRem" checked> تذكرني على هذا الجهاز</label>
    <p style="margin-bottom:0"><button class="btn" type="submit">دخول</button></p>
    <div class="ok" id="pwOk" role="status" hidden></div>
-   <p class="note" style="margin:14px 0 0">أول مرة تدخل، أو نسيت كلمة المرور؟ <a href="#" id="toLink">ادخل برابط يصل بريدك</a>، ثم عيّن كلمة المرور من زر «كلمة المرور» أعلى اللوحة.</p>
+   <p class="note" style="margin:14px 0 0">أول مرة تدخل، أو نسيت كلمة المرور؟ <a href="#" id="toLink">ادخل برمز يصل بريدك</a>، ثم عيّن كلمة المرور من زر «كلمة المرور» أعلى اللوحة.</p>
   </form>
   <form id="loginForm" hidden>
    <label for="lgEmail">البريد الإلكتروني</label><input id="lgEmail" type="email" autocomplete="email" dir="ltr" required>
-   <p style="margin-bottom:0"><button class="btn" type="submit">أرسل لي رابط الدخول</button></p>
+   <div id="lgCodeRow" hidden><label for="lgCode">رمز الدخول الذي وصلك في البريد</label><input id="lgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr" style="letter-spacing:.4em;text-align:center;font-size:20px"></div>
+   <p style="margin-bottom:0"><button class="btn" type="submit" id="lgGo">أرسل لي رمز الدخول</button></p>
    <div class="ok" id="lgOk" role="status" hidden></div>
    <p class="note" style="margin:14px 0 0"><a href="#" id="toPw">العودة للدخول بكلمة المرور</a></p>
   </form>
@@ -562,20 +565,25 @@ V.messages=async()=>{
 /* المستخدمون */
 V.users=async()=>{
  const rows=ok(await sb.rpc('admin_users'));const staff=rows.filter(x=>STAFF[x.role]);
- const row=x=>`<tr><td dir="ltr" style="text-align:end">${esc(x.email||x.phone||'—')}</td><td>${fmtD(x.created_at)}</td><td>${fmtD(x.last_sign_in_at)||'—'}</td>
- <td><select data-role="${x.id}" aria-label="الدور"${x.id===me?.id?' disabled title="لا يمكنك تغيير دورك بنفسك"':''}>${opts(ROLE,x.role)}</select></td></tr>`;
+ const self=x=>x.id===me?.id;
+ const row=x=>`<tr><td dir="ltr" style="text-align:end"><b>${esc(x.email||x.phone||'—')}</b>${self(x)?'<span class="sub" dir="rtl">حسابك</span>':''}</td><td>${fmtD(x.created_at)}</td><td>${fmtD(x.last_sign_in_at)||'—'}</td>
+ <td><select data-role="${x.id}" aria-label="الدور"${self(x)?' disabled title="لا يمكنك تغيير دورك بنفسك"':''}>${opts(ROLE,x.role)}</select></td>
+ <td style="text-align:end">${self(x)?'':`<button class="btn red sm" type="button" data-udel="${x.id}" data-mail="${esc(x.email||x.phone||'')}">حذف</button>`}</td></tr>`;
  M(`<div class="phead"><h2>المستخدمون والصلاحيات</h2><button class="btn gold" id="uAdd" type="button">+ إضافة موظف</button></div>
  <div class="card" style="margin-bottom:14px"><h3>مستويات الإدارة</h3><div class="scroll"><table class="stack perm"><thead><tr><th>الصلاحية</th><th>مدير الموقع</th><th>مشرف المحتوى</th><th>موظف الطلبات والمتابعة</th></tr></thead><tbody>
  ${[['نصوص الموقع والقوائم والأخبار والحالات والمشاريع','✓','✓','—'],['الإعدادات الأساسية (الحساب البنكي، الهاتف، المنصات، الدخول بالهاتف)','✓','—','—'],['الاطلاع على طلبات التسجيل والعلاج والرسائل','✓','✓','✓'],['تحديث حالات الطلبات وفرزها، وإنشاء ملفات الأسر ومواعيدها','✓','—','✓'],['مراجعة التبرعات وإشعارات الدفع وتأكيدها وتسجيل الصرف','✓','—','✓'],['الرد على الرسائل وتحديث حالتها','✓','✓','✓'],['الحذف النهائي للتبرعات والطلبات والرسائل','✓','—','—'],['إدارة المستخدمين والصلاحيات، وسجل النشاط','✓','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td style="text-align:center;font-weight:800;color:${c==='✓'?'var(--g)':'var(--mute)'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <p class="note" style="margin:8px 0 0">الصلاحيات مطبّقة في قاعدة البيانات نفسها: حتى لو حاول أحد تجاوز الواجهة، ترفض قاعدة البيانات أي عملية خارج صلاحيات دوره.</p></div>
- <div class="card scroll" style="margin-bottom:14px"><h3>فريق العمل (${ar(staff.length)})</h3>${staff.length?`<table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th></tr></thead><tbody>${staff.map(row).join('')}</tbody></table>`:'<div class="empty">لا يوجد موظفون بعد.</div>'}</div>
- <details class="card fold"><summary>جميع المستخدمين (${ar(rows.length)})</summary><div class="scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div></details>
+ <div class="card scroll" style="margin-bottom:14px"><h3>فريق العمل (${ar(staff.length)})</h3>${staff.length?`<table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th><th></th></tr></thead><tbody>${staff.map(row).join('')}</tbody></table>`:'<div class="empty">لا يوجد موظفون بعد.</div>'}</div>
+ <details class="card fold"><summary>جميع المستخدمين (${ar(rows.length)})</summary><div class="scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th><th></th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div></details>
  <p class="note">لإضافة موظف: اطلب منه الدخول إلى الموقع ببريده مرة واحدة (من حساب المتبرع)، ثم اضغط «إضافة موظف» واكتب بريده واختر دوره. يدخل بعدها إلى لوحة التحكم ويرى الأقسام المسموحة لدوره فقط.</p>`);
  const setRole=async(id,role)=>{ok(await sb.rpc('admin_set_role',{p_user:id,p_role:role}))};
  $('uAdd').onclick=async()=>{if(await form('إضافة موظف',[{k:'email',l:'بريد الموظف أو رقم هاتفه',req:1,ltr:1,wide:1,help:'يجب أن يكون قد دخل الموقع مرة واحدة على الأقل.'},{k:'role',l:'الدور',type:'select',opts:STAFF,req:1,def:'officer'}],{},async o=>{
    const id=ok(await sb.rpc('admin_find_user',{p_email:o.email}));if(!id){toast('لم نجد مستخدماً بهذا البريد. اطلب منه الدخول إلى الموقع مرة واحدة أولاً.',true);return false}
    await setRole(id,o.role);toast('أُضيف بدور: '+STAFF[o.role])}))V.users()};
  $('main').onchange=async e=>{const s=e.target.closest('[data-role]');if(!s)return;try{await setRole(s.dataset.role,s.value);toast('حُدّث الدور: '+ROLE[s.value])}catch(err){fail(err,'التحديث')}};
+ $('main').onclick=async e=>{const b=e.target.closest('[data-udel]');if(!b)return;
+  const okDel=await form('حذف حساب',[],{},()=>true,`<p>سيُحذف حساب <b dir="ltr">${esc(b.dataset.mail)}</b> نهائياً، ولن يستطيع الدخول به.</p><p class="note">تبقى تبرعاته وملف أسرته (إن وُجد) محفوظة في النظام، ويُفك ارتباطها بهذا الحساب فقط. إن دخل بالبريد نفسه لاحقاً يُنشأ له حساب جديد بدور «متبرع».</p>`,null,['نعم، احذف الحساب','إلغاء',1]);
+  if(!okDel)return;try{ok(await sb.rpc('admin_delete_user',{p_user:b.dataset.udel}));toast('حُذف الحساب');V.users()}catch(err){fail(err,'الحذف')}};
 };
 
 /* سجل النشاط */
@@ -602,13 +610,22 @@ const route=async()=>{const t=(location.hash.slice(1)||'overview');const k=V[t]&
  $('main').onclick=$('main').onchange=null;M('<p class="note">جارٍ التحميل…</p>');
  try{await V[k]();addBack(k)}catch(err){fail(err,'تحميل البيانات');M(`<div class="card"><p>تعذر تحميل هذا القسم.</p><p class="note">${esc(err?.message||'')}</p></div>`)}};
 addEventListener('hashchange',()=>{if(me)route()});
-$('loginForm').onsubmit=async e=>{e.preventDefault();const el=$('lgOk');el.hidden=false;
+$('lgEmail').addEventListener('input',()=>{$('lgCodeRow').hidden=true;$('lgGo').textContent='أرسل لي رمز الدخول'});
+$('loginForm').onsubmit=async e=>{e.preventDefault();const el=$('lgOk'),b=$('lgGo');el.hidden=false;
  if(!sb){el.textContent='تعذر الاتصال بقاعدة البيانات.';return}
- el.textContent='جارٍ الإرسال…';const em=$('lgEmail').value.trim();
- const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
- el.textContent=error?(error.status===429?'طلبات كثيرة. انتظر دقائق ثم حاول مرة أخرى.':'تعذر إرسال الرابط: '+error.message):`أرسلنا رابط الدخول إلى ${em}. افتح بريدك واضغط الرابط.`};
+ const em=$('lgEmail').value.trim().toLowerCase();b.disabled=true;
+ try{if($('lgCodeRow').hidden){el.textContent='جارٍ الإرسال…';
+   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+   if(error){el.textContent=error.status===429?'طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.':/not found|signups not allowed|Signups/i.test(error.message||'')?'هذا البريد غير مسجّل. اطلب من مدير الموقع إضافتك أولاً.':'تعذر الإرسال: '+error.message;return}
+   $('lgCodeRow').hidden=false;$('lgCode').value='';$('lgCode').required=true;$('lgCode').focus();b.textContent='تأكيد الدخول';
+   el.textContent=`أرسلنا رمز دخول إلى ${em}. اكتبه في الخانة أعلاه.`}
+  else{const token=$('lgCode').value.replace(/\D/g,'');if(token.length<6){el.textContent='اكتب الرمز كاملاً كما وصلك.';return}
+   el.textContent='جارٍ التحقق…';const {error}=await sb.auth.verifyOtp({email:em,token,type:'email'});
+   if(error){el.textContent='الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.';$('lgCodeRow').hidden=true;b.textContent='أرسل رمزاً جديداً'}
+   else{el.textContent='تم الدخول. لا تنسَ تعيين كلمة مرور من زر «كلمة المرور» أعلى اللوحة.'}}}
+ finally{b.disabled=false}};
 $('outBtn').onclick=async()=>{await sb.auth.signOut();location.hash='';location.reload()};
-$('toLink').onclick=e=>{e.preventDefault();$('pwForm').hidden=true;$('loginForm').hidden=false;$('gateMsg').textContent='اكتب بريد الإدارة، وسيصلك رابط دخول.';$('lgEmail').value=$('pwEmail').value};
+$('toLink').onclick=e=>{e.preventDefault();$('pwForm').hidden=true;$('loginForm').hidden=false;$('gateMsg').textContent='اكتب بريدك، وسيصلك رمز دخول تكتبه هنا.';$('lgEmail').value=$('pwEmail').value};
 $('toPw').onclick=e=>{e.preventDefault();$('pwForm').hidden=false;$('loginForm').hidden=true;$('gateMsg').textContent='ادخل ببريد الإدارة وكلمة المرور.'};
 $('pwForm').onsubmit=async e=>{e.preventDefault();const el=$('pwOk'),b=e.submitter;el.hidden=false;
  if(!sb){el.textContent='تعذر الاتصال بقاعدة البيانات.';return}

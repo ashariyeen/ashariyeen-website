@@ -566,14 +566,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .blank{display:inline-block;min-width:9em;border-bottom:1.5px dashed var(--mute);color:var(--mute)}
 footer{background:var(--gd);color:#cfdabd;font-size:15px}
 footer a{color:#eef2e6;text-decoration:none}footer a:hover{text-decoration:underline}
-.fmain{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:20px 36px;align-items:center;padding-block:26px 20px}
+.fmain{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand side" "contact contact";gap:14px 28px;align-items:center;padding-block:20px 14px}.fbrand{grid-area:brand}.fcontact{grid-area:contact}.fside{grid-area:side}
+footer .wrap{padding-inline-end:84px}
 .fbrand{display:flex;gap:12px;align-items:center}.fbrand img{width:52px;height:56px;flex:none}
-.fbrand h2{font-size:20px;color:#fff;margin:0 0 2px}.fbrand p{margin:0;font-size:14px;color:#b7c4a2;text-align:start}
-.fcontact{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.fcontact li{display:flex;align-items:center;gap:9px;text-align:start}
+.fbrand h2{font-size:20px;color:#fff;margin:0 0 2px}.fbrand p{margin:0;font-size:13.5px;color:#b7c4a2;text-align:start}
+.fcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin:0;padding:0;list-style:none}
+.fcontact li{display:flex;align-items:center;gap:7px;text-align:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:5px 12px;font-size:14px;white-space:nowrap}
 .fcontact svg,.soc svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fcontact svg{color:var(--gold)}
-.fside{display:grid;gap:10px;justify-items:end}
+.fside{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .soc{display:flex;gap:8px;flex-wrap:wrap}
 .soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .soc a:hover{background:var(--gold);color:#1d2614;text-decoration:none}
@@ -583,7 +584,8 @@ footer a{color:#eef2e6;text-decoration:none}footer a:hover{text-decoration:under
 @keyframes penGlow{0%,100%{opacity:.45;filter:none}50%{opacity:1;filter:drop-shadow(0 0 4px rgba(226,162,39,.95)) drop-shadow(0 0 8px rgba(226,162,39,.5))}}
 @media(prefers-reduced-motion:reduce){.credit svg{animation:none;opacity:1}}
 .fbar{border-top:1px solid rgba(255,255,255,.12);padding-block:12px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:13.5px;color:#a9b79a}
-@media(max-width:860px){.fmain{grid-template-columns:1fr}.fside{justify-items:start}}
+@media(max-width:860px){.fmain{grid-template-columns:1fr;grid-template-areas:"brand" "contact" "side";justify-items:center;text-align:center}footer .wrap{padding-inline-end:20px}.fbrand{justify-content:center}.fbrand p{text-align:center!important}.fside{justify-content:center}}
+@media(max-width:640px){.fcontact li{font-size:13.5px;padding:5px 12px}.fbrand{flex-direction:column;gap:6px}.fbar{justify-content:center;text-align:center;padding-bottom:120px}}
 </style>
 <footer id="contact"><div class="wrap">
  <div class="fmain">
