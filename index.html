@@ -194,9 +194,41 @@ nav .mOnly{display:none}
 @media(max-width:980px){.needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.needs{grid-template-columns:1fr}}
 </style>
+<style>
+/* ===== الجوال: القوائم المتكررة أفقية قابلة للسحب ===== */
+.cdots{display:none}
+@media(max-width:640px){
+ section{padding-block:40px}
+ h2{font-size:24px}.lead{font-size:16px}
+ [data-car]{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
+ [data-car]::-webkit-scrollbar{display:none}
+ [data-car]>*{scroll-snap-align:start;min-width:0}
+ #needGrid{grid-auto-columns:72%}.need{height:100%}
+ #journey{grid-auto-columns:62%;margin-top:24px}
+ #journey .step{padding-inline-end:12px}
+ #journey .step:not(:last-child)::after{content:"";position:absolute;top:22px;inset-inline-start:52px;inset-inline-end:-6px;height:2px;background:var(--line)}
+ .more{display:none!important}
+ .cdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+ .cdots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}
+ .cdots i.on{width:20px;background:var(--g)}
+ #projects .cdots i{background:rgba(255,255,255,.25)}#projects .cdots i.on{background:var(--gold)}
+ ol.num li{font-size:15px}.lists{gap:10px}
+ #families .cols{gap:14px}
+ [data-car]:has(>:only-child){grid-auto-columns:100%}
+ .lists[data-car]{grid-auto-columns:86%;align-items:start}
+ .qd .seg button{white-space:nowrap;font-size:14px;padding-inline:6px}
+ ol.steps,#regSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ ol.steps li,#regSteps li{grid-template-columns:1fr!important;gap:6px!important;font-size:14px!important;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;align-content:start}
+ ol.steps li::before,#regSteps li::before{width:26px;height:26px;font-size:13px}
+ #regSteps li{background:var(--gl);border:0}
+ ol.steps li:last-child:nth-child(odd),#regSteps li:last-child:nth-child(odd){grid-column:1/-1}
+ ol.steps li,#regSteps li,[data-car] p,[data-car] span{text-align:start!important}
+ #docList li{font-size:13.5px!important}
+}
+</style>
 <section id="needs"><div class="wrap">
  <div class="shead"><div><h2 data-c="needs_title">ماذا يحتاج اليتيم؟</h2><p class="lead" data-c="needs_text"></p></div></div>
- <div class="needs" id="needGrid"></div>
+ <div class="needs" id="needGrid" data-car></div>
 </div></section>
 
 <style>
@@ -233,12 +265,12 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
    </div>
    <p class="sig">الأمين العام: <b data-c="secretary"></b></p>
   </div>
-  <div class="lists">
+  <div class="lists" data-car>
    <div class="card"><h3>أهدافنا</h3><ol class="num" id="goalList"></ol></div>
    <div class="card"><h3>وسائلنا</h3><ol class="num" id="meansList"></ol></div>
   </div>
  </div>
- <div class="journey" id="journey" aria-label="مسيرة المنظمة"></div>
+ <div class="journey" data-car id="journey" aria-label="مسيرة المنظمة"></div>
 </div></section>
 
 <style>
@@ -248,7 +280,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 <section id="programs"><div class="wrap">
  <h2 data-c="programs_title">برامجنا</h2>
  <p data-c="programs_text" class="lead">برامج تغطي حاجات اليتيم من يوم تسجيله حتى يكبر ويستقل.</p>
- <div class="grid" id="progGrid"></div>
+ <div class="grid" id="progGrid" data-car></div>
 </div></section>
 
 <style>
@@ -263,7 +295,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 </style>
 <section id="urgent"><div class="wrap">
  <div class="shead"><div><h2 data-c="urgent_title">حالات عاجلة تحتاج دعمكم</h2><p data-c="urgent_text" class="lead">أمراض مزمنة وعمليات وعلاج طويل يفوق طاقة الكفالة الشهرية. تُعرض الحالات بلا أسماء حفاظاً على خصوصية الأطفال وأسرهم، ويتابع المتبرع ما يُصرف منها في حسابه.</p></div></div>
- <div class="grid" id="urgentGrid"></div>
+ <div class="grid" id="urgentGrid" data-car></div>
  <button class="btn ghost more" type="button" id="urgentMore" hidden></button>
  <p data-c="urgent_note" class="note">حالات ومبالغ توضيحية، تُستبدل بالحالات الفعلية بعد اعتمادها من لجنة المنظمة.</p>
 </div></section>
@@ -283,7 +315,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 <section id="projects"><div class="wrap">
  <h2 data-c="projects_title">المشاريع المفتوحة</h2>
  <p data-c="projects_text" class="lead">مشاريع موسمية ودائمة يمكنك أن تسهم فيها بأي مبلغ، أو أن تتكفل بوحدة كاملة منها.</p>
- <div class="grid" id="projGrid"></div>
+ <div class="grid" id="projGrid" data-car></div>
  <button class="btn ghost more" type="button" id="projMore" hidden></button>
  <p data-c="projects_note" class="note" style="color:#a9b79a">أسعار الوحدات والمبالغ توضيحية، تُحدَّث في كل موسم.</p>
 </div></section>
@@ -347,7 +379,7 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 <section id="partners"><div class="wrap">
  <div class="shead"><div><h2 data-c="partners_title">شركاؤنا في الخير</h2><p data-c="partners_text" class="lead">جهات خيرية داخل السودان وخارجه، واتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري.</p></div>
   <button class="btn ghost" type="button" data-msg="شراكة">كن شريكاً للمنظمة</button></div>
- <div class="grid" id="partnerGrid"></div>
+ <div class="grid" id="partnerGrid" data-car></div>
  <div class="branches"><b>فروعنا:</b><span id="branchList"></span></div>
 </div></section>
 
@@ -364,22 +396,25 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 #projects .share{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#9fe3b9}
 #newsDlg img{width:100%;max-height:46vh;object-fit:cover;border-radius:12px;margin-bottom:10px}
 #newsDlg .nbody p{margin:0 0 10px;text-align:justify}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
-.seg button{border:0;background:none;padding:8px 16px;font:inherit;font-size:15px;color:var(--mute);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--g);color:#fff;font-weight:700}
+.lseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.lseg button{border:0;background:none;padding:8px 16px;font:inherit;font-size:15px;color:var(--mute);cursor:pointer}
+.lseg button[aria-pressed=true]{background:var(--g);color:#fff;font-weight:700}
 .codein{letter-spacing:.5em;text-align:center;font-size:22px}
 </style>
 <section id="news" hidden><div class="wrap">
  <h2 data-c="news_title">أخبارنا وأنشطتنا</h2>
  <p data-c="news_text" class="lead">من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.</p>
- <div class="grid" id="newsGrid"></div>
+ <div class="grid" id="newsGrid" data-car></div>
  <button class="btn ghost more" type="button" id="newsMore" hidden></button>
 </div></section>
 
 <style>
 #families{background:var(--gl)}
-#families .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
-.regcta{display:grid;gap:10px;justify-items:start}.regcta h3,.regcta p{margin:0}.regcta .btn{width:100%}
+#families .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:stretch}
+#families .cols>.card:first-child h3{font-size:18px;margin:0 0 12px}#families .cols>.card:first-child h3+ol{margin-bottom:20px!important}
+#regSteps{gap:9px}#regSteps li{font-size:15px;line-height:1.55;grid-template-columns:30px minmax(0,1fr);gap:10px}#regSteps li::before{width:30px;height:30px;font-size:14px}
+#docList{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px}#families #docList li{margin:0;font-size:14.5px;background:var(--gl);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:6px}#docList li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g)}
+.regcta{display:grid;gap:12px;justify-items:start;align-content:center;padding-block:28px}.regcta h3,.regcta p{margin:0}.regcta .btn{width:100%}
 .ico.lg{width:52px;height:52px;border-radius:14px}.ico.lg svg{width:28px;height:28px}
 #families ul{margin:0;padding-inline-start:20px}#families li{margin-bottom:6px}
 .formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
@@ -444,7 +479,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
  <div id="donorLogin" class="card login">
   <h3>دخول المتبرع</h3>
   <form id="donorForm" data-p="dn">
-   <div class="seg" id="dnSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
+   <div class="lseg" id="dnSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
    <div data-mode="email"><label for="dnEmail">بريدك الإلكتروني</label><input id="dnEmail" type="email" autocomplete="email" required></div>
    <div data-mode="phone" hidden><label for="dnPhone">رقم الهاتف</label><input id="dnPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
     <div id="dnCodeRow" hidden><label for="dnCode">رمز التأكيد (٦ أرقام)</label><input id="dnCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
@@ -458,7 +493,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
  <div id="familyLogin" class="card login" hidden>
   <h3>دخول الأسرة</h3>
   <form id="familyForm" data-p="fm">
-   <div class="seg" id="fmSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
+   <div class="lseg" id="fmSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
    <div data-mode="email"><label for="fmEmail">البريد الإلكتروني المسجّل لدى المنظمة</label><input id="fmEmail" type="email" autocomplete="email" required></div>
    <div data-mode="phone" hidden><label for="fmPhone">رقم الهاتف</label><input id="fmPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
     <div id="fmCodeRow" hidden><label for="fmCode">رمز التأكيد (٦ أرقام)</label><input id="fmCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
@@ -682,8 +717,9 @@ const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.sli
 const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_blank" rel="noopener" aria-label="شارك على واتساب" title="شارك على واتساب">${WA_IC}</a>`;
 
 let showAllU=false,showAllP=false;
-const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
-const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,showAllU?99:3).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}٪ مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · ${ar(p)}٪</span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
+const MQ=matchMedia('(max-width:640px)'),lim=all=>all||MQ.matches?99:3;
+const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3||MQ.matches;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
+const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}٪ مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · ${ar(p)}٪</span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
 renderUrgent();
 
 /* المشاريع المفتوحة */
@@ -695,7 +731,7 @@ let projects=[
  {id:'kafala',chip:'دائم',t:'اكفل يتيماً',d:'كفالة شهرية لطفل ينتظر كافلاً في قائمة الانتظار.',unit:'كفالة شهر',price:30000,goal:21600000,got:12000000},
  {id:'waqf',chip:'صدقة جارية',t:'تطوير الوقف',d:'تطوير وقف المنظمة ليصبح دخلاً دائماً للكفالات.',unit:'السهم',price:100000,goal:150000000,got:27000000}
 ];
-const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,showAllP?99:3).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · ${ar(r)}٪</span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
+const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · ${ar(r)}٪</span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
 renderProjects();
 $('urgentMore').onclick=()=>{showAllU=!showAllU;renderUrgent()};$('projMore').onclick=()=>{showAllP=!showAllP;renderProjects();if(!showAllP)$('projects').scrollIntoView()};
 
@@ -878,7 +914,7 @@ let news=[],showAllN=false;
 const nImg=p=>p?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:'';
 const renderNews=()=>{const on=news.length>0;$('news').hidden=!on;$('navNews').hidden=!on;if(!on)return;
  moreBtn('newsMore',news.length,showAllN,'من الأخبار');
- $('newsGrid').innerHTML=news.slice(0,showAllN?99:3).map(n=>`<article class="card ncard">${n.image_path?`<img src="${nImg(n.image_path)}" alt="" loading="lazy">`:''}<div class="nb"><time datetime="${esc(n.news_date)}">${fmtD(n.news_date)}</time><h3>${esc(n.title)}</h3>${n.body?`<p>${esc(n.body)}</p>`:''}
+ $('newsGrid').innerHTML=news.slice(0,lim(showAllN)).map(n=>`<article class="card ncard">${n.image_path?`<img src="${nImg(n.image_path)}" alt="" loading="lazy">`:''}<div class="nb"><time datetime="${esc(n.news_date)}">${fmtD(n.news_date)}</time><h3>${esc(n.title)}</h3>${n.body?`<p>${esc(n.body)}</p>`:''}
   <div class="cact"><button class="btn ghost" type="button" data-news="${esc(n.id)}">اقرأ المزيد</button>${shareA(n.title,n.body||'','n='+n.id)}</div></div></article>`).join('')};
 $('newsMore').onclick=()=>{showAllN=!showAllN;renderNews();if(!showAllN)$('news').scrollIntoView()};
 const nd=$('newsDlg');
@@ -899,7 +935,7 @@ const deepLink=()=>{const q=new URLSearchParams(location.search);const c=q.get('
 const FM={dn:'donorForm',fm:'familyForm'};
 const normPhone=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='249'+d.slice(1);else if(d.length===9)d='249'+d;return d.length>=10&&d.length<=15?'+'+d:''};
 const phoneOn=()=>C.phone_login==='on';
-const setMode=(p,m)=>{const f=$(FM[p]);f.dataset.m=m;f.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+const setMode=(p,m)=>{const f=$(FM[p]);f.dataset.m=m;f.querySelectorAll('.lseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  f.querySelectorAll('[data-mode]').forEach(x=>x.hidden=x.dataset.mode!==m);$(p+'Email').required=m==='email';$(p+'Phone').required=m==='phone';
  $(p+'CodeRow').hidden=true;$(p+'Code').required=false;$(p+'Ok').style.display='none';f.querySelector('[data-go]').textContent=m==='email'?'أرسل لي رابط الدخول':'أرسل رمز التأكيد'};
 function phoneMode(){['dn','fm'].forEach(p=>{$(p+'Seg').hidden=!phoneOn();if(!phoneOn()&&$(FM[p]).dataset.m==='phone')setMode(p,'email')})}
@@ -921,6 +957,14 @@ const phoneLogin=async p=>{const out=$(p+'Ok'),btn=$(FM[p]).querySelector('[data
  finally{btn.disabled=false}};
 const doLogin=p=>{($(FM[p]).dataset.m==='phone')?phoneLogin(p):sendLink($(p+'Email').value.trim(),$(p+'Ok'))};
 
+
+/* مؤشر النقاط تحت القوائم الأفقية في الجوال */
+const dots=()=>document.querySelectorAll('[data-car]').forEach(g=>{let d=g.nextElementSibling;if(!d||!d.classList.contains('cdots')){d=document.createElement('div');d.className='cdots';d.setAttribute('aria-hidden','true');g.after(d)}
+ const n=g.children.length;if(d.childElementCount!==n)d.innerHTML='<i></i>'.repeat(n>1?n:0);
+ const upd=()=>{const w=g.firstElementChild?.offsetWidth||1,i=Math.min(n-1,Math.round(Math.abs(g.scrollLeft)/(w+12)));d.querySelectorAll('i').forEach((x,k)=>x.classList.toggle('on',k===i))};
+ if(!g._dots){g._dots=1;g.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true})}upd()});
+let dq=0;new MutationObserver(()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;dots()})}).observe(document.body,{childList:true,subtree:true});dots();
+MQ.addEventListener('change',()=>{renderUrgent();renderProjects();try{renderNews()}catch(_){}});
 /* ===== البيانات الحية من Supabase ===== */
 function sendLink(email,out){out.style.display='block';
  if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
