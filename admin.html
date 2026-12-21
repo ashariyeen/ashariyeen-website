@@ -51,7 +51,7 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 .top .btn.ghost{color:#eef2e6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 </style>
 <header class="top"><div class="in">
- <a class="brand" href="admin.html"><img src="logo-light.png" alt=""><span>لوحة التحكم<small>منظمة الأشعريين لكفالة الأيتام</small></span></a>
+ <a class="brand" href="admin.html"><img src="logo-light.png" alt=""><span>لوحة التحكم<small>منظمة الأشعريين للتكافل وكفالة الأيتام</small></span></a>
  <div class="who"><span id="whoEmail"></span><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">عرض الموقع</a><button class="btn ghost sm" id="outBtn" hidden>تسجيل الخروج</button></div>
 </div></header>
 
@@ -164,14 +164,15 @@ const confirmDel=async(what)=>{const r=await form(`حذف ${what}`,[],{},()=>tru
 const ok=r=>{if(r.error)throw r.error;return r.data};
 
 /* ===== الأقسام ===== */
-const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['content','محتوى الموقع'],['users','المستخدمون']];
+const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['content','محتوى الموقع'],['users','المستخدمون']];
 let camps=[];const campName=id=>camps.find(c=>c.id===id)?.title||id;
 const loadCamps=async()=>{camps=ok(await sb.from('campaigns').select('*').order('sort'))};
-const counts=async()=>{const [r,a,p]=await Promise.all([
+const counts=async()=>{const [r,a,p,m]=await Promise.all([
   sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
-  sb.from('donations').select('id',{count:'exact',head:true}).eq('status','pledged')]);
- const n={registrations:r.count,aid:a.count,donations:p.count};
+  sb.from('donations').select('id',{count:'exact',head:true}).eq('status','pledged'),
+  sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
+ const n={registrations:r.count,aid:a.count,donations:p.count,messages:m.count};
  document.querySelectorAll('#side a').forEach(x=>{const b=x.querySelector('b');if(b)b.textContent=n[x.dataset.t]?ar(n[x.dataset.t]):''})};
 const drawSide=cur=>{$('side').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" data-t="${k}"${k===cur?' aria-current="page"':''}><span>${t}</span><b></b></a>`).join('');counts().catch(()=>{})};
 const M=h=>{$('main').innerHTML=h};
@@ -183,6 +184,7 @@ V.overview=async()=>{
   sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('families').select('id',{count:'exact',head:true}).eq('status','active')]);
+ const mm=await sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new');
  const ds=ok(d)||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
  const pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
  const sum=a=>a.reduce((s,x)=>s+ +x.amount,0);
@@ -193,6 +195,7 @@ V.overview=async()=>{
   <a href="#registrations"><div class="card"><strong>${ar(r.count)}</strong><span>طلبات تسجيل أسر جديدة</span></div></a>
   <a href="#aid"><div class="card"><strong>${ar(a.count)}</strong><span>طلبات علاج جديدة</span></div></a>
   <a href="#families"><div class="card"><strong>${ar(f.count)}</strong><span>أسر نشطة</span></div></a>
+  <a href="#messages"><div class="card"><strong>${ar(mm.count)}</strong><span>رسائل جديدة</span></div></a>
  </div>
  <div class="card"><h3>العمل اليومي باختصار</h3><ol style="margin:0;padding-inline-start:20px">
   <li>عند وصول تحويل أو مبلغ نقدي: افتح <a href="#donations">التبرعات</a>، ابحث بالرقم المرجعي، وغيّر الحالة إلى «استُلم».</li>
@@ -331,11 +334,18 @@ V.aid=async()=>{
 
 /* محتوى الموقع */
 const TXT=[['الواجهة الرئيسية',[['hero_title','العنوان الرئيسي'],['hero_highlight','الجزء الملوّن من العنوان'],['hero_text','النص التعريفي','textarea']]],
- ['عن المنظمة',[['about_title','العنوان'],['about_p1','الفقرة الأولى','textarea'],['about_p2','الفقرة الثانية','textarea']]],
+ ['ماذا يحتاج اليتيم؟',[['needs_title','العنوان'],['needs_text','النص','textarea']]],
+ ['عن المنظمة',[['about_title','العنوان'],['about_p1','الفقرة الأولى','textarea'],['about_p2','الفقرة الثانية','textarea'],['verse','الآية'],['hadith_ash','الحديث','textarea'],['secretary','اسم الأمين العام']]],
  ['برنامج الاستقطاع',[['join_title','العنوان'],['join_text','النص','textarea']]],
  ['التواصل',[['contact_address','العنوان (المدينة والحي)'],['contact_phone','رقم الهاتف وواتساب (بالصيغة الدولية)','tel'],['contact_hours','أوقات العمل (اتركه فارغاً لإخفائه)']]],
  ['الحساب البنكي (يظهر في نافذة التبرع)',[['bank_name','اسم البنك'],['bank_account','رقم الحساب'],['bank_holder','اسم صاحب الحساب']]]];
 const LISTS={
+ needs:{t:'احتياجات اليتيم (البطاقات الأربع)',f:[['i','الأيقونة','icon'],['t','العنوان'],['d','الوصف'],['p','وجهة التبرع','camp']]},
+ journey:{t:'مسيرة المنظمة',f:[['y','السنة'],['t','الحدث']]},
+ goals:{t:'الأهداف',f:[['t','الهدف']]},
+ means:{t:'الوسائل',f:[['t','الوسيلة']]},
+ partners:{t:'الشركاء',f:[['t','اسم الشريك'],['d','ما قدّمه']]},
+ branches:{t:'الفروع (الأول هو المقر)',f:[['t','الولاية']]},
  seasons:{t:'المواسم والعد التنازلي',help:'يظهر في الشريط الذهبي أقرب موسم لم يحن تاريخه بعد.',f:[['t','العنوان'],['x','النص'],['d','التاريخ','date'],['p','وجهة التبرع','camp']]},
  programs:{t:'البرامج',f:[['i','الأيقونة','icon'],['t','العنوان'],['d','الوصف']]},
  pharmacy:{t:'أمثلة أسعار صيدلية اليتيم',f:[['t','البند'],['a','المبلغ (ج.س)','number']]},
@@ -368,6 +378,19 @@ V.content=async()=>{
   if(e.target.closest('[data-savelist]')){const b=e.target.closest('[data-savelist]');
    const arr=[...box.querySelectorAll('.lrow')].map(r=>Object.fromEntries(L.f.map(([k,,t])=>{const v=r.querySelector(`[data-k="${k}"]`).value.trim();return [k,t==='number'?Number(v)||0:v]}))).filter(o=>String(o[L.f[0][0]]??'').trim()!=='');
    b.disabled=true;try{await save(key,arr);toast('حُفظ: '+L.t)}catch(err){fail(err,'الحفظ')}finally{b.disabled=false}}};
+};
+
+/* الرسائل */
+const MST={new:'جديدة',replied:'تم الرد',closed:'مغلقة'};
+V.messages=async()=>{
+ const rows=ok(await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(500));
+ M(`<div class="phead"><h2>الرسائل</h2></div>
+ <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرسل</th><th>الموضوع</th><th>الرسالة</th><th>الحالة</th><th></th></tr></thead><tbody>
+ ${rows.map(x=>{const d=String(x.phone||'').replace(/\D/g,'').replace(/^0/,'249');return `<tr><td>${fmtD(x.created_at)}</td><td><b>${esc(x.name)}</b><span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span></td><td>${esc(x.subject||'')}</td><td style="max-width:420px">${esc(x.body)}</td>
+ <td><select data-ms="${x.id}" aria-label="حالة الرسالة">${opts(MST,x.status)}</select></td><td><a class="btn ghost sm" href="https://wa.me/${d}" target="_blank" rel="noopener">رد بواتساب</a> <button class="btn red sm" data-dm="${x.id}">حذف</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">لا توجد رسائل بعد.</div>'}</div>
+ <p class="note">تصل هنا الرسائل من زر «أرسل لنا رسالة» و«كن شريكاً» و«تطوّع معنا» في الموقع.</p>`);
+ $('main').onchange=async e=>{const s=e.target.closest('[data-ms]');if(!s)return;try{ok(await sb.from('messages').update({status:s.value}).eq('id',s.dataset.ms));toast('حُدّثت الحالة');counts()}catch(err){fail(err,'التحديث')}};
+ $('main').onclick=async e=>{const d=e.target.closest('[data-dm]');if(!d)return;if(await confirmDel('هذه الرسالة')){try{ok(await sb.from('messages').delete().eq('id',d.dataset.dm));toast('حُذفت')}catch(err){fail(err,'الحذف')}V.messages()}};
 };
 
 /* المستخدمون */
