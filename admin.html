@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
+.bk{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--g);font:800 20px/1 Tajawal;cursor:pointer;display:inline-grid;place-items:center}.bk:hover{border-color:var(--g)}.phead .bk{margin-inline-end:4px}.dh{display:flex;align-items:center;gap:10px}
+.rbadge{display:inline-block;background:var(--gold);color:#1d2614;font-weight:800;font-size:12px;border-radius:20px;padding:2px 10px;margin-inline-start:6px}
+.perm td,.perm th{font-size:14px}
 .phbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.phbox img{width:84px;height:84px;object-fit:cover;border-radius:50%;border:2px solid var(--line)}.phbox input{flex:1;min-width:200px}
 [hidden]{display:none!important}
 :root{color-scheme:light dark;--bg:light-dark(#f6f5ef,#10150c);--card:light-dark(#ffffff,#1a2213);--ink:light-dark(#1d2614,#eef2e6);--mute:light-dark(#5b6450,#a9b39c);--line:light-dark(#e3e6da,#2c3822);--g:#557a2a;--gd:light-dark(#2e4714,#0c1407);--gl:light-dark(#eaf1df,#223015);--gold:#e2a227;--red:#c2412d}
@@ -155,7 +158,23 @@ const AST={new:'جديد',reviewing:'قيد الدراسة',approved:'معتمد
 const FST={active:'نشطة',paused:'موقوفة مؤقتاً',closed:'مغلقة'};
 const EVK={payment:'صرف كفالة',distribution:'توزيع',appointment:'موعد',pharmacy:'صيدلية'};
 const METH={bank:'تحويل بنكي',office:'نقداً في المقر',deduct:'استقطاع من الراتب'};
-const ROLE={donor:'متبرع',family:'أسرة',admin:'مدير'};
+const ROLE={donor:'متبرع',family:'أسرة',officer:'موظف الطلبات والمتابعة',supervisor:'مشرف المحتوى',admin:'مدير الموقع'};
+const STAFF={admin:'مدير الموقع',supervisor:'مشرف المحتوى',officer:'موظف الطلبات والمتابعة'};
+/* الصلاحيات حسب الدور (تُطبَّق أيضاً في قاعدة البيانات، وهذه للواجهة فقط) */
+const PERM={
+ admin:{tabs:'*',w:['settings','content','campaigns','news','donations','reg','aid','msg','families','del','users','audit']},
+ supervisor:{tabs:['overview','campaigns','news','partners','pharmacy','content','registrations','aid','messages'],w:['content','campaigns','news','msg']},
+ officer:{tabs:['overview','donations','registrations','families','aid','messages'],w:['donations','reg','aid','msg','families']}};
+let RL=null;const can=k=>!!PERM[RL]?.w.includes(k);const tabOk=t=>PERM[RL]&&(PERM[RL].tabs==='*'||PERM[RL].tabs.includes(t));
+const SETTING_KEYS=['phone_login','bank_name','bank_account','bank_holder','contact_phone','website','social','org_name'];
+const applyPerm=()=>{const m=$('main');if(!m||!RL)return;
+ const off=(sel,hide)=>m.querySelectorAll(sel).forEach(x=>{if(hide)x.hidden=true;else{x.disabled=true;x.title='ليست ضمن صلاحياتك'}});
+ if(!can('reg')){off('[data-mk]',1);off('select[data-rs]')}
+ if(!can('aid'))off('select[data-as]');
+ if(!can('del')){off('[data-dr]',1);off('[data-dm]',1)}
+ if(!can('settings')){SETTING_KEYS.forEach(k=>{const el=$('t_'+k);if(el&&!el.disabled){el.disabled=true;el.insertAdjacentHTML('afterend','<span class="note">لمدير الموقع فقط</span>')}});
+  m.querySelectorAll('[data-list="social"] input,[data-list="social"] select,[data-list="social"] button').forEach(x=>x.disabled=true)}};
+new MutationObserver(()=>applyPerm()).observe(document.documentElement,{childList:true,subtree:true});
 const ICONS={hand:'يد (الكفالة)',book:'كتاب (التعليم)',shirt:'ثوب (الكسوة)',moon:'هلال (المواسم)',cross:'علامة طبية (العلاج)',pill:'دواء (الصيدلية)',calendar:'تقويم (السنوات)',child:'طفل (الأيتام)',home:'منزل (الأسر)',heart:'قلب',users:'أشخاص',map:'موقع',gift:'هدية',phone:'هاتف',globe:'عالم',clock:'ساعة',chat:'رسالة',sprout:'نبتة (البداية)',handshake:'مصافحة (الشراكة)',flag:'راية'};
 const badge=(m,k,warn,off)=>`<span class="badge ${off&&off.includes(k)?'off':warn&&warn.includes(k)?'wait':''}">${esc(m[k]||k)}</span>`;
 
@@ -163,7 +182,7 @@ const badge=(m,k,warn,off)=>`<span class="badge ${off&&off.includes(k)?'off':war
 // f: {k,l,type:text|textarea|number|select|checkbox|date|email|tel,opts,req,wide,help,ro}
 const form=(title,fields,vals,onSave,extraHtml='',onClick=null,btns=null)=>new Promise(res=>{const [sv,cl,red]=btns||['حفظ','إلغاء'];
  const v=vals||{};
- $('dlgForm').innerHTML=`<h3>${esc(title)}<button class="x" type="button" data-x aria-label="إغلاق">×</button></h3>
+ $('dlgForm').innerHTML=`<h3><span class="dh"><button class="bk" type="button" data-x aria-label="رجوع" title="رجوع للخطوة السابقة">→</button>${esc(title)}</span><button class="x" type="button" data-x aria-label="إغلاق">×</button></h3>
  <div class="fgrid">${fields.map((f,i)=>{const id='f'+i,val=v[f.k]??f.def??'';const w=f.wide||f.type==='textarea'?' class="wide"':'';
   if(f.type==='checkbox')return `<div${w}><label class="chk"><input type="checkbox" id="${id}"${val===true||val==='true'?' checked':''}> ${esc(f.l)}</label></div>`;
   const ctl=f.type==='textarea'?`<textarea id="${id}" rows="3"${f.req?' required':''}>${esc(val)}</textarea>`
@@ -191,7 +210,7 @@ const exportCSV=(name,cols,rows)=>{
 const xbtn='<button class="btn ghost" id="xls" type="button">⤓ تصدير إلى Excel</button>';
 
 /* ===== الأقسام ===== */
-const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['pharmacy','أصناف الصيدلية'],['content','محتوى الموقع'],['users','المستخدمون']];
+const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['pharmacy','أصناف الصيدلية'],['content','محتوى الموقع'],['users','المستخدمون والصلاحيات'],['audit','سجل النشاط']];
 let camps=[];const campName=id=>camps.find(c=>c.id===id)?.title||id;
 const loadCamps=async()=>{camps=ok(await sb.from('campaigns').select('*').order('sort'))};
 let CN={},cntAt=0;
@@ -202,31 +221,32 @@ const counts=async()=>{cntAt=Date.now();const [r,a,p,m]=await Promise.all([
   sb.from('donations').select('id',{count:'exact',head:true}).eq('status','pledged').not('receipt_at','is',null),
   sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
  CN={registrations:r.count,aid:a.count,donations:p.count,messages:m.count};paintCounts()};
-const drawSide=cur=>{$('side').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" data-t="${k}"${k===cur?' aria-current="page"':''}><span>${t}</span><b></b></a>`).join('');paintCounts();if(Date.now()-cntAt>60000)counts().catch(()=>{})};
+const drawSide=cur=>{$('side').innerHTML=TABS.filter(([k])=>tabOk(k)).map(([k,t])=>`<a href="#${k}" data-t="${k}"${k===cur?' aria-current="page"':''}><span>${t}</span><b></b></a>`).join('');paintCounts();if(Date.now()-cntAt>60000)counts().catch(()=>{})};
 const M=h=>{$('main').innerHTML=h};
 const V={};
 
 /* نظرة عامة */
 document.addEventListener('click',e=>{if(e.target.closest('[data-review]'))dFilter.st='review'});
 V.overview=async()=>{
- const [d,r,a,f,mm]=await Promise.all([sb.from('donations').select('amount,status,created_at,receipt_at'),
+ const seeDon=RL==='admin'||RL==='officer';
+ const [d,r,a,f,mm]=await Promise.all([seeDon?sb.from('donations').select('amount,status,created_at,receipt_at'):Promise.resolve({data:[]}),
   sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('families').select('id',{count:'exact',head:true}).eq('status','active'),
   sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
- const ds=ok(d)||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
+ const ds=d.error?[]:d.data||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
  const rev=ds.filter(x=>x.status==='pledged'&&x.receipt_at),pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
  const sum=a=>a.reduce((s,x)=>s+ +x.amount,0);
  let pwSet=false;try{pwSet=localStorage.getItem('admPw')==='1'}catch(_){}
  M(`<div class="phead"><h2>نظرة عامة</h2></div>
  ${pwSet?'':`<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;background:var(--gl)"><span><b>ادخل مباشرة دون رسالة بريد:</b> عيّن كلمة مرور لحسابك مرة واحدة.</span><button class="btn sm" type="button" data-setpw>تعيين كلمة المرور</button></div>`}
  <div class="kpis">
-  <a href="#donations" data-review><div class="card"><strong>${ar(rev.length)}</strong><span>إشعارات دفع تنتظر المراجعة (${sdg(sum(rev))})</span></div></a>
+  ${seeDon?`<a href="#donations" data-review><div class="card"><strong>${ar(rev.length)}</strong><span>إشعارات دفع تنتظر المراجعة (${sdg(sum(rev))})</span></div></a>
   <a href="#donations"><div class="card"><strong>${ar(pend.length)}</strong><span>تعهدات لم يُستلم مبلغها بعد (${sdg(sum(pend))})</span></div></a>
-  <a href="#donations"><div class="card"><strong>${sdg(sum(month))}</strong><span>استُلم هذا الشهر (${ar(month.length)} تبرع)</span></div></a>
+  <a href="#donations"><div class="card"><strong>${sdg(sum(month))}</strong><span>استُلم هذا الشهر (${ar(month.length)} تبرع)</span></div></a>`:''}
   <a href="#registrations"><div class="card"><strong>${ar(r.count)}</strong><span>طلبات تسجيل أسر جديدة</span></div></a>
   <a href="#aid"><div class="card"><strong>${ar(a.count)}</strong><span>طلبات علاج جديدة</span></div></a>
-  <a href="#families"><div class="card"><strong>${ar(f.count)}</strong><span>أسر نشطة</span></div></a>
+  ${seeDon?`<a href="#families"><div class="card"><strong>${ar(f.count)}</strong><span>أسر نشطة</span></div></a>`:''}
   <a href="#messages"><div class="card"><strong>${ar(mm.count)}</strong><span>رسائل جديدة</span></div></a>
  </div>
  <div class="card"><h3>العمل اليومي باختصار</h3><ol style="margin:0;padding-inline-start:20px">
@@ -346,8 +366,9 @@ if(v._children)o.children=v._children;if(v._req)o.request_id=v._req;
  else if(!isNew&&em===null&&v.login_email)o.user_id=null;
  if(isNew)ok(await sb.from('families').insert(o));else ok(await sb.from('families').update(o).eq('id',v.id));toast('حُفظ ملف الأسرة')});
 V.families=async()=>{
- const [f,u]=await Promise.all([sb.from('families').select('*').order('file_no'),sb.rpc('admin_users')]);
- const rows=ok(f),mail=Object.fromEntries((u.data||[]).map(x=>[x.id,x.email]));
+ const rows=ok(await sb.from('families').select('*').order('file_no'));
+ const ids=[...new Set(rows.flatMap(x=>[x.user_id,x.sponsor_id]).filter(Boolean))];
+ const u=ids.length?await sb.rpc('staff_user_emails',{p_ids:ids}):{data:[]};const mail=Object.fromEntries((u.data||[]).map(x=>[x.id,x.email]));
  M(`<div class="phead"><h2>الأسر المكفولة</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${xbtn}<button class="btn gold" id="fAdd">+ ملف أسرة جديد</button></div></div>
  <div class="tools"><input id="fQ" type="search" placeholder="ابحث بالاسم أو رقم الملف أو الهاتف"></div>
  <div class="card scroll" id="fTable"></div>`);
@@ -540,20 +561,46 @@ V.messages=async()=>{
 
 /* المستخدمون */
 V.users=async()=>{
- const rows=ok(await sb.rpc('admin_users'));
- M(`<div class="phead"><h2>المستخدمون</h2></div>
- <div class="card scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th></tr></thead><tbody>
- ${rows.map(x=>`<tr><td dir="ltr" style="text-align:end">${esc(x.email||x.phone||'—')}</td><td>${fmtD(x.created_at)}</td><td>${fmtD(x.last_sign_in_at)||'—'}</td>
- <td><select data-role="${x.id}" aria-label="الدور"${x.id===me?.id?' disabled title="لا يمكنك تغيير دورك بنفسك"':''}>${opts(ROLE,x.role)}</select></td></tr>`).join('')}</tbody></table></div>
- <p class="note">يُنشأ المستخدم تلقائياً عند أول دخول للموقع برابط البريد. لإضافة مدير جديد: اطلب منه الدخول مرة واحدة، ثم غيّر دوره هنا إلى «مدير». المدير يرى كل البيانات، فامنح هذا الدور بحذر.</p>`);
- $('main').onchange=async e=>{const s=e.target.closest('[data-role]');if(!s)return;try{ok(await sb.from('profiles').update({role:s.value}).eq('id',s.dataset.role));toast('حُدّث الدور')}catch(err){fail(err,'التحديث')}};
+ const rows=ok(await sb.rpc('admin_users'));const staff=rows.filter(x=>STAFF[x.role]);
+ const row=x=>`<tr><td dir="ltr" style="text-align:end">${esc(x.email||x.phone||'—')}</td><td>${fmtD(x.created_at)}</td><td>${fmtD(x.last_sign_in_at)||'—'}</td>
+ <td><select data-role="${x.id}" aria-label="الدور"${x.id===me?.id?' disabled title="لا يمكنك تغيير دورك بنفسك"':''}>${opts(ROLE,x.role)}</select></td></tr>`;
+ M(`<div class="phead"><h2>المستخدمون والصلاحيات</h2><button class="btn gold" id="uAdd" type="button">+ إضافة موظف</button></div>
+ <div class="card" style="margin-bottom:14px"><h3>مستويات الإدارة</h3><div class="scroll"><table class="stack perm"><thead><tr><th>الصلاحية</th><th>مدير الموقع</th><th>مشرف المحتوى</th><th>موظف الطلبات والمتابعة</th></tr></thead><tbody>
+ ${[['نصوص الموقع والقوائم والأخبار والحالات والمشاريع','✓','✓','—'],['الإعدادات الأساسية (الحساب البنكي، الهاتف، المنصات، الدخول بالهاتف)','✓','—','—'],['الاطلاع على طلبات التسجيل والعلاج والرسائل','✓','✓','✓'],['تحديث حالات الطلبات وفرزها، وإنشاء ملفات الأسر ومواعيدها','✓','—','✓'],['مراجعة التبرعات وإشعارات الدفع وتأكيدها وتسجيل الصرف','✓','—','✓'],['الرد على الرسائل وتحديث حالتها','✓','✓','✓'],['الحذف النهائي للتبرعات والطلبات والرسائل','✓','—','—'],['إدارة المستخدمين والصلاحيات، وسجل النشاط','✓','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td style="text-align:center;font-weight:800;color:${c==='✓'?'var(--g)':'var(--mute)'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin:8px 0 0">الصلاحيات مطبّقة في قاعدة البيانات نفسها: حتى لو حاول أحد تجاوز الواجهة، ترفض قاعدة البيانات أي عملية خارج صلاحيات دوره.</p></div>
+ <div class="card scroll" style="margin-bottom:14px"><h3>فريق العمل (${ar(staff.length)})</h3>${staff.length?`<table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th></tr></thead><tbody>${staff.map(row).join('')}</tbody></table>`:'<div class="empty">لا يوجد موظفون بعد.</div>'}</div>
+ <details class="card fold"><summary>جميع المستخدمين (${ar(rows.length)})</summary><div class="scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div></details>
+ <p class="note">لإضافة موظف: اطلب منه الدخول إلى الموقع ببريده مرة واحدة (من حساب المتبرع)، ثم اضغط «إضافة موظف» واكتب بريده واختر دوره. يدخل بعدها إلى لوحة التحكم ويرى الأقسام المسموحة لدوره فقط.</p>`);
+ const setRole=async(id,role)=>{ok(await sb.rpc('admin_set_role',{p_user:id,p_role:role}))};
+ $('uAdd').onclick=async()=>{if(await form('إضافة موظف',[{k:'email',l:'بريد الموظف أو رقم هاتفه',req:1,ltr:1,wide:1,help:'يجب أن يكون قد دخل الموقع مرة واحدة على الأقل.'},{k:'role',l:'الدور',type:'select',opts:STAFF,req:1,def:'officer'}],{},async o=>{
+   const id=ok(await sb.rpc('admin_find_user',{p_email:o.email}));if(!id){toast('لم نجد مستخدماً بهذا البريد. اطلب منه الدخول إلى الموقع مرة واحدة أولاً.',true);return false}
+   await setRole(id,o.role);toast('أُضيف بدور: '+STAFF[o.role])}))V.users()};
+ $('main').onchange=async e=>{const s=e.target.closest('[data-role]');if(!s)return;try{await setRole(s.dataset.role,s.value);toast('حُدّث الدور: '+ROLE[s.value])}catch(err){fail(err,'التحديث')}};
 };
 
+/* سجل النشاط */
+const TBL={campaigns:'الحالات والمشاريع',news:'الأخبار',site_content:'محتوى الموقع',site_stats:'الأرقام',donations:'التبرعات',donation_uses:'صرف التبرعات',registration_requests:'طلبات التسجيل',aid_requests:'طلبات العلاج',messages:'الرسائل',families:'ملفات الأسر',family_events:'مواعيد الأسر',profiles:'المستخدمون'};
+const ACT={INSERT:'إضافة',UPDATE:'تعديل',DELETE:'حذف'};
+V.audit=async()=>{
+ const rows=ok(await sb.from('audit_log').select('*').order('at',{ascending:false}).limit(500));
+ const users=[...new Set(rows.map(x=>x.user_email).filter(Boolean))];
+ const desc=x=>{const c=x.changes||{};if(x.action!=='UPDATE')return esc(c.title||x.row_ref||'');return Object.entries(c).map(([k,v])=>`${esc(k)}: ${esc(typeof v==='string'?v:JSON.stringify(v)).slice(0,80)}`).join(' · ')};
+ M(`<div class="phead"><h2>سجل النشاط</h2>${xbtn}</div><p class="note" style="margin-top:-8px">كل إضافة أو تعديل أو حذف يقوم به فريق العمل يُسجَّل هنا تلقائياً، ولا يمكن تعديل السجل أو حذفه من اللوحة.</p>
+ <div class="tools"><select id="auU"><option value="">كل الموظفين</option>${users.map(u=>`<option>${esc(u)}</option>`).join('')}</select><select id="auT"><option value="">كل الأقسام</option>${Object.entries(TBL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+ <div class="card scroll" id="auTable"></div>`);
+ const draw=()=>{const u=$('auU').value,t=$('auT').value;const list=rows.filter(x=>(!u||x.user_email===u)&&(!t||x.tbl===t));
+  $('auTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>الوقت</th><th>الموظف</th><th>القسم</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody>${list.map(x=>`<tr><td>${fmtD(x.at)} <span class="sub">${new Date(x.at).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}</span></td><td dir="ltr" style="text-align:end">${esc(x.user_email||'—')}<span class="sub" dir="rtl">${STAFF[x.role]||''}</span></td><td>${TBL[x.tbl]||esc(x.tbl)}</td><td>${badge(ACT,x.action,['UPDATE'],['DELETE'])}</td><td>${desc(x)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا يوجد نشاط مسجّل بعد.</div>'};
+ draw();$('auU').onchange=$('auT').onchange=draw;
+ $('xls').onclick=()=>exportCSV('سجل-النشاط',[['الوقت',x=>x.at],['الموظف',x=>x.user_email],['الدور',x=>STAFF[x.role]||x.role],['القسم',x=>TBL[x.tbl]||x.tbl],['العملية',x=>ACT[x.action]||x.action],['التفاصيل',x=>JSON.stringify(x.changes||{})]],rows)};
+
 /* ===== التنقل والدخول ===== */
+const addBack=k=>{if(k==='overview')return;const h=$('main').querySelector('.phead h2');if(!h||h.querySelector('.bk'))return;h.style.cssText='display:flex;align-items:center;gap:10px';
+ h.insertAdjacentHTML('afterbegin','<button class="bk" type="button" data-back aria-label="رجوع" title="رجوع للخطوة السابقة">→</button>')};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-back]'))return;if(history.length>1)history.back();else location.hash='overview'});
 let me=null;
-const route=async()=>{const t=(location.hash.slice(1)||'overview');const k=V[t]?t:'overview';drawSide(k);
+const route=async()=>{const t=(location.hash.slice(1)||'overview');const k=V[t]&&tabOk(t)?t:'overview';drawSide(k);
  $('main').onclick=$('main').onchange=null;M('<p class="note">جارٍ التحميل…</p>');
- try{await V[k]()}catch(err){fail(err,'تحميل البيانات');M(`<div class="card"><p>تعذر تحميل هذا القسم.</p><p class="note">${esc(err?.message||'')}</p></div>`)}};
+ try{await V[k]();addBack(k)}catch(err){fail(err,'تحميل البيانات');M(`<div class="card"><p>تعذر تحميل هذا القسم.</p><p class="note">${esc(err?.message||'')}</p></div>`)}};
 addEventListener('hashchange',()=>{if(me)route()});
 $('loginForm').onsubmit=async e=>{e.preventDefault();const el=$('lgOk');el.hidden=false;
  if(!sb){el.textContent='تعذر الاتصال بقاعدة البيانات.';return}
@@ -579,9 +626,9 @@ $('pwBtn').onclick=setPw;
 document.addEventListener('click',e=>{if(e.target.closest('[data-setpw]'))setPw()});
 const enter=async user=>{
  const campsP=loadCamps().catch(err=>fail(err,'تحميل الحالات والمشاريع'));
- const {data:isAdmin,error}=await sb.rpc('is_admin');
- $('whoEmail').textContent=user.email||'';$('outBtn').hidden=false;$('pwBtn').hidden=false;
- if(error||!isAdmin){$('gate').hidden=false;$('shell').hidden=true;$('loginForm').hidden=true;$('pwForm').hidden=true;$('pwBtn').hidden=true;$('gateMsg').innerHTML=`الحساب <b dir="ltr">${esc(user.email)}</b> ليست لديه صلاحية الإدارة. اطلب من مدير حالي تغيير دورك من قسم «المستخدمون».`;return}
+ const {data:role,error}=await sb.rpc('my_role');RL=STAFF[role]?role:null;const isAdmin=!!RL;
+ $('whoEmail').innerHTML=`${esc(user.email||'')}${RL?` <span class="rbadge">${STAFF[RL]}</span>`:''}`;$('outBtn').hidden=false;$('pwBtn').hidden=false;
+ if(error||!isAdmin){$('gate').hidden=false;$('shell').hidden=true;$('loginForm').hidden=true;$('pwForm').hidden=true;$('pwBtn').hidden=true;$('gateMsg').innerHTML=`الحساب <b dir="ltr">${esc(user.email)}</b> ليست لديه صلاحية الدخول إلى لوحة التحكم. اطلب من مدير حالي تغيير دورك من قسم «المستخدمون».`;return}
  me=user;$('gate').hidden=true;$('shell').hidden=false;
  await campsP;
  route()};

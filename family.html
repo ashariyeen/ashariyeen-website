@@ -104,7 +104,7 @@ footer{background:var(--gd);color:#a9b79a;font-size:13.5px}footer .wrap{display:
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="index.html"><img src="logo-light.png" alt=""><span>منظمة الأشعريين<small>للتكافل وكفالة الأيتام</small></span></a>
- <a class="btn ghost" href="index.html">العودة إلى الموقع</a>
+ <a class="btn ghost" href="index.html" data-goback><span aria-hidden="true" style="font-size:18px">→</span> رجوع</a>
 </div></header>
 <main>
 <section id="portal"><div class="wrap">
@@ -227,5 +227,6 @@ if(sb){
 }
 }
 </script>
+<script>document.querySelectorAll('[data-goback]').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
 </body>
 </html>

@@ -119,7 +119,7 @@ footer{background:var(--gd);color:#a9b79a;font-size:13.5px}footer .wrap{display:
 <body>
 <header class="top"><div class="wrap">
  <a class="brand" href="index.html"><img src="logo-light.png" alt=""><span>منظمة الأشعريين<small>للتكافل وكفالة الأيتام</small></span></a>
- <a class="btn ghost" href="index.html">العودة إلى الموقع</a>
+ <a class="btn ghost" href="index.html" data-goback><span aria-hidden="true" style="font-size:18px">→</span> رجوع</a>
 </div></header>
 <main>
 <section class="fhero"><div class="wrap"><div class="fcard">
@@ -153,5 +153,6 @@ try{const sb=window.supabase?.createClient(SB_URL,SB_KEY,{auth:{persistSession:f
  sb&&sb.from('site_content').select('key,value').in('key',['secretary','founder_role','founder_bio','founder_quote','founder_photo','founder_timeline']).then(({data,error})=>{if(error){console.warn(error);return}const C={};(data||[]).forEach(r=>C[r.key]=r.value);apply(C)})}catch(err){console.warn(err)}
 }
 </script>
+<script>document.querySelectorAll('[data-goback]').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
 </body>
 </html>

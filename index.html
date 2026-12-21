@@ -701,6 +701,19 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 </form></dialog>
 <dialog id="rcDlg" aria-labelledby="rcT"><div class="dl"><h3 id="rcT">إرسال إشعار الدفع <button class="x" type="button" id="rcClose" aria-label="إغلاق">×</button></h3><div id="rcBody"></div></div></dialog>
 
+<style>
+.dlgbk{flex:none;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--g);font:800 19px/1 Tajawal,sans-serif;cursor:pointer;display:inline-grid;place-items:center;margin-inline-end:8px;vertical-align:middle}
+.fab{position:fixed;inset-inline-start:auto;inset-inline-end:16px;z-index:30;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.22);border:0;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .2s}
+.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fabWa{bottom:18px;background:#25d366;color:#fff}
+#fabTop{bottom:78px;background:var(--card);color:var(--g);border:1.5px solid var(--line);opacity:0;pointer-events:none;transform:translateY(8px)}
+#fabTop.on{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:640px){.fab{width:46px;height:46px;inset-inline-end:12px}#fabWa{bottom:14px}#fabTop{bottom:68px}}
+@media print{.fab{display:none}}
+dialog h3:has(.dlgbk){justify-content:flex-start!important;gap:8px}dialog h3:has(.dlgbk) .x{margin-inline-start:auto}dialog h3 .dlgbk{margin:0}
+</style>
+<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب" title="تواصل معنا على واتساب" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.6.8"/></svg></a>
+<button class="fab" id="fabTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
@@ -1119,6 +1132,16 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else scrollTo({top:0,behavior:'smooth'});
  try{closeNav()}catch(_){}cleanUrl()});
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50);cleanUrl()}
+/* سهم الرجوع في كل نافذة، وزر الرجوع في الهاتف يغلق النافذة المفتوحة بدل مغادرة الصفحة */
+document.querySelectorAll('dialog').forEach(d=>{const h=d.querySelector('h3');if(h&&!h.querySelector('.dlgbk')){const b=document.createElement('button');b.type='button';b.className='dlgbk';b.textContent='→';b.setAttribute('aria-label','رجوع');b.title='رجوع للخطوة السابقة';b.addEventListener('click',()=>d.close());h.prepend(b)}
+ const open=d.showModal.bind(d);d.showModal=()=>{open();try{history.pushState({dlg:d.id},'')}catch(_){}};
+ d.addEventListener('close',()=>{if(history.state?.dlg===d.id)history.back()})});
+addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d)d.close()});
+/* زر الرجوع لأعلى الصفحة وزر واتساب */
+$('fabTop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+addEventListener('scroll',()=>$('fabTop').classList.toggle('on',scrollY>700),{passive:true});
+const setWa=()=>{const d=String(C.contact_phone||'').replace(/\D/g,'').replace(/^0/,'249');$('fabWa').hidden=!d;if(d)$('fabWa').href=`https://wa.me/${d}?text=${encodeURIComponent('السلام عليكم، أتواصل معكم من موقع منظمة الأشعريين.')}`};
+setWa();
 /* ===== البيانات الحية من Supabase ===== */
 function sendLink(email,out){out.style.display='block';
  if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
@@ -1132,7 +1155,7 @@ const stLabel={pledged:['بانتظار الاستلام','wait'],confirmed:['ا
 
 const loadLive=async()=>{if(!sb)return;try{
  const [c,t,st,sc]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_stats').select('key,value'),sb.from('site_content').select('key,value')]);
- if(!sc.error&&sc.data?.length){sc.data.forEach(r=>{C[r.key]=lat(r.value)});applyContent()}
+ if(!sc.error&&sc.data?.length){sc.data.forEach(r=>{C[r.key]=lat(r.value)});applyContent();setWa()}
  if(c.error||t.error)throw c.error||t.error;if(!c.data.length)return;
  const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
  urgent=c.data.filter(x=>x.kind==='urgent'&&+x.goal).map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal,got:tot[x.id]||0}));

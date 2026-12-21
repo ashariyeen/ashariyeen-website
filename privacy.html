@@ -32,7 +32,7 @@ p,li{text-align:justify;margin:0 0 8px}ul{margin:0;padding-inline-start:22px}
 </style>
 </head>
 <body>
-<header><div class="in"><a href="index.html"><img src="logo-light.png" alt="">منظمة الأشعريين للتكافل وكفالة الأيتام</a><a class="back" href="index.html">العودة إلى الموقع</a></div></header>
+<header><div class="in"><a href="index.html"><img src="logo-light.png" alt="">منظمة الأشعريين للتكافل وكفالة الأيتام</a><a class="back" href="index.html" data-goback>→ رجوع</a></div></header>
 <main>
  <h1>سياسة الخصوصية</h1>
  <p class="upd">آخر تحديث: ديسمبر 2026</p>
@@ -88,5 +88,6 @@ p,li{text-align:justify;margin:0 0 8px}ul{margin:0;padding-inline-start:22px}
   <p>قد نحدّث هذه السياسة عند الحاجة، ويظهر تاريخ آخر تحديث أعلى الصفحة.</p>
  </section>
 </main>
+<script>document.querySelectorAll('[data-goback]').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
 </body>
 </html>
