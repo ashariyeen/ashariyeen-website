@@ -220,6 +220,7 @@ $('trackForm').addEventListener('submit',async e=>{e.preventDefault();const out=
  ${f?(ev.length?`<div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>النوع</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${ev.map(x=>`<tr><td>${esc(x.title)}</td><td>${KIND[x.kind]||''}</td><td>${fmtD(x.date)}</td><td>${x.done?'تم الاستلام':x.date>=t?'موعد قادم':'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">ستظهر هنا مواعيد الكفالة والتوزيع عند تحديدها.</p>')
  :'<p class="note" style="margin:0">بعد قبول الطلب يصبح هذا الرقم رقم ملف أسرتكم، وتظهر هنا مواعيد الصرف والتوزيع.</p>'}`});
 
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50);history.replaceState(null,'',location.pathname+location.search)}
 if(sb){
  sb.from('site_content').select('value').eq('key','phone_login').then(({data})=>{if(data?.[0]?.value==='on')$('seg').hidden=false});
  sb.auth.onAuthStateChange((ev,session)=>{if(session?.user&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))setTimeout(()=>load(session.user).catch(err=>console.warn(err)),0)});

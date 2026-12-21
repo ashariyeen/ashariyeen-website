@@ -505,12 +505,26 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .dncamps .ci .btn{min-height:38px;font-size:15px}
 .dncamps .k{flex:none;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--gl);color:var(--g)}.dncamps .k.u{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 </style>
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:stretch}
+.pc{display:flex;flex-direction:column;gap:12px;padding:20px 22px}
+.pc.dn{border-top:4px solid var(--g)}.pc.fm{border-top:4px solid var(--gold);background:color-mix(in srgb,var(--gl) 55%,var(--card))}
+.phd{display:flex;gap:12px;align-items:center}.phd h3{margin:0;font-size:20px}.phd p{margin:2px 0 0;font-size:14.5px;color:var(--mute);text-align:start!important}
+.pc.dn .phd .ico{background:var(--g);color:#fff}.pc.fm .phd .ico{background:var(--gold);color:#fff}
+.pc .jb{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}.pc .jb .btn{flex:1}
+.login.inl{max-width:none;padding:0;position:static}.login.inl form{grid-template-columns:1fr!important}
+.login.inl .lacts{margin-top:10px}.login.inl .lacts .btn:first-child{flex:1}.login.inl .lseg{position:static!important;margin:0 0 6px!important}
+.din{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--gl);border-radius:12px;padding:10px 14px;font-size:15px}.din .btn{min-height:38px;font-size:14px}
+#donorDash{margin-top:16px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+</style>
 <section id="portal"><div class="wrap">
- <div class="phd"><span class="ico lg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h2 data-c="portal_title">حساب المتبرع</h2>
- <p data-c="portal_text" class="lead">تابع كل جنيه تبرعت به وأين صُرف، وتبرّع لأي حالة أو مشروع من داخل حسابك.</p></div></div>
-
- <div id="donorLogin" class="card login">
-  <h3>دخول المتبرع</h3>
+ <h2>حسابي</h2>
+ <p class="lead">حساب للمتبرعين يتابعون فيه تبرعاتهم، وبوابة خاصة بالأسر المكفولة.</p>
+ <div class="pgrid">
+  <div class="card pc dn">
+   <div class="phd"><span class="ico lg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><h3 data-c="portal_title">حساب المتبرع</h3><p data-c="portal_text">تابع كل جنيه تبرعت به وأين صُرف، وتبرّع لأي حالة أو مشروع من داخل حسابك.</p></div></div>
+ <div id="donorLogin" class="login inl">
   <form id="donorForm" data-p="dn">
    <div class="lseg" id="dnSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
    <div data-mode="email"><label for="dnEmail">بريدك الإلكتروني</label><input id="dnEmail" type="email" autocomplete="email" dir="ltr" required>
@@ -522,24 +536,15 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
    <p class="note">تدخل دون كلمة مرور: برمز يصل بريدك تكتبه هنا في الصفحة نفسها. تظهر في حسابك التبرعات التي سجّلتها بنفس البريد أو رقم الهاتف.</p>
   </form>
  </div>
+ <div id="donorIn" class="din" hidden><span id="donorInTxt"></span><button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>
+  </div>
+  <div class="card pc fm">
+   <div class="phd"><span class="ico lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><div><h3 data-c="famportal_title">بوابة الأسر والأيتام</h3><p data-c="famportal_text">للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع وخدمات الصيدلية، واطلبوا المساعدة العلاجية.</p></div></div>
+   <p class="note" style="margin:0">صفحة خاصة بالأسر: يدخلون ببريدهم برمز يصلهم، ويربطون حسابهم برقم ملف الأسرة، ثم يتابعون الكفالة ومواعيد الصرف والتوزيع.</p>
+   <div class="jb"><a class="btn gold" href="family.html">ادخل بوابة الأسرة</a><a class="btn ghost" href="family.html#track">تابع طلب أسرتك</a></div>
+  </div>
+ </div>
  <div id="donorDash" class="dash"></div>
-
-</div></section>
-
-<style>
-.phd{display:flex;gap:14px;align-items:center;margin-bottom:18px}.phd h2{margin:0}.phd .lead{margin:4px 0 0}
-#famportal{background:var(--gl);border-top:4px solid var(--gold)}
-#famportal .phd .ico{background:var(--gold);color:#fff}
-.fpgo{display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fpgo h3{margin:0 0 4px}.fpgo .jb{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:640px){.fpgo .jb{width:100%}.fpgo .jb .btn{flex:1}}
-#portal .phd .ico{background:var(--g);color:#fff}
-@media(max-width:640px){.phd{align-items:flex-start}}
-</style>
-<section id="famportal"><div class="wrap">
- <div class="phd"><span class="ico lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><div><h2 data-c="famportal_title">بوابة الأسر والأيتام</h2>
- <p data-c="famportal_text" class="lead">للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع وخدمات الصيدلية، واطلبوا المساعدة العلاجية.</p></div></div>
- <div class="card fpgo"><div><h3>صفحة خاصة بالأسر المكفولة</h3><p class="note" style="margin:0">ادخلوا ببريدكم برمز يصلكم، واربطوا حسابكم برقم ملف الأسرة، ثم تابعوا الكفالة ومواعيد الصرف والتوزيع.</p></div>
-  <div class="jb"><a class="btn gold" href="family.html">ادخل بوابة الأسرة</a><a class="btn ghost" href="family.html#track">تابع طلب أسرتك</a></div></div>
 </div></section>
 
 <style>
@@ -983,7 +988,7 @@ $('trackForm').addEventListener('submit',async e=>{e.preventDefault();const out=
  :'<p class="note" style="margin:0">بعد قبول الطلب يصبح هذا الرقم رقم ملف أسرتكم، وتظهر هنا مواعيد الصرف والتوزيع.</p>'}`});
 
 /* التبويبات */
-const show=()=>{$('donorLogin').hidden=state.donor;$('donorDash').style.display=state.donor?'block':'none'};
+const show=()=>{$('donorLogin').hidden=state.donor;$('donorIn').hidden=!state.donor;$('donorDash').style.display=state.donor?'block':'none'};
 const state={donor:false,family:false,tab:'donor'};
 
 /* لوحة المتبرع (بيانات تجريبية) */
@@ -1006,7 +1011,7 @@ const renderDonor=()=>{const tot=donor.gifts.reduce((s,g)=>s+g.a,0),spent=donor.
  <tr><td>تقرير الأضاحي</td><td>عيد الأضحى 1447هـ</td><td>عدد الأضاحي والأسر المستفيدة وصور التوزيع</td></tr>
  <tr><td>تقرير العام الدراسي</td><td>2026 – 2027</td><td>عدد الطلاب المدعومين ونتائجهم</td></tr></tbody></table></div></div>`;
  $('donorOut').addEventListener('click',()=>{state.donor=false;show('donor')})};
-const loginDonor=()=>{state.donor=true;renderDonor();show('donor')};
+const loginDonor=()=>{$('donorInTxt').textContent='تعرض الآن مثالاً توضيحياً لحساب المتبرع أدناه.';state.donor=true;renderDonor();show('donor')};
 $('donorDemo').addEventListener('click',loginDonor);
 $('donorForm').addEventListener('submit',e=>{e.preventDefault();doLogin('dn')});
 
@@ -1107,6 +1112,13 @@ function rcptForm(box,ref,phone,onDone){
 const rcd=$('rcDlg');$('rcClose').onclick=()=>rcd.close();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const [ref,ph]=b.dataset.rc.split('|');
  rcptForm($('rcBody'),ref,ph,()=>{b.remove();if(sb)sb.auth.getSession().then(({data})=>data.session&&loadAccount(data.session.user))});try{rcd.showModal()}catch(_){rcd.setAttribute('open','')}});
+/* روابط الأقسام: تمرير سلس دون إضافة # إلى العنوان، فيُحدَّث الموقع مباشرة عند الضغط على Enter */
+const cleanUrl=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hasAttribute('data-donate'))return;
+ const id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;e.preventDefault();
+ if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else scrollTo({top:0,behavior:'smooth'});
+ try{closeNav()}catch(_){}cleanUrl()});
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50);cleanUrl()}
 /* ===== البيانات الحية من Supabase ===== */
 function sendLink(email,out){out.style.display='block';
  if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
@@ -1146,7 +1158,7 @@ const renderDnCamps=()=>{const box=$('dnCamps');if(!box)return;
   <div class="ci"><div class="t"><b>حيث الحاجة أشد</b><span class="k">عام</span></div><small>تضعه المنظمة في أكثر الأبواب حاجة وقت التبرع.</small><button class="btn ghost" type="button" data-donate="general">تبرّع</button></div></div></div>`};
 const uLabel=u=>u.email||(u.phone?'+'+String(u.phone).replace(/^\+/,''):'');
 const ubar=(t,sub,ic,st)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div>${st?`<div class="ust">${st.map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div>`:''}<button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>`;
-const renderDonorLive=(user,gifts)=>{const g=gifts.filter(x=>x.status!=='cancelled');
+const renderDonorLive=(user,gifts)=>{$('donorInTxt').innerHTML=`أنت داخل حسابك: <bdi dir="ltr"><b>${esc(uLabel(user))}</b></bdi> — تفاصيل حسابك أدناه.`;const g=gifts.filter(x=>x.status!=='cancelled');
  const tot=g.reduce((s,x)=>s+ +x.amount,0),got=g.filter(x=>x.status!=='pledged').reduce((s,x)=>s+ +x.amount,0);
  const used=g.reduce((s,x)=>s+(x.donation_uses||[]).reduce((a,u)=>a+ +u.amount,0),0);
  const by={};g.forEach(x=>{const k=names[x.campaign_id]||x.campaign_id;by[k]=(by[k]||0)+ +x.amount});
