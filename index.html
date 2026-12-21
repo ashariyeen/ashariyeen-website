@@ -168,7 +168,7 @@ nav .mOnly{display:none}
   <h1><span data-c="hero_title">معاً</span> <em data-c="hero_highlight">لكفالة الأيتام</em></h1>
   <p class="hadith"><span data-c="hero_hadith">قال صلى الله عليه وسلم: «أنا وكافل اليتيم كهاتين في الجنة» وأشار بأصبعيه السبابة والوسطى.</span><small data-c="hero_hadith_src">رواه البخاري</small></p>
   <p class="heroTxt" data-c="hero_text">منظمة خيرية غير ربحية تكفل الأيتام وترعاهم: كفالة شهرية، وتعليم، وكسوة، وأضاحي، وعلاج، ودواء. نجمع القليل من الكثيرين ليصل إلى من يحتاجه.</p>
-  <div class="acts"><a class="btn ghost" href="#programs">تعرّف على برامجنا</a><a class="btn ghost" href="#famportal">بوابة الأسر</a></div>
+  <div class="acts"><a class="btn ghost" href="#programs">تعرّف على برامجنا</a><a class="btn ghost" href="family.html">بوابة الأسر</a></div>
  </div>
  <form class="qd" id="qd" aria-labelledby="qdT">
   <h2 id="qdT" data-c="qd_title">ابدأ عطاءك الآن</h2>
@@ -513,12 +513,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
   <h3>دخول المتبرع</h3>
   <form id="donorForm" data-p="dn">
    <div class="lseg" id="dnSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
-   <div data-mode="email"><label for="dnEmail">بريدك الإلكتروني</label><input id="dnEmail" type="email" autocomplete="email" required></div>
+   <div data-mode="email"><label for="dnEmail">بريدك الإلكتروني</label><input id="dnEmail" type="email" autocomplete="email" dir="ltr" required>
+    <div id="dnECodeRow" hidden><label for="dnECode">رمز الدخول الذي وصلك في البريد</label><input id="dnECode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="8" dir="ltr"></div></div>
    <div data-mode="phone" hidden><label for="dnPhone">رقم الهاتف</label><input id="dnPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
     <div id="dnCodeRow" hidden><label for="dnCode">رمز التأكيد (6 أرقام)</label><input id="dnCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
-   <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="donorDemo">شاهد مثالاً توضيحياً</button></p>
+   <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رمز الدخول</button><button class="btn ghost" type="button" id="donorDemo">شاهد مثالاً توضيحياً</button></p>
    <div class="ok" id="dnOk" role="status"></div>
-   <p class="note">تدخل دون كلمة مرور: برابط يصل بريدك، أو برمز يصل هاتفك. تظهر في حسابك التبرعات التي سجّلتها بنفس البريد أو رقم الهاتف.</p>
+   <p class="note">تدخل دون كلمة مرور: برمز يصل بريدك تكتبه هنا في الصفحة نفسها. تظهر في حسابك التبرعات التي سجّلتها بنفس البريد أو رقم الهاتف.</p>
   </form>
  </div>
  <div id="donorDash" class="dash"></div>
@@ -529,25 +530,16 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .phd{display:flex;gap:14px;align-items:center;margin-bottom:18px}.phd h2{margin:0}.phd .lead{margin:4px 0 0}
 #famportal{background:var(--gl);border-top:4px solid var(--gold)}
 #famportal .phd .ico{background:var(--gold);color:#fff}
+.fpgo{display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fpgo h3{margin:0 0 4px}.fpgo .jb{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){.fpgo .jb{width:100%}.fpgo .jb .btn{flex:1}}
 #portal .phd .ico{background:var(--g);color:#fff}
 @media(max-width:640px){.phd{align-items:flex-start}}
 </style>
 <section id="famportal"><div class="wrap">
  <div class="phd"><span class="ico lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><div><h2 data-c="famportal_title">بوابة الأسر والأيتام</h2>
  <p data-c="famportal_text" class="lead">للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع وخدمات الصيدلية، واطلبوا المساعدة العلاجية.</p></div></div>
- <div id="familyLogin" class="card login">
-  <h3>دخول الأسرة</h3>
-  <form id="familyForm" data-p="fm">
-   <div class="lseg" id="fmSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
-   <div data-mode="email"><label for="fmEmail">البريد الإلكتروني المسجّل لدى المنظمة</label><input id="fmEmail" type="email" autocomplete="email" required></div>
-   <div data-mode="phone" hidden><label for="fmPhone">رقم الهاتف</label><input id="fmPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
-    <div id="fmCodeRow" hidden><label for="fmCode">رمز التأكيد (6 أرقام)</label><input id="fmCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
-   <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="familyDemo">شاهد مثالاً توضيحياً</button></p>
-   <div class="ok" id="fmOk" role="status"></div>
-   <p class="note">يُربط بريد الأسرة أو رقم هاتفها بملفها عند اعتماد التسجيل في المقر.</p>
-  </form>
- </div>
- <div id="familyDash" class="dash"></div>
+ <div class="card fpgo"><div><h3>صفحة خاصة بالأسر المكفولة</h3><p class="note" style="margin:0">ادخلوا ببريدكم برمز يصلكم، واربطوا حسابكم برقم ملف الأسرة، ثم تابعوا الكفالة ومواعيد الصرف والتوزيع.</p></div>
+  <div class="jb"><a class="btn gold" href="family.html">ادخل بوابة الأسرة</a><a class="btn ghost" href="family.html#track">تابع طلب أسرتك</a></div></div>
 </div></section>
 
 <style>
@@ -991,7 +983,7 @@ $('trackForm').addEventListener('submit',async e=>{e.preventDefault();const out=
  :'<p class="note" style="margin:0">بعد قبول الطلب يصبح هذا الرقم رقم ملف أسرتكم، وتظهر هنا مواعيد الصرف والتوزيع.</p>'}`});
 
 /* التبويبات */
-const show=()=>{$('donorLogin').hidden=state.donor;$('donorDash').style.display=state.donor?'block':'none';$('familyLogin').hidden=state.family;$('familyDash').style.display=state.family?'block':'none'};
+const show=()=>{$('donorLogin').hidden=state.donor;$('donorDash').style.display=state.donor?'block':'none'};
 const state={donor:false,family:false,tab:'donor'};
 
 /* لوحة المتبرع (بيانات تجريبية) */
@@ -1019,25 +1011,7 @@ $('donorDemo').addEventListener('click',loginDonor);
 $('donorForm').addEventListener('submit',e=>{e.preventDefault();doLogin('dn')});
 
 /* بوابة الأسرة (بيانات تجريبية) */
-const renderFamily=()=>{$('familyDash').innerHTML=`<div class="demo"><span><b>هذا مثال توضيحي</b> ببيانات غير حقيقية، يوضح كيف تبدو بوابة الأسرة.</span><button class="btn" type="button" data-demo-out>ادخل إلى حساب أسرتك</button></div><div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.home}</svg></span><div class="who"><b>أسرة مكفولة</b><small>بطاقة رقم 0452 · حساب تجريبي</small></div><button class="btn ghost" id="famOut">تسجيل الخروج</button></div>
- <div class="kpis"><div class="card"><strong>3</strong><span>أيتام مسجلون في الأسرة</span></div><div class="card"><strong>${sdg(90000)}</strong><span>الكفالة الشهرية</span></div><div class="card"><strong>5 يناير</strong><span>موعد صرف الكفالة القادمة</span></div><div class="card"><strong>مجاني</strong><span>صرف الدواء من صيدلية اليتيم</span></div></div>
- <div class="dcols"><div class="card"><h3>المواعيد القادمة</h3><div class="feed">
-  <div class="it"><span class="badge">كفالة</span><b>صرف كفالة يناير</b><span>5 يناير 2027 — مقر المنظمة، أحضروا بطاقة اليتيم</span></div>
-  <div class="it"><span class="badge wait">موسم</span><b>استلام سلة رمضان</b><span>الأسبوع الأول من فبراير 2027 — سيصلكم موعد محدد برسالة</span></div>
-  <div class="it"><span class="badge wait">موسم</span><b>قياسات كسوة العيد</b><span>منتصف رمضان — تُسجَّل مقاسات الأطفال في المقر</span></div>
- </div></div>
- <div class="card"><h3>ما حصلت عليه الأسرة هذا العام</h3><div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>
-  <tr><td>كفالة شهرية (12 شهراً)</td><td>يناير – ديسمبر 2026</td><td>منتظمة</td></tr>
-  <tr><td>حقائب مدرسية × 2</td><td>أكتوبر 2026</td><td>تم الاستلام</td></tr>
-  <tr><td>كسوة عيد الأضحى × 3</td><td>مايو 2026</td><td>تم الاستلام</td></tr>
-  <tr><td>لحم أضحية</td><td>مايو 2026</td><td>تم الاستلام</td></tr>
-  <tr><td>أدوية من صيدلية اليتيم</td><td>4 مرات</td><td>مجاناً</td></tr></tbody></table></div>
-  <p style="margin-bottom:0"><button class="btn ghost" type="button" id="famReq">طلب مساعدة علاجية</button></p><div class="ok" id="famOk"></div></div></div>`;
- $('famOut').addEventListener('click',()=>{state.family=false;show('family')});
- $('famReq').addEventListener('click',()=>{$('famOk').style.display='block';$('famOk').textContent='نسخة تجريبية: في الموقع الفعلي يُرفع الطلب للجنة الحالات العلاجية ويُطلب منكم التقرير الطبي.'})};
-const loginFamily=()=>{state.family=true;renderFamily();show('family')};
-$('familyDemo').addEventListener('click',loginFamily);
-$('familyForm').addEventListener('submit',e=>{e.preventDefault();doLogin('fm')});
+
 
 
 /* الأخبار والأنشطة */
@@ -1068,9 +1042,9 @@ const normPhone=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('00'))d=d.
 const phoneOn=()=>C.phone_login==='on';
 const setMode=(p,m)=>{const f=$(FM[p]);f.dataset.m=m;f.querySelectorAll('.lseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  f.querySelectorAll('[data-mode]').forEach(x=>x.hidden=x.dataset.mode!==m);$(p+'Email').required=m==='email';$(p+'Phone').required=m==='phone';
- $(p+'CodeRow').hidden=true;$(p+'Code').required=false;$(p+'Ok').style.display='none';f.querySelector('[data-go]').textContent=m==='email'?'أرسل لي رابط الدخول':'أرسل رمز التأكيد'};
-function phoneMode(){['dn','fm'].forEach(p=>{$(p+'Seg').hidden=!phoneOn();if(!phoneOn()&&$(FM[p]).dataset.m==='phone')setMode(p,'email')})}
-['dn','fm'].forEach(p=>{$(p+'Seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(p,b.dataset.m)});
+ $(p+'CodeRow').hidden=true;$(p+'Code').required=false;$(p+'Ok').style.display='none';f.querySelector('[data-go]').textContent=m==='email'?'أرسل لي رمز الدخول':'أرسل رمز التأكيد';if($(p+'ECodeRow'))$(p+'ECodeRow').hidden=true};
+function phoneMode(){['dn'].forEach(p=>{$(p+'Seg').hidden=!phoneOn();if(!phoneOn()&&$(FM[p]).dataset.m==='phone')setMode(p,'email')})}
+['dn'].forEach(p=>{$(p+'Seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(p,b.dataset.m)});
  $(p+'Phone').addEventListener('input',()=>{if(!$(p+'CodeRow').hidden)setMode(p,'phone')})});
 const phoneLogin=async p=>{const out=$(p+'Ok'),btn=$(FM[p]).querySelector('[data-go]');out.style.display='block';
  if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
@@ -1086,7 +1060,22 @@ const phoneLogin=async p=>{const out=$(p+'Ok'),btn=$(FM[p]).querySelector('[data
    out.textContent=error?'الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً بتعديل الرقم أو بالضغط مرة أخرى بعد دقيقة.':'تم الدخول بنجاح.';
    if(error){$(p+'CodeRow').hidden=true;btn.textContent='أرسل رمزاً جديداً'}}}
  finally{btn.disabled=false}};
-const doLogin=p=>{($(FM[p]).dataset.m==='phone')?phoneLogin(p):sendLink($(p+'Email').value.trim(),$(p+'Ok'))};
+/* الدخول بالبريد: يصل رمز يُكتب في الصفحة نفسها (والرابط في الرسالة يعمل أيضاً إن فُتح على الجهاز نفسه) */
+const emailLogin=async p=>{const out=$(p+'Ok'),btn=$(FM[p]).querySelector('[data-go]'),row=$(p+'ECodeRow'),email=$(p+'Email').value.trim().toLowerCase();out.style.display='block';
+ if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
+ btn.disabled=true;
+ try{if(row.hidden){out.textContent='جارٍ الإرسال…';
+   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+   if(error){out.textContent=error.status===429?'طلبات كثيرة خلال وقت قصير. انتظر دقيقة ثم حاول مرة أخرى.':'تعذر الإرسال. تأكد من البريد وحاول مرة أخرى.';return}
+   row.hidden=false;$(p+'ECode').required=true;$(p+'ECode').value='';$(p+'ECode').focus();btn.textContent='تأكيد الدخول';
+   out.innerHTML=`أرسلنا رمز دخول إلى <bdi dir="ltr">${esc(email)}</bdi>. افتح بريدك من أي جهاز، وانسخ الرمز واكتبه في الخانة أعلاه. تفقد مجلد الرسائل غير المرغوب فيها إن لم تجده.`}
+  else{const token=$(p+'ECode').value.replace(/\D/g,'');if(token.length<6){out.textContent='اكتب الرمز كاملاً كما وصلك.';return}
+   out.textContent='جارٍ التحقق…';const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+   if(error){out.textContent='الرمز غير صحيح أو انتهت صلاحيته. تأكد منه، أو اطلب رمزاً جديداً.';row.hidden=true;btn.textContent='أرسل رمزاً جديداً'}
+   else{out.textContent='تم الدخول بنجاح.';justIn=true}}}
+ finally{btn.disabled=false}};
+const doLogin=p=>{($(FM[p]).dataset.m==='phone')?phoneLogin(p):emailLogin(p)};
+$('dnEmail').addEventListener('input',()=>{if(!$('dnECodeRow').hidden){$('dnECodeRow').hidden=true;$('donorForm').querySelector('[data-go]').textContent='أرسل لي رمز الدخول'}});
 
 
 
@@ -1140,6 +1129,13 @@ const loadLive=async()=>{if(!sb)return;try{
 }catch(err){console.warn('تعذر تحميل البيانات من قاعدة البيانات، تُعرض البيانات المدمجة.',err)}};
 
 
+/* الأسر التي يكفلها المتبرع (بيانات عامة دون أسماء) */
+const renderSponsored=list=>{const box=$('dnSpons');if(!box)return;if(!list.length){box.innerHTML='';return}
+ const today=new Date().toISOString().slice(0,10),EK={payment:'كفالة',distribution:'توزيع',appointment:'موعد',pharmacy:'صيدلية'};
+ box.innerHTML=`<div class="card dncamps"><h3>الأسر التي تكفلها</h3><p class="note" style="margin:0">تظهر بيانات عامة فقط حفاظاً على خصوصية الأسر.</p><div class="cl">${list.map(f=>`<div class="ci">
+  <div class="t"><b>ملف <bdi dir="ltr">${esc(f.file_no)}</bdi></b><span class="k">${f.status==='active'?'نشط':'موقوف'}</span></div>
+  <small>${f.area?esc(f.area)+' · ':''}${ar(f.orphans)} أيتام${+f.monthly?' · كفالة '+sdg(f.monthly)+' شهرياً':''}</small>
+  ${(f.events||[]).slice(0,4).map(e=>`<small>${e.done?'✓':'•'} ${esc(e.title)} — ${fmtD(e.date)}${!e.done&&e.date>=today?' (قادم)':''}</small>`).join('')||'<small>ستظهر هنا مواعيد الكفالة والتوزيع.</small>'}</div>`).join('')}</div></div>`};
 /* قائمة الحالات والمشاريع داخل حساب المتبرع */
 const renderDnCamps=()=>{const box=$('dnCamps');if(!box)return;
  const list=[...(C.urgent_hidden==='on'?[]:urgent.map(x=>({...x,k:'u',kl:'عاجل'}))),...projects.map(x=>({...x,k:'p',kl:x.chip||'مشروع'}))];
@@ -1158,35 +1154,21 @@ const renderDonorLive=(user,gifts)=>{const g=gifts.filter(x=>x.status!=='cancell
  ${g.length?`<div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(got)}</strong><span>استلمته المنظمة</span></div><div class="card"><strong>${sdg(used)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-got)}</strong><span>بانتظار الاستلام</span></div></div>
  <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل تبرعاتك وصرفها</h3><div class="feed">${gifts.map(x=>{const [l,c]=x.status==='pledged'&&x.receipt_at?['إشعارك قيد المراجعة','wait']:stLabel[x.status]||[x.status,'wait'];return `<div class="it"><span class="badge ${c}">${esc(l)}</span><b>${esc(names[x.campaign_id]||x.campaign_id)} · ${sdg(x.amount)}</b>${(x.donation_uses||[]).map(u=>`<span>${esc(u.note)} (${sdg(u.amount)} · ${fmtD(u.spent_on)})</span>`).join('')}<span>${fmtD(x.created_at)} · الرقم المرجعي ${esc(x.ref||'')}${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</span>${x.status==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" style="justify-self:start;margin-top:4px" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">أرسل إشعار الدفع</button>`:''}</div>`}).join('')}</div></div></div>`
- :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}<div id="dnCamps"></div>`;renderDnCamps()};
+ :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}<div id="dnSpons"></div><div id="dnCamps"></div>`;renderDnCamps()};
 
-const renderFamilyLive=(f)=>{const today=new Date().toISOString().slice(0,10);const ev=(f.family_events||[]).slice().sort((a,b)=>a.event_date<b.event_date?-1:1);
- const up=ev.filter(x=>!x.done&&x.event_date>=today),past=ev.filter(x=>x.done||x.event_date<today).reverse();
- const kind={payment:'كفالة',distribution:'توزيع',appointment:'موعد',pharmacy:'صيدلية'},ast={new:'جديد',reviewing:'قيد الدراسة',approved:'معتمد',rejected:'غير معتمد'};
- $('familyDash').innerHTML=`${ubar('أسرة مكفولة','ملف رقم '+esc(f.file_no),'home')}
- <div class="kpis"><div class="card"><strong>${ar(f.orphans_count)}</strong><span>أيتام مسجلون في الأسرة</span></div><div class="card"><strong>${sdg(f.monthly_amount)}</strong><span>الكفالة الشهرية</span></div><div class="card"><strong>${up[0]?fmtD(up[0].event_date):'—'}</strong><span>${up[0]?esc(up[0].title):'لا مواعيد قادمة'}</span></div></div>
- <div class="dcols"><div class="card"><h3>المواعيد القادمة</h3><div class="feed">${up.map(x=>`<div class="it"><span class="badge wait">${kind[x.kind]||''}</span><b>${esc(x.title)}</b><span>${fmtD(x.event_date)}${x.amount?' · '+sdg(x.amount):''}</span></div>`).join('')||'<p class="note">ستظهر هنا مواعيد الصرف والتوزيع عند تحديدها.</p>'}</div></div>
- <div class="card"><h3>ما استلمته الأسرة</h3>${past.length?`<div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>التاريخ</th><th>المبلغ</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(x.title)}</td><td>${fmtD(x.event_date)}</td><td>${x.amount?sdg(x.amount):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا يوجد سجل بعد.</p>'}
-  <form id="aidForm" style="margin-top:16px"><label for="aidTxt">طلب مساعدة علاجية</label><textarea id="aidTxt" rows="3" required placeholder="اذكر الحالة والعلاج المطلوب باختصار"></textarea><p style="margin-bottom:0"><button class="btn ghost" type="submit">إرسال الطلب</button></p><div class="ok" id="famOk" role="status"></div></form>
-  ${(f.aid_requests||[]).length?`<div class="feed" style="margin-top:10px">${f.aid_requests.map(r=>`<div class="it"><span class="badge wait">${ast[r.status]||esc(r.status)}</span><span>${esc(r.details)}</span><span>${fmtD(r.created_at)}</span></div>`).join('')}</div>`:''}</div></div>`;
- $('aidForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('famOk');ok.style.display='block';ok.textContent='جارٍ الإرسال…';
-  const {error}=await sb.from('aid_requests').insert({family_id:f.id,details:$('aidTxt').value.trim()});
-  ok.textContent=error?'تعذر إرسال الطلب، حاول مرة أخرى.':'وصل طلبكم إلى لجنة الحالات العلاجية، وسيُطلب منكم التقرير الطبي.';if(!error)e.target.reset()})};
+
 
 const loadAccount=async user=>{
  if(user.email&&!$('dEmail').value)$('dEmail').value=user.email;
  await sb.rpc('claim_my_donations');
- const [d,f]=await Promise.all([
+ const [d,sp]=await Promise.all([
   sb.from('donations').select('id,ref,amount,status,method,phone,txn_no,receipt_at,campaign_id,created_at,donation_uses(amount,note,spent_on)').order('created_at',{ascending:false}),
-  sb.from('families').select('id,file_no,orphans_count,monthly_amount,family_events(kind,title,amount,event_date,done),aid_requests(details,status,created_at)').maybeSingle()]);
- const gifts=d.data||[];renderDonorLive(user,gifts);state.donor=!f.data||gifts.length>0;
- if(f.data)renderFamilyLive(f.data);
-
- state.family=!!f.data;show();
- if(justIn){justIn=false;setTimeout(()=>$(f.data&&!gifts.length?'famportal':'portal').scrollIntoView(),100)}};
+  sb.rpc('my_sponsored')]);
+ renderDonorLive(user,d.data||[]);renderSponsored(sp.error?[]:sp.data||[]);state.donor=true;show();
+ if(justIn){justIn=false;setTimeout(()=>$('portal').scrollIntoView(),100)}};
 let justIn=false;
 
-document.addEventListener('click',e=>{if(!e.target.closest('[data-demo-out]'))return;const fam=!!e.target.closest('#familyDash');if(fam)state.family=false;else state.donor=false;show();$(fam?'fmEmail':'dnEmail').focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-demo-out]'))return;state.donor=false;show();$('dnEmail').focus()});
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-out]'))return;state.donor=state.family=false;if(sb)await sb.auth.signOut();show(state.tab)});
 
 if(sb){

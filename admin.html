@@ -335,9 +335,12 @@ V.registrations=async()=>{
 /* الأسر */
 const famFields=[{k:'file_no',l:'رقم ملف الأسرة / بطاقة اليتيم',req:1,ltr:1,help:'يُملأ تلقائياً برقم الطلب (مثل ASH-1001)، وبه تتابع الأسرة ملفها وتستلم الكفالة والمواد.'},{k:'guardian_name',l:'اسم الأرملة / ولي الأمر',req:1},{k:'deceased_name',l:'اسم الأب المتوفى'},{k:'death_date',l:'تاريخ الوفاة',type:'date'},{k:'phone',l:'رقم الهاتف',type:'tel',req:1,ltr:1},{k:'area',l:'المحلية / الحي'},
  {k:'orphans_count',l:'عدد الأيتام',type:'number',req:1,def:1},{k:'monthly_amount',l:'الكفالة الشهرية (ج.س)',type:'number',def:0},{k:'status',l:'حالة الملف',type:'select',opts:FST},
+ {k:'sponsor_email',l:'بريد أو رقم هاتف الكافل (المتبرع) — اختياري',ltr:1,help:'يرى الكافل في حسابه رقم ملف الأسرة ومنطقتها وعدد الأيتام ومواعيد الصرف فقط، دون أسماء أو أرقام هواتف. يجب أن يكون قد دخل الموقع مرة واحدة على الأقل.'},
  {k:'login_email',l:'بريد أو رقم هاتف دخول الأسرة للبوابة (اختياري)',ltr:1,help:'يجب أن تكون الأسرة قد دخلت الموقع بهذا البريد أو الرقم مرة واحدة على الأقل قبل الربط.'}];
 const familyForm=(v,isNew)=>form(isNew?'ملف أسرة جديد':'تعديل ملف أسرة',famFields,v,async o=>{
- const em=o.login_email;delete o.login_email;if(v._children)o.children=v._children;if(v._req)o.request_id=v._req;
+ const em=o.login_email;delete o.login_email;const spm=o.sponsor_email;delete o.sponsor_email;
+ if(spm){const sid=ok(await sb.rpc('admin_find_user',{p_email:spm}));if(!sid){toast('لم نجد الكافل بهذا البريد أو الرقم. اطلب منه الدخول إلى حسابه في الموقع مرة واحدة أولاً.',true);return false}o.sponsor_id=sid}else if(!isNew&&v.sponsor_email)o.sponsor_id=null;
+if(v._children)o.children=v._children;if(v._req)o.request_id=v._req;
  if(em){const uid=ok(await sb.rpc('admin_find_user',{p_email:em}));if(!uid){toast('لم نجد مستخدماً بهذا البريد أو الرقم. اطلب من الأسرة الدخول من الموقع مرة واحدة أولاً.',true);return false}o.user_id=uid}
  else if(!isNew&&em===null&&v.login_email)o.user_id=null;
  if(isNew)ok(await sb.from('families').insert(o));else ok(await sb.from('families').update(o).eq('id',v.id));toast('حُفظ ملف الأسرة')});
@@ -348,15 +351,15 @@ V.families=async()=>{
  <div class="tools"><input id="fQ" type="search" placeholder="ابحث بالاسم أو رقم الملف أو الهاتف"></div>
  <div class="card scroll" id="fTable"></div>`);
  const draw=q=>{q=(q||'').trim().toLowerCase();const list=rows.filter(x=>!q||[x.file_no,x.guardian_name,x.phone,x.area].some(v=>String(v||'').toLowerCase().includes(q)));
-  $('fTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>الملف</th><th>ولي الأمر</th><th>الأيتام</th><th>الكفالة</th><th>الحالة</th><th>دخول البوابة</th><th></th></tr></thead><tbody>
+  $('fTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>الملف</th><th>ولي الأمر</th><th>الأيتام</th><th>الكفالة</th><th>الحالة</th><th>دخول البوابة</th><th>الكافل</th><th></th></tr></thead><tbody>
   ${list.map(x=>`<tr><td><b>${esc(x.file_no)}</b></td><td>${esc(x.guardian_name)}<span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span><span class="sub">${esc(x.area||'')}</span></td><td>${ar(x.orphans_count)}</td><td>${sdg(x.monthly_amount)}</td>
-  <td>${badge(FST,x.status,['paused'],['closed'])}</td><td>${x.user_id?`<span class="sub" dir="ltr">${esc(mail[x.user_id]||'مرتبط')}</span>`:'<span class="sub">غير مرتبط</span>'}</td>
+  <td>${badge(FST,x.status,['paused'],['closed'])}</td><td>${x.user_id?`<span class="sub" dir="ltr">${esc(mail[x.user_id]||'مرتبط')}</span>`:'<span class="sub">غير مرتبط</span>'}</td><td>${x.sponsor_id?`<span class="sub" dir="ltr">${esc(mail[x.sponsor_id]||'مرتبط')}</span>`:'<span class="sub">—</span>'}</td>
   <td><button class="btn ghost sm" data-ev="${x.id}">المواعيد والاستلام</button> <button class="btn ghost sm" data-ef="${x.id}">تعديل</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد ملفات أسر بعد. يمكنك إنشاؤها من طلبات التسجيل أو بزر «ملف أسرة جديد».</div>'};
  draw();$('fQ').oninput=e=>draw(e.target.value);
  $('xls').onclick=()=>exportCSV('الأسر-المكفولة',[['رقم الملف',x=>x.file_no],['الأرملة / ولي الأمر',x=>x.guardian_name],['الهاتف',x=>x.phone],['المنطقة',x=>x.area],['الأب المتوفى',x=>x.deceased_name],['تاريخ الوفاة',x=>x.death_date],['عدد الأيتام',x=>x.orphans_count],['الأبناء',x=>(x.children||[]).map(k=>`${k.name} (${k.gender||''} ${k.dob||''})`).join(' | ')],['الكفالة الشهرية',x=>x.monthly_amount],['الحالة',x=>FST[x.status]||x.status],['بريد البوابة',x=>mail[x.user_id]||'']],rows);
  $('fAdd').onclick=async()=>{if(await familyForm({status:'active',orphans_count:1,monthly_amount:0},true))V.families()};
  $('main').onclick=async e=>{
-  const ef=e.target.closest('[data-ef]');if(ef){const x=rows.find(r=>r.id===ef.dataset.ef);if(await familyForm({...x,login_email:mail[x.user_id]||''},false))V.families();return}
+  const ef=e.target.closest('[data-ef]');if(ef){const x=rows.find(r=>r.id===ef.dataset.ef);if(await familyForm({...x,login_email:mail[x.user_id]||'',sponsor_email:mail[x.sponsor_id]||''},false))V.families();return}
   const ev=e.target.closest('[data-ev]');if(ev)familyEvents(rows.find(r=>r.id===ev.dataset.ev))};
 };
 const familyEvents=async fam=>{
