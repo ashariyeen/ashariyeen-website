@@ -168,7 +168,7 @@ const STAFF={admin:'مدير الموقع',supervisor:'مشرف المحتوى',
 const PERM={
  admin:{tabs:'*',w:['settings','content','campaigns','news','donations','reg','aid','msg','families','del','users','audit']},
  supervisor:{tabs:['overview','campaigns','news','partners','pharmacy','content','registrations','aid','messages'],w:['content','campaigns','news','msg']},
- officer:{tabs:['overview','donations','registrations','families','aid','messages'],w:['donations','reg','aid','msg','families']}};
+ officer:{tabs:['overview','donations','registrations','families','aid','messages','broadcast'],w:['donations','reg','aid','msg','families']}};
 let RL=null;const can=k=>!!PERM[RL]?.w.includes(k);const tabOk=t=>PERM[RL]&&(PERM[RL].tabs==='*'||PERM[RL].tabs.includes(t));
 const SETTING_KEYS=['phone_login','bank_name','bank_account','bank_holder','contact_phone','website','social','org_name'];
 const applyPerm=()=>{const m=$('main');if(!m||!RL)return;
@@ -214,7 +214,7 @@ const exportCSV=(name,cols,rows)=>{
 const xbtn='<button class="btn ghost" id="xls" type="button">⤓ تصدير إلى Excel</button>';
 
 /* ===== الأقسام ===== */
-const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['pharmacy','أصناف الصيدلية'],['content','محتوى الموقع'],['users','المستخدمون والصلاحيات'],['audit','سجل النشاط']];
+const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['broadcast','الرسائل الجماعية والتذكير'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['pharmacy','أصناف الصيدلية'],['content','محتوى الموقع'],['users','المستخدمون والصلاحيات'],['audit','سجل النشاط']];
 let camps=[];const campName=id=>camps.find(c=>c.id===id)?.title||id;
 const loadCamps=async()=>{camps=ok(await sb.from('campaigns').select('*').order('sort'))};
 let CN={},cntAt=0;
@@ -461,6 +461,43 @@ V.news=async()=>{
   catch(err){fail(err,'الحفظ')}};
 };
 
+/* الرسائل الجماعية والتذكير الشهري */
+const AUD={all:'جميع المسجلين في الموقع',monthly:'المشتركون في التذكير الشهري',donors:'كل من تبرع (بالبريد أو الهاتف)'};
+const waNum=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='249'+d.slice(1);else if(d.length===9)d='249'+d;return d.length>=10?d:''};
+V.broadcast=async()=>{
+ const [rm,lg]=await Promise.all([sb.from('reminders').select('*').order('day_of_month'),sb.from('broadcasts').select('*').order('at',{ascending:false}).limit(30)]);
+ const rems=ok(rm)||[],logs=lg.data||[];let aud=[];
+ M(`<div class="phead"><h2>الرسائل الجماعية والتذكير</h2></div>
+ <div class="grid2">
+ <form class="card" id="bcForm" style="display:grid;gap:4px;align-content:start"><h3 style="margin:0">رسالة جديدة</h3>
+  <label for="bcAud">إلى</label><select id="bcAud">${opts(AUD,'all')}</select><span class="note" id="bcCount"></span>
+  <label for="bcSub">عنوان الرسالة</label><input id="bcSub" required maxlength="150" placeholder="مثال: موعد صرف كفالة يناير">
+  <label for="bcBody">نص الرسالة</label><textarea id="bcBody" rows="6" required placeholder="السلام عليكم {الاسم}،&#10;نذكّركم بموعد التبرع الشهري…"></textarea>
+  <span class="note">اكتب {الاسم} ليُستبدل باسم كل مستلم.</span>
+  <div class="fgrid"><div><label for="bcBtn">نص الزر (اختياري)</label><input id="bcBtn" placeholder="تبرّع الآن"></div><div><label for="bcUrl">رابط الزر</label><input id="bcUrl" type="url" dir="ltr" placeholder="https://ashariyeen.com"></div></div>
+  <div class="dacts"><button class="btn" type="submit">إرسال بالبريد</button><button class="btn ghost" type="button" id="bcWa">تجهيز رسائل الواتساب</button></div>
+  <p class="note" style="margin:4px 0 0">البريد يُرسل تلقائياً لكل من له بريد. الواتساب: تُجهَّز رسالة كل شخص، وتضغط «إرسال» لكل واحد منهم من هاتفك أو حاسوبك.</p></form>
+ <div class="card" style="align-content:start"><h3 style="margin:0 0 8px">قائمة الواتساب</h3><div id="waList"><p class="note">اكتب الرسالة ثم اضغط «تجهيز رسائل الواتساب».</p></div></div>
+ </div>
+ <div class="card scroll" style="margin-top:14px"><div class="phead" style="margin:0 0 8px"><h3 style="margin:0">التذكير الشهري بالتبرع (${ar(rems.filter(r=>r.active).length)} مفعّل)</h3><button class="btn ghost sm" type="button" id="remNow">إرسال تذكيرات اليوم الآن</button></div>
+ ${rems.length?`<table class="stack"><thead><tr><th>المتبرع</th><th>الواتساب</th><th>الوجهة</th><th>المبلغ</th><th>اليوم</th><th>آخر تذكير</th><th>الحالة</th><th></th></tr></thead><tbody>${rems.map(r=>`<tr><td><b>${esc(r.name||'—')}</b><span class="sub" dir="ltr" style="text-align:end">${esc(r.email||'')}</span></td><td dir="ltr" style="text-align:end">${esc(r.whatsapp||'')}</td><td>${esc(campName(r.campaign_id)||'—')}</td><td>${r.amount?sdg(r.amount):'—'}</td><td>${ar(r.day_of_month)}</td><td>${r.last_sent?fmtD(r.last_sent):'—'}</td><td>${r.active?'<span class="badge">مفعّل</span>':'<span class="badge off">موقوف</span>'}</td>
+ <td><div class="nacts">${waNum(r.whatsapp)?`<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(r.whatsapp)}?text=${encodeURIComponent(`السلام عليكم ${r.name||''}، نذكّركم بموعد تبرعكم الشهري${r.campaign_id?' لـ«'+campName(r.campaign_id)+'»':''}${r.amount?' بمبلغ '+ar(r.amount)+' ج.س':''}. جزاكم الله خيراً.\nللتبرع: https://ashariyeen.com/${r.campaign_id?'?c='+r.campaign_id:''}`)}">واتساب</a>`:''}<button class="btn ghost sm" type="button" data-rt="${r.id}">${r.active?'إيقاف':'تفعيل'}</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا يوجد مشتركون في التذكير بعد. يشترك المتبرع بخانة «ذكّرني بموعد هذا التبرع كل شهر» في نافذة التبرع.</div>'}
+ <p class="note">يُرسل التذكير بالبريد تلقائياً كل يوم الساعة 9 صباحاً لمن حلّ موعده. ولإرسال تذكير الواتساب اضغط زر «واتساب» بجانب كل متبرع.</p></div>
+ <div class="card scroll" style="margin-top:14px"><h3>سجل الإرسال</h3>${logs.length?`<table class="stack"><thead><tr><th>الوقت</th><th>المرسل</th><th>إلى</th><th>العنوان</th><th>عدد الرسائل</th></tr></thead><tbody>${logs.map(l=>`<tr><td>${fmtD(l.at)}</td><td dir="ltr" style="text-align:end">${esc(l.sent_by||'')}</td><td>${l.audience==='reminders'?'التذكير الشهري':AUD[l.audience]||esc(l.audience)}</td><td>${esc(l.subject||'')}</td><td>${ar(l.recipients)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لم تُرسل رسائل بعد.</div>'}</div>`);
+ const loadAud=async()=>{$('bcCount').textContent='جارٍ العدّ…';try{aud=ok(await sb.rpc('admin_audience',{p_audience:$('bcAud').value}))||[];
+  $('bcCount').textContent=`${ar(aud.length)} مستلم: ${ar(aud.filter(x=>/@/.test(x.email||'')).length)} لهم بريد، و${ar(aud.filter(x=>waNum(x.whatsapp)).length)} لهم واتساب.`}catch(err){$('bcCount').textContent='';fail(err,'تحميل المستلمين')}};
+ $('bcAud').onchange=loadAud;loadAud();
+ $('bcForm').onsubmit=async e=>{e.preventDefault();const n=aud.filter(x=>/@/.test(x.email||'')).length;if(!n){toast('لا يوجد في هذه القائمة من له بريد.',true);return}
+  if(!await form('تأكيد الإرسال',[],{},()=>true,`<p>ستُرسل الرسالة «${esc($('bcSub').value)}» بالبريد إلى <b>${ar(n)}</b> مستلم. لا يمكن التراجع بعد الإرسال.</p>`,null,['نعم، أرسل','إلغاء']))return;
+  const b=e.submitter;b.disabled=true;try{const c=ok(await sb.rpc('admin_broadcast',{p_audience:$('bcAud').value,p_subject:$('bcSub').value.trim(),p_body:$('bcBody').value,p_btn_text:$('bcBtn').value.trim()||null,p_btn_url:$('bcUrl').value.trim()||null}));toast(`أُرسلت ${ar(c)} رسالة بالبريد`);V.broadcast()}catch(err){fail(err,'الإرسال')}finally{b.disabled=false}};
+ $('bcWa').onclick=()=>{const body=$('bcBody').value.trim(),sub=$('bcSub').value.trim();if(!body){toast('اكتب نص الرسالة أولاً.',true);return}
+  const list=aud.filter(x=>waNum(x.whatsapp));
+  $('waList').innerHTML=list.length?`<p class="note" style="margin:0 0 8px">${ar(list.length)} رقم. اضغط «إرسال» بجانب كل اسم، فتُفتح المحادثة والرسالة جاهزة.</p><div class="scroll" style="max-height:420px"><table class="stack"><tbody>${list.map(x=>`<tr><td><b>${esc(x.name||'—')}</b><span class="sub" dir="ltr" style="text-align:end">${esc(x.whatsapp)}</span></td><td style="text-align:end"><a class="btn sm" target="_blank" rel="noopener" data-sent href="https://wa.me/${waNum(x.whatsapp)}?text=${encodeURIComponent((sub?sub+'\n\n':'')+body.replaceAll('{الاسم}',x.name||'أخانا الكريم'))}">إرسال</a></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا يوجد في هذه القائمة من له رقم واتساب.</p>'};
+ $('main').onclick=async e=>{const s=e.target.closest('[data-sent]');if(s){s.textContent='✓ فُتحت';s.classList.add('ghost')}
+  const t=e.target.closest('[data-rt]');if(t){const r=rems.find(x=>x.id===t.dataset.rt);try{ok(await sb.from('reminders').update({active:!r.active}).eq('id',r.id));V.broadcast()}catch(err){fail(err,'التحديث')}}
+  if(e.target.closest('#remNow')){try{const c=ok(await sb.rpc('send_due_reminders'));toast(c?`أُرسل ${ar(c)} تذكير بالبريد`:'لا توجد تذكيرات مستحقة اليوم');V.broadcast()}catch(err){fail(err,'الإرسال')}}};
+};
+
 /* محتوى الموقع */
 const TXT=[
  ['الواجهة الرئيسية',[['hero_kicker','السطر الصغير أعلى العنوان'],['hero_title','العنوان (الجزء الأبيض)'],['hero_highlight','العنوان (الجزء الذهبي)'],['hero_hadith','الحديث تحت العنوان','textarea'],['hero_hadith_src','مصدر الحديث'],['hero_text','النص التعريفي','textarea'],['stats_note','ملاحظة تحت شريط الأرقام (اتركها فارغة لإخفائها)']]],
@@ -580,7 +617,7 @@ V.users=async()=>{
  <td style="text-align:end">${self(x)?'':`<button class="btn red sm" type="button" data-udel="${x.id}" data-mail="${esc(x.email||x.phone||'')}">حذف</button>`}</td></tr>`;
  M(`<div class="phead"><h2>المستخدمون والصلاحيات</h2><button class="btn gold" id="uAdd" type="button">+ إضافة موظف</button></div>
  <div class="card" style="margin-bottom:14px"><h3>مستويات الإدارة</h3><div class="scroll"><table class="stack perm"><thead><tr><th>الصلاحية</th><th>مدير الموقع</th><th>مشرف المحتوى</th><th>موظف الطلبات والمتابعة</th></tr></thead><tbody>
- ${[['نصوص الموقع والقوائم والأخبار والحالات والمشاريع','✓','✓','—'],['الإعدادات الأساسية (الحساب البنكي، الهاتف، المنصات، الدخول بالهاتف)','✓','—','—'],['الاطلاع على طلبات التسجيل والعلاج والرسائل','✓','✓','✓'],['تحديث حالات الطلبات وفرزها، وإنشاء ملفات الأسر ومواعيدها','✓','—','✓'],['مراجعة التبرعات وإشعارات الدفع وتأكيدها وتسجيل الصرف','✓','—','✓'],['الرد على الرسائل وتحديث حالتها','✓','✓','✓'],['الحذف النهائي للتبرعات والطلبات والرسائل','✓','—','—'],['إدارة المستخدمين والصلاحيات، وسجل النشاط','✓','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td style="text-align:center;font-weight:800;color:${c==='✓'?'var(--g)':'var(--mute)'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ ${[['نصوص الموقع والقوائم والأخبار والحالات والمشاريع','✓','✓','—'],['الإعدادات الأساسية (الحساب البنكي، الهاتف، المنصات، الدخول بالهاتف)','✓','—','—'],['الاطلاع على طلبات التسجيل والعلاج والرسائل','✓','✓','✓'],['تحديث حالات الطلبات وفرزها، وإنشاء ملفات الأسر ومواعيدها','✓','—','✓'],['مراجعة التبرعات وإشعارات الدفع وتأكيدها وتسجيل الصرف','✓','—','✓'],['الرد على الرسائل وتحديث حالتها','✓','✓','✓'],['الرسائل الجماعية بالبريد والواتساب والتذكير الشهري','✓','—','✓'],['الحذف النهائي للتبرعات والطلبات والرسائل','✓','—','—'],['إدارة المستخدمين والصلاحيات، وسجل النشاط','✓','—','—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td style="text-align:center;font-weight:800;color:${c==='✓'?'var(--g)':'var(--mute)'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <p class="note" style="margin:8px 0 0">الصلاحيات مطبّقة في قاعدة البيانات نفسها: حتى لو حاول أحد تجاوز الواجهة، ترفض قاعدة البيانات أي عملية خارج صلاحيات دوره.</p></div>
  <div class="card scroll" style="margin-bottom:14px"><h3>فريق العمل (${ar(staff.length)})</h3>${staff.length?`<table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th><th></th></tr></thead><tbody>${staff.map(row).join('')}</tbody></table>`:'<div class="empty">لا يوجد موظفون بعد.</div>'}</div>
  <details class="card fold"><summary>جميع المستخدمين (${ar(rows.length)})</summary><div class="scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th><th></th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div></details>

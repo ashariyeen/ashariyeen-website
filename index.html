@@ -547,7 +547,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
-.dncamps{margin-top:14px}.dncamps h3{margin:0 0 4px}
+.dncamps{margin-top:14px}
+.prof{max-width:760px}.prof form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}.prof input{margin:0}
+@media(max-width:640px){.prof form{grid-template-columns:1fr}}.dncamps h3{margin:0 0 4px}
 .dncamps .cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
 .dncamps .ci{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:var(--card)}
 .dncamps .ci .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.dncamps .ci b{font-size:15.5px;line-height:1.45}
@@ -694,7 +696,7 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
  </fieldset>
  <fieldset><legend>بيانات الأسرة</legend>
   <div class="frow3"><div><label for="fWid">اسم الأرملة / ولي الأمر</label><input id="fWid" required autocomplete="off"></div>
-  <div><label for="fPhone">رقم الهاتف</label><input id="fPhone" type="tel" inputmode="tel" required></div>
+  <div><label for="fPhone">رقم الواتساب</label><input id="fPhone" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxx" required></div>
   <div><label for="fArea">المحلية / الحي</label><input id="fArea" required></div></div>
   <div class="frow3"><div><label for="fCount">عدد الأبناء</label><select id="fCount" required></select></div>
   <div><label for="fNeed">أهم الاحتياجات</label><select id="fNeed"><option>كفالة شهرية</option><option>دعم التعليم</option><option>علاج / دواء</option><option>أكثر من احتياج</option></select></div>
@@ -744,8 +746,9 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
  </div>
  <div class="payinfo" id="payInfo"></div>
  <label for="dName">اسمك (يظهر في حسابك فقط)</label><input id="dName">
- <label for="dPhone">رقم الهاتف (للتواصل معك بشأن التبرع)</label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" required>
+ <label for="dPhone">رقم الواتساب (إلزامي، للتواصل معك بشأن التبرع)</label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx" required>
  <label for="dEmail">بريدك الإلكتروني (اختياري: تصلك رسالة عند استلام تبرعك وعند صرفه)</label><input id="dEmail" type="email" autocomplete="email">
+ <label class="cons"><input type="checkbox" id="dRem"> ذكّرني بموعد هذا التبرع كل شهر بالبريد والواتساب (يلزم كتابة البريد)</label>
  <label class="cons"><input type="checkbox" id="dCons" required> أوافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> وحفظ بياناتي لهذا الغرض.</label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
  <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">تأكيد التبرع</button></p>
  <div class="ok" id="donOk" role="status"></div>
@@ -947,7 +950,8 @@ $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  const msg=t=>{$('donOk').style.display='block';$('donOk').textContent=t};
  if($('donForm').querySelector('.hp').value)return msg('شكراً لك.');
  const a=+$('dAmt').value;if(!a)return msg('اختر مبلغاً أولاً.');
- const ph=$('dPhone').value.trim();if(ph.replace(/\D/g,'').length<9)return msg('اكتب رقم هاتف صحيحاً حتى نتواصل معك بشأن التبرع.');
+ const ph=$('dPhone').value.trim();if(ph.replace(/\D/g,'').length<9)return msg('اكتب رقم الواتساب صحيحاً حتى نتواصل معك بشأن التبرع.');
+ if($('dRem').checked&&!$('dEmail').value.trim())return msg('لتفعيل التذكير الشهري اكتب بريدك الإلكتروني.');
  const t=$('dProj').selectedOptions[0]?.textContent||'',pm=document.querySelector('input[name=pm]:checked').value;
  if(!sb)return msg(`نسخة تجريبية: سُجّل تعهدك بمبلغ ${sdg(a)} لـ«${t}».`);
  const btn=$('donForm').querySelector('[type=submit]');btn.disabled=true;msg('جارٍ تسجيل التبرع…');
@@ -955,6 +959,9 @@ $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  btn.disabled=false;
  if(error){console.warn(error);return msg(/limit|حد/i.test(error.message||'')?'سُجّلت تبرعات كثيرة بهذا الرقم اليوم. إن كنت تريد تبرعاً آخر، فتواصل معنا مباشرة.':'تعذر تسجيل التبرع الآن. حاول مرة أخرى بعد قليل أو تواصل معنا.')}
  msg(`جزاك الله خيراً. سُجّل تعهدك بمبلغ ${sdg(a)} لـ«${t}». رقمك المرجعي: ${data}. ${pm==='bank'?'اكتب هذا الرقم في خانة الملاحظات عند التحويل.':'يظهر التبرع في حسابك بعد أن تؤكد المنظمة استلامه.'}`);
+ if($('dRem').checked){const em=$('dEmail').value.trim();if(em){let uid=null;try{uid=(await sb.auth.getUser()).data?.user?.id||null}catch(_){}
+   const {error:re}=await sb.from('reminders').insert({user_id:uid,name:$('dName').value.trim()||null,email:em.toLowerCase(),whatsapp:ph,campaign_id:$('dProj').value||null,amount:a,day_of_month:Math.min(new Date().getDate(),28)});
+   if(!re)$('donOk').insertAdjacentText('beforeend',` سنذكّرك بهذا التبرع يوم ${Math.min(new Date().getDate(),28)} من كل شهر.`)}}
  if(pm==='bank'){btn.hidden=true;rcptForm($('rcptBox'),data,ph)}});
 
 /* نافذة الرسائل */
@@ -1270,17 +1277,38 @@ const renderDonorLive=(user,gifts)=>{$('donorInTxt').innerHTML=`أنت داخل 
  ${g.length?`<div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(got)}</strong><span>استلمته المنظمة</span></div><div class="card"><strong>${sdg(used)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-got)}</strong><span>بانتظار الاستلام</span></div></div>
  <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل تبرعاتك وصرفها</h3><div class="feed">${gifts.map(x=>{const [l,c]=x.status==='pledged'&&x.receipt_at?['إشعارك قيد المراجعة','wait']:stLabel[x.status]||[x.status,'wait'];return `<div class="it"><span class="badge ${c}">${esc(l)}</span><b>${esc(names[x.campaign_id]||x.campaign_id)} · ${sdg(x.amount)}</b>${(x.donation_uses||[]).map(u=>`<span>${esc(u.note)} (${sdg(u.amount)} · ${fmtD(u.spent_on)})</span>`).join('')}<span>${fmtD(x.created_at)} · الرقم المرجعي ${esc(x.ref||'')}${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</span>${x.status==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" style="justify-self:start;margin-top:4px" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">أرسل إشعار الدفع</button>`:''}</div>`}).join('')}</div></div></div>`
- :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}<div id="dnSpons"></div><div id="dnCamps"></div>`;renderDnCamps()};
+ :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}<div id="dnSpons"></div><div id="dnRem"></div><div id="dnCamps"></div>`;renderDnCamps()};
 
 
 
+/* إكمال بيانات الحساب: رقم الواتساب إلزامي */
+const needProfile=(user,done)=>{state.donor=true;show();
+ $('donorInTxt').innerHTML=`أنت داخل حسابك: <bdi dir="ltr"><b>${esc(uLabel(user))}</b></bdi>`;
+ $('donorDash').innerHTML=`<div class="card prof"><h3>أكمل بيانات حسابك</h3><p class="note" style="margin:0 0 6px">رقم الواتساب إلزامي: عليه نرسل إليك تأكيد التبرعات ومواعيدها وأخبار المنظمة.</p>
+ <form id="profForm"><div><label for="pfName">الاسم</label><input id="pfName" autocomplete="name" required></div><div><label for="pfWa">رقم الواتساب</label><input id="pfWa" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxx" required></div>
+ <button class="btn" type="submit">حفظ والمتابعة</button></form><div class="ok" id="pfOk" role="status"></div></div>`;
+ $('profForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('pfOk');ok.style.display='block';
+  const wa=normPhone($('pfWa').value);if(!wa){ok.textContent='اكتب رقم الواتساب كاملاً، مثل 0912345678.';return}
+  ok.textContent='جارٍ الحفظ…';const {error}=await sb.from('profiles').update({full_name:$('pfName').value.trim(),whatsapp:wa}).eq('id',user.id);
+  if(error){console.warn(error);ok.textContent='تعذر الحفظ. حاول مرة أخرى.';return}done()})};
+const renderReminders=list=>{const box=$('dnRem');if(!box)return;if(!list.length){box.innerHTML='';return}
+ box.innerHTML=`<div class="card dncamps"><h3>تذكيراتي الشهرية</h3><div class="cl">${list.map(r=>`<div class="ci"><div class="t"><b>${esc(names[r.campaign_id]||'تبرع شهري')}</b><span class="k">${r.active?'مفعّل':'موقوف'}</span></div>
+  <small>${r.amount?sdg(r.amount)+' · ':''}يوم ${ar(r.day_of_month)} من كل شهر</small>
+  <div class="jb" style="display:flex;gap:6px"><button class="btn ghost" type="button" data-rmt="${r.id}" data-on="${r.active?1:0}" style="flex:1;min-height:36px;font-size:14px">${r.active?'إيقاف':'تفعيل'}</button><button class="btn ghost" type="button" data-rmd="${r.id}" style="min-height:36px;font-size:14px">حذف</button></div></div>`).join('')}</div></div>`};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-rmt],[data-rmd]');if(!t||!sb)return;
+ if(t.dataset.rmt)await sb.from('reminders').update({active:t.dataset.on!=='1'}).eq('id',t.dataset.rmt);else if(confirm('حذف هذا التذكير؟'))await sb.from('reminders').delete().eq('id',t.dataset.rmd);else return;
+ const {data}=await sb.from('reminders').select('*').order('created_at');renderReminders(data||[])});
 const loadAccount=async user=>{
  if(user.email&&!$('dEmail').value)$('dEmail').value=user.email;
+ const pr=await sb.from('profiles').select('full_name,whatsapp').eq('id',user.id).maybeSingle();
+ if(!pr.error&&pr.data&&!pr.data.whatsapp)return needProfile(user,()=>loadAccount(user));
+ if(pr.data?.whatsapp&&!$('dPhone').value)$('dPhone').value='0'+String(pr.data.whatsapp).replace(/\D/g,'').replace(/^249/,'');
+ if(pr.data?.full_name&&!$('dName').value)$('dName').value=pr.data.full_name;
  await sb.rpc('claim_my_donations');
- const [d,sp]=await Promise.all([
+ const [d,sp,rm]=await Promise.all([
   sb.from('donations').select('id,ref,amount,status,method,phone,txn_no,receipt_at,campaign_id,created_at,donation_uses(amount,note,spent_on)').order('created_at',{ascending:false}),
-  sb.rpc('my_sponsored')]);
- renderDonorLive(user,d.data||[]);renderSponsored(sp.error?[]:sp.data||[]);state.donor=true;show();
+  sb.rpc('my_sponsored'),sb.from('reminders').select('*').order('created_at')]);
+ renderDonorLive(user,d.data||[]);renderSponsored(sp.error?[]:sp.data||[]);renderReminders(rm.error?[]:rm.data||[]);state.donor=true;show();
  if(justIn){justIn=false;setTimeout(()=>$('portal').scrollIntoView(),100)}};
 let justIn=false;
 

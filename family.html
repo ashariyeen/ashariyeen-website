@@ -203,7 +203,15 @@ const renderLink=user=>{$('dash').innerHTML=`${ubar('بوابة الأسرة',es
   const {data,error}=await sb.rpc('link_my_family',{p_code:$('lkCode').value,p_phone:$('lkPhone').value});
   if(error){const m=error.message||'';ok.textContent=/لم نجد/.test(m)?'لم نجد ملف أسرة بهذا الرقم ورقم الهاتف. إن كان الطلب ما يزال قيد الدراسة، فانتظروا قبوله.':/آخر/.test(m)?m+'. تواصلوا مع المنظمة.':'تعذر الربط الآن. حاولوا مرة أخرى.';return}
   ok.textContent='تم ربط الحساب بملف '+data+'.';load(user)})};
-const load=async user=>{const {data:f,error}=await sb.from('families').select('id,file_no,status,orphans_count,monthly_amount,family_events(kind,title,amount,event_date,done),aid_requests(details,status,created_at)').eq('user_id',user.id).maybeSingle();
+const needProfile=user=>{$('loginBox').hidden=true;$('dash').innerHTML=`${ubar('بوابة الأسرة',esc(uLabel(user)))}
+ <div class="card link"><h3>أكملوا بيانات الحساب</h3><p class="note" style="margin:0 0 6px">رقم الواتساب إلزامي: عليه نرسل إليكم مواعيد صرف الكفالة والتوزيع.</p>
+ <form id="pfForm"><div><label for="pfName">اسم ولي الأمر</label><input id="pfName" required></div><div><label for="pfWa">رقم الواتساب</label><input id="pfWa" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxx" required></div><button class="btn" type="submit">حفظ والمتابعة</button></form>
+ <div class="ok" id="pfOk" role="status"></div></div>`;
+ $('pfForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('pfOk');ok.style.display='block';const wa=normPhone($('pfWa').value);
+  if(!wa){ok.textContent='اكتبوا رقم الواتساب كاملاً، مثل 0912345678.';return}ok.textContent='جارٍ الحفظ…';
+  const {error}=await sb.from('profiles').update({full_name:$('pfName').value.trim(),whatsapp:wa}).eq('id',user.id);
+  if(error){ok.textContent='تعذر الحفظ. حاولوا مرة أخرى.';return}load(user)})};
+const load=async user=>{const pr=await sb.from('profiles').select('whatsapp').eq('id',user.id).maybeSingle();if(!pr.error&&pr.data&&!pr.data.whatsapp)return needProfile(user);const {data:f,error}=await sb.from('families').select('id,file_no,status,orphans_count,monthly_amount,family_events(kind,title,amount,event_date,done),aid_requests(details,status,created_at)').eq('user_id',user.id).maybeSingle();
  $('loginBox').hidden=true;if(error)console.warn(error);if(f)renderFamily(user,f);else renderLink(user)};
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-out]'))return;if(sb)await sb.auth.signOut();$('dash').innerHTML='';$('loginBox').hidden=false;reset();$('lgOk').style.display='none'});
 
