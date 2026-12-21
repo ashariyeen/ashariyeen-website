@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — منظمة الأشعريين</title>
+<meta name="claude:search" content="لوحة تحكم عربية لإدارة موقع منظمة خيرية لكفالة الأيتام: تأكيد التبرعات وتسجيل صرفها، وإدارة الحالات العاجلة والمشاريع، وطلبات تسجيل الأسر وملفاتها ومواعيدها، وطلبات المساعدة العلاجية، ونصوص الموقع وأرقامه، والمستخدمين. تصميم أخضر بسيط بقائمة جانبية وجداول.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5ef,#10150c);--card:light-dark(#ffffff,#1a2213);--ink:light-dark(#1d2614,#eef2e6);--mute:light-dark(#5b6450,#a9b39c);--line:light-dark(#e3e6da,#2c3822);--g:#557a2a;--gd:light-dark(#2e4714,#0c1407);--gl:light-dark(#eaf1df,#223015);--gold:#e2a227;--red:#c2412d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Tajawal,sans-serif;line-height:1.25;margin:0 0 .5em}
+h2{font-size:26px}h3{font-size:18px}
+a{color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:10px;border:0;font:700 15px Tajawal,sans-serif;cursor:pointer;text-decoration:none;background:var(--g);color:#fff;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#1d2614}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.red{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 40%,transparent)}
+.btn.sm{min-height:34px;padding:0 11px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;font:16px Tajawal,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--g)}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.note{font-size:13.5px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .sub{display:block;font-size:13px;color:var(--mute)}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--gl);color:var(--g);white-space:nowrap}
+.badge.wait{background:color-mix(in srgb,var(--gold) 22%,transparent);color:light-dark(#7a5200,#f0c36a)}
+.badge.off{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--gd);color:#eef2e6}
+.top .in{display:flex;align-items:center;gap:12px;padding:10px 18px;min-height:62px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:10px;font:700 16px "Noto Kufi Arabic",sans-serif;color:#fff;text-decoration:none}
+.top .brand img{width:38px;height:40px}
+.top .brand small{font:500 13px Tajawal;color:#b7c4a2;display:block}
+.top .who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:#cfdabd;flex-wrap:wrap}
+.top .btn.ghost{color:#eef2e6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+</style>
+<header class="top"><div class="in">
+ <a class="brand" href="admin.html"><img src="logo-light.png" alt=""><span>لوحة التحكم<small>منظمة الأشعريين لكفالة الأيتام</small></span></a>
+ <div class="who"><span id="whoEmail"></span><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">عرض الموقع</a><button class="btn ghost sm" id="outBtn" hidden>تسجيل الخروج</button></div>
+</div></header>
+
+<style>
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;max-width:1400px;margin:0 auto;padding:22px 18px 60px}
+.side{position:sticky;top:16px;align-self:start;display:grid;gap:4px}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500}
+.side a:hover{background:var(--gl)}
+.side a[aria-current=page]{background:var(--g);color:#fff;font-weight:700}
+.side a b{font-size:12px;background:var(--gold);color:#1d2614;border-radius:20px;padding:0 8px;min-width:22px;text-align:center}
+.side a b:empty{display:none}
+.phead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.phead h2{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tools input,.tools select{width:auto;min-width:180px;flex:1 1 180px;max-width:320px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:18px}
+.kpis a{text-decoration:none;color:inherit}
+.kpis .card{height:100%}.kpis strong{display:block;font:700 26px "Noto Kufi Arabic",sans-serif;color:var(--g)}.kpis span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.lrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr)) auto;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lrow label{margin-top:0}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.side a{flex:none;white-space:nowrap}}
+</style>
+<div class="shell" id="shell" hidden>
+ <nav class="side" id="side" aria-label="أقسام لوحة التحكم"></nav>
+ <main id="main"><p class="note">جارٍ التحميل…</p></main>
+</div>
+
+<style>
+.gate{max-width:440px;margin:60px auto;padding:0 18px}
+.ok{background:var(--gl);color:var(--g);border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:700}
+</style>
+<div class="gate" id="gate">
+ <div class="card">
+  <h2>دخول الإدارة</h2>
+  <p class="note" id="gateMsg">اكتب بريد الإدارة، وسيصلك رابط دخول.</p>
+  <form id="loginForm">
+   <label for="lgEmail">البريد الإلكتروني</label><input id="lgEmail" type="email" autocomplete="email" required>
+   <p style="margin-bottom:0"><button class="btn" type="submit">أرسل لي رابط الدخول</button></p>
+   <div class="ok" id="lgOk" role="status" hidden></div>
+  </form>
+ </div>
+</div>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(620px,calc(100% - 20px));max-height:calc(100dvh - 30px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,18,6,.55)}
+.dl{padding:20px 22px 22px}.dl h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{background:none;border:0;color:inherit;font-size:26px;cursor:pointer;min-width:42px;min-height:42px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.fgrid .wide{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+.dacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 30px);background:var(--gd);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:50}
+.toast.bad{background:var(--red)}
+</style>
+<dialog id="dlg"><form class="dl" id="dlgForm"></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* ===== الإعداد ===== */
+const SB_URL='https://gqhiwgutbkbmfmpblvfi.supabase.co',SB_KEY='sb_publishable_tSadFXAQo_5G7SZOfC6gyQ_ErDmuExB';
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){console.warn(e)}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>Number(n||0).toLocaleString('ar-EG');
+const sdg=n=>ar(n)+' ج.س';
+const fmtD=s=>{if(!s)return '';const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T00:00':s);return isNaN(d)?'':d.toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'})};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let tt;const toast=(t,bad)=>{const el=$('toast');el.textContent=t;el.className='toast'+(bad?' bad':'');el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3800)};
+const fail=(err,what)=>{console.warn(err);toast(`تعذر ${what}: ${err?.message||'خطأ غير معروف'}`,true)};
+const opts=(o,sel,blank)=>(blank?`<option value="">${esc(blank)}</option>`:'')+Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k===String(sel??'')?' selected':''}>${esc(v)}</option>`).join('');
+
+const KIND={urgent:'حالة عاجلة',project:'مشروع',waqf:'وقف',pharmacy:'صيدلية',general:'تبرع عام',deduct:'استقطاع'};
+const DST={pledged:'بانتظار الاستلام',confirmed:'استُلم',spent:'صُرف',cancelled:'ملغى'};
+const RST={new:'جديد',visited:'تمت الزيارة',accepted:'مقبول',rejected:'مرفوض'};
+const AST={new:'جديد',reviewing:'قيد الدراسة',approved:'معتمد',rejected:'غير معتمد'};
+const FST={active:'نشطة',paused:'موقوفة مؤقتاً',closed:'مغلقة'};
+const EVK={payment:'صرف كفالة',distribution:'توزيع',appointment:'موعد',pharmacy:'صيدلية'};
+const METH={bank:'تحويل بنكي',office:'نقداً في المقر',deduct:'استقطاع من الراتب'};
+const ROLE={donor:'متبرع',family:'أسرة',admin:'مدير'};
+const ICONS={hand:'يد (الكفالة)',book:'كتاب (التعليم)',shirt:'ثوب (الكسوة)',moon:'هلال (المواسم)',cross:'صليب طبي (العلاج)',pill:'دواء (الصيدلية)'};
+const badge=(m,k,warn,off)=>`<span class="badge ${off&&off.includes(k)?'off':warn&&warn.includes(k)?'wait':''}">${esc(m[k]||k)}</span>`;
+
+/* ===== نافذة النماذج العامة ===== */
+// f: {k,l,type:text|textarea|number|select|checkbox|date|email|tel,opts,req,wide,help,ro}
+const form=(title,fields,vals,onSave,extraHtml='',onClick=null)=>new Promise(res=>{
+ const v=vals||{};
+ $('dlgForm').innerHTML=`<h3>${esc(title)}<button class="x" type="button" data-x aria-label="إغلاق">×</button></h3>
+ <div class="fgrid">${fields.map((f,i)=>{const id='f'+i,val=v[f.k]??f.def??'';const w=f.wide||f.type==='textarea'?' class="wide"':'';
+  if(f.type==='checkbox')return `<div${w}><label class="chk"><input type="checkbox" id="${id}"${val===true||val==='true'?' checked':''}> ${esc(f.l)}</label></div>`;
+  const ctl=f.type==='textarea'?`<textarea id="${id}" rows="3"${f.req?' required':''}>${esc(val)}</textarea>`
+   :f.type==='select'?`<select id="${id}"${f.req?' required':''}>${opts(f.opts,val,f.blank)}</select>`
+   :`<input id="${id}" type="${f.type||'text'}"${f.type==='number'?' step="any" inputmode="decimal"':''}${f.req?' required':''}${f.ro?' readonly':''} value="${esc(val)}"${f.ltr?' dir="ltr"':''}>`;
+  return `<div${w}><label for="${id}">${esc(f.l)}${f.req?' *':''}</label>${ctl}${f.help?`<span class="note">${esc(f.help)}</span>`:''}</div>`}).join('')}</div>
+ ${extraHtml}
+ <div class="dacts"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" data-x>إلغاء</button></div>`;
+ const d=$('dlg');
+ $('dlgForm').onsubmit=async e=>{e.preventDefault();const o={};
+  fields.forEach((f,i)=>{const el=$('f'+i);if(f.ro)return;let x=f.type==='checkbox'?el.checked:el.value.trim();
+   if(f.type==='number')x=x===''?null:Number(x);else if(x===''&&f.type!=='checkbox')x=null;o[f.k]=x});
+  const b=e.submitter;b.disabled=true;
+  try{const r=await onSave(o);if(r!==false){d.close();res(o)}}catch(err){fail(err,'الحفظ')}finally{b.disabled=false}};
+ $('dlgForm').onclick=e=>{if(e.target.closest('[data-x]')){d.close();res(null)}else if(onClick)onClick(e,()=>{d.close();res(null)})};
+ d.showModal();setTimeout(()=>$('dlgForm').querySelector('input:not([readonly]),textarea,select')?.focus(),30)});
+const confirmDel=async(what)=>{const r=await form(`حذف ${what}`,[],{},()=>true,`<p>هل أنت متأكد من حذف ${esc(what)}؟ لا يمكن التراجع عن هذا.</p>`);return !!r};
+const ok=r=>{if(r.error)throw r.error;return r.data};
+
+/* ===== الأقسام ===== */
+const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['content','محتوى الموقع'],['users','المستخدمون']];
+let camps=[];const campName=id=>camps.find(c=>c.id===id)?.title||id;
+const loadCamps=async()=>{camps=ok(await sb.from('campaigns').select('*').order('sort'))};
+const counts=async()=>{const [r,a,p]=await Promise.all([
+  sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
+  sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
+  sb.from('donations').select('id',{count:'exact',head:true}).eq('status','pledged')]);
+ const n={registrations:r.count,aid:a.count,donations:p.count};
+ document.querySelectorAll('#side a').forEach(x=>{const b=x.querySelector('b');if(b)b.textContent=n[x.dataset.t]?ar(n[x.dataset.t]):''})};
+const drawSide=cur=>{$('side').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" data-t="${k}"${k===cur?' aria-current="page"':''}><span>${t}</span><b></b></a>`).join('');counts().catch(()=>{})};
+const M=h=>{$('main').innerHTML=h};
+const V={};
+
+/* نظرة عامة */
+V.overview=async()=>{
+ const [d,r,a,f]=await Promise.all([sb.from('donations').select('amount,status,created_at'),
+  sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
+  sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
+  sb.from('families').select('id',{count:'exact',head:true}).eq('status','active')]);
+ const ds=ok(d)||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
+ const pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
+ const sum=a=>a.reduce((s,x)=>s+ +x.amount,0);
+ M(`<div class="phead"><h2>نظرة عامة</h2></div>
+ <div class="kpis">
+  <a href="#donations"><div class="card"><strong>${ar(pend.length)}</strong><span>تبرعات بانتظار تأكيد الاستلام (${sdg(sum(pend))})</span></div></a>
+  <a href="#donations"><div class="card"><strong>${sdg(sum(month))}</strong><span>استُلم هذا الشهر (${ar(month.length)} تبرع)</span></div></a>
+  <a href="#registrations"><div class="card"><strong>${ar(r.count)}</strong><span>طلبات تسجيل أسر جديدة</span></div></a>
+  <a href="#aid"><div class="card"><strong>${ar(a.count)}</strong><span>طلبات علاج جديدة</span></div></a>
+  <a href="#families"><div class="card"><strong>${ar(f.count)}</strong><span>أسر نشطة</span></div></a>
+ </div>
+ <div class="card"><h3>العمل اليومي باختصار</h3><ol style="margin:0;padding-inline-start:20px">
+  <li>عند وصول تحويل أو مبلغ نقدي: افتح <a href="#donations">التبرعات</a>، ابحث بالرقم المرجعي، وغيّر الحالة إلى «استُلم».</li>
+  <li>عند الصرف: اضغط «الصرف» بجانب التبرع وسجّل أين صُرف، فيراه المتبرع في حسابه.</li>
+  <li>راجع <a href="#registrations">طلبات التسجيل</a> الجديدة، وبعد اعتماد الأسرة أنشئ لها ملفاً.</li>
+  <li>حدّث <a href="#campaigns">الحالات العاجلة والمشاريع</a> و<a href="#content">محتوى الموقع</a> عند الحاجة.</li></ol></div>`)};
+
+/* التبرعات */
+let dFilter={st:'',q:''};
+V.donations=async()=>{
+ const rows=ok(await sb.from('donations').select('*,donation_uses(id,amount,note,spent_on)').order('created_at',{ascending:false}).limit(1000));
+ const draw=()=>{const q=dFilter.q.trim().toLowerCase();
+  const list=rows.filter(x=>(!dFilter.st||x.status===dFilter.st)&&(!q||[x.ref,x.phone,x.donor_name,x.email].some(v=>String(v||'').toLowerCase().includes(q))));
+  $('dTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرجع</th><th>المتبرع</th><th>الوجهة</th><th>المبلغ</th><th>الحالة</th><th>المصروف منه</th><th></th></tr></thead><tbody>
+  ${list.map(x=>{const used=(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0);return `<tr>
+   <td>${fmtD(x.created_at)}</td><td dir="ltr" style="text-align:end"><b>${esc(x.ref)}</b></td>
+   <td>${esc(x.donor_name||'—')}<span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span>${x.email?`<span class="sub">${esc(x.email)}</span>`:''}</td>
+   <td>${esc(campName(x.campaign_id))}<span class="sub">${esc(METH[x.method]||x.method)}</span></td><td><b>${sdg(x.amount)}</b></td>
+   <td><select data-st="${x.id}" aria-label="حالة التبرع">${opts(DST,x.status)}</select></td>
+   <td>${used?sdg(used):'—'}</td>
+   <td><button class="btn ghost sm" data-use="${x.id}">الصرف</button> <button class="btn ghost sm" data-ed="${x.id}">تعديل</button></td></tr>`}).join('')}</tbody></table>`
+   :'<div class="empty">لا توجد تبرعات مطابقة.</div>'};
+ M(`<div class="phead"><h2>التبرعات</h2><button class="btn gold" id="dAdd">+ تسجيل تبرع يدوياً</button></div>
+ <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt">${opts(DST,dFilter.st,'كل الحالات')}</select></div>
+ <div class="card scroll" id="dTable"></div><p class="note">الحالات: «بانتظار الاستلام» عند التسجيل من الموقع ← «استُلم» عند وصول المبلغ ← «صُرف» بعد صرفه كاملاً. المبالغ المستلمة والمصروفة فقط تُحسب في أشرطة التقدم على الموقع.</p>`);
+ draw();
+ $('dQ').oninput=e=>{dFilter.q=e.target.value;draw()};$('dSt').onchange=e=>{dFilter.st=e.target.value;draw()};
+ const campOpts=Object.fromEntries(camps.map(c=>[c.id,(c.kind==='urgent'?'حالة عاجلة: ':'')+c.title]));
+ const dFields=[{k:'campaign_id',l:'الوجهة',type:'select',opts:campOpts,req:1,wide:1},{k:'amount',l:'المبلغ (ج.س)',type:'number',req:1},{k:'method',l:'طريقة الدفع',type:'select',opts:METH},
+  {k:'donor_name',l:'اسم المتبرع'},{k:'phone',l:'رقم الهاتف',type:'tel',req:1,ltr:1},{k:'email',l:'البريد الإلكتروني',type:'email',help:'إن كتبته يظهر التبرع في حساب المتبرع عند دخوله بهذا البريد.',ltr:1},{k:'status',l:'الحالة',type:'select',opts:DST}];
+ $('dAdd').onclick=async()=>{if(await form('تسجيل تبرع يدوياً',dFields,{status:'confirmed',method:'office'},async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').insert(o));toast('سُجّل التبرع')}))V.donations()};
+ $('dTable').onchange=async e=>{const s=e.target.closest('[data-st]');if(!s)return;
+  try{ok(await sb.from('donations').update({status:s.value}).eq('id',s.dataset.st));const x=rows.find(r=>r.id===s.dataset.st);x.status=s.value;toast('حُدّثت الحالة: '+DST[s.value]);counts()}catch(err){fail(err,'تحديث الحالة')}};
+ $('dTable').onclick=async e=>{
+  const ed=e.target.closest('[data-ed]');if(ed){const x=rows.find(r=>r.id===ed.dataset.ed);
+   let del=false;
+   const r=await form('تعديل تبرع '+x.ref,dFields,x,async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').update(o).eq('id',x.id));toast('حُفظ التعديل')},`<p style="margin-top:14px"><button class="btn red sm" type="button" data-del>حذف هذا التبرع</button></p>`,
+    (ev,close)=>{if(ev.target.closest('[data-del]')){del=true;close()}});
+   if(del&&await confirmDel('التبرع '+x.ref)){try{ok(await sb.from('donations').delete().eq('id',x.id));toast('حُذف التبرع')}catch(err){fail(err,'الحذف')}}
+   if(r||del)V.donations();return}
+  const u=e.target.closest('[data-use]');if(!u)return;const x=rows.find(r=>r.id===u.dataset.use);const used=(x.donation_uses||[]).reduce((s,v)=>s+ +v.amount,0);
+  const r=await form(`صرف تبرع ${x.ref} — ${sdg(x.amount)}`,[{k:'amount',l:'المبلغ المصروف',type:'number',req:1,def:Math.max(0,x.amount-used)||''},{k:'spent_on',l:'تاريخ الصرف',type:'date',req:1,def:today()},{k:'note',l:'أين صُرف (يراه المتبرع)',type:'textarea',req:1,help:'مثال: صُرفت كفالة ديسمبر لأسرتين في محلية الدامر، والإيصالات محفوظة.'},{k:'markSpent',l:'تغيير حالة التبرع إلى «صُرف»',type:'checkbox',def:true}],{},
+   async o=>{const ms=o.markSpent;delete o.markSpent;ok(await sb.from('donation_uses').insert({...o,donation_id:x.id}));if(ms)ok(await sb.from('donations').update({status:'spent'}).eq('id',x.id));toast('سُجّل الصرف')},
+   (x.donation_uses||[]).length?`<h3 style="margin-top:18px">ما سُجّل من صرف</h3><table><tbody>${x.donation_uses.map(v=>`<tr><td>${fmtD(v.spent_on)}</td><td>${esc(v.note)}</td><td>${sdg(v.amount)}</td><td><button class="btn red sm" type="button" data-delu="${v.id}">حذف</button></td></tr>`).join('')}</tbody></table>`:'',
+   async ev=>{const du=ev.target.closest('[data-delu]');if(!du)return;try{ok(await sb.from('donation_uses').delete().eq('id',du.dataset.delu));du.closest('tr').remove();x.donation_uses=x.donation_uses.filter(v=>v.id!==du.dataset.delu);toast('حُذف سجل الصرف')}catch(err){fail(err,'الحذف')}});
+  if(r)V.donations();else draw()};
+};
+
+/* الحالات والمشاريع */
+V.campaigns=async()=>{await loadCamps();
+ const [t]=await Promise.all([sb.rpc('campaign_totals')]);const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
+ const F=isNew=>[{k:'kind',l:'النوع',type:'select',opts:KIND,req:1},{k:'id',l:'المعرّف (حروف إنجليزية وأرقام)',req:1,ro:!isNew,ltr:1,help:isNew?'مثال: c040 لحالة عاجلة، أو winter لمشروع جديد. لا يمكن تغييره لاحقاً.':'لا يمكن تغيير المعرّف.'},
+  {k:'title',l:'العنوان',req:1,wide:1},{k:'description',l:'الوصف',type:'textarea'},{k:'code',l:'رقم الحالة للعرض',help:'للحالات العاجلة فقط، مثل: حالة ٠٤٠. لا تكتب أسماء.'},{k:'chip',l:'الشارة',help:'مثل: موسم قريب، دائم'},
+  {k:'unit',l:'اسم الوحدة',help:'مثل: السلة، كفالة شهر'},{k:'unit_price',l:'سعر الوحدة (ج.س)',type:'number'},{k:'goal',l:'المبلغ المستهدف (ج.س)',type:'number',help:'بدون هدف لا تظهر بطاقة المشروع، لكنها تبقى وجهة في نافذة التبرع.'},{k:'raised_offline',l:'ما جُمع خارج الموقع (ج.س)',type:'number',def:0},
+  {k:'sort',l:'الترتيب',type:'number',def:0},{k:'active',l:'ظاهر في الموقع',type:'checkbox',def:true}];
+ M(`<div class="phead"><h2>الحالات العاجلة والمشاريع</h2><button class="btn gold" id="cAdd">+ إضافة حالة أو مشروع</button></div>
+ <div class="card scroll"><table class="stack"><thead><tr><th>العنوان</th><th>النوع</th><th>جُمع / الهدف</th><th>الظهور</th><th></th></tr></thead><tbody>
+ ${camps.map(c=>`<tr><td><b>${esc(c.title)}</b>${c.code?`<span class="sub">${esc(c.code)}</span>`:''}<span class="sub" dir="ltr" style="text-align:end">${esc(c.id)}</span></td><td>${esc(KIND[c.kind]||c.kind)}</td>
+ <td>${c.goal?`${sdg(tot[c.id]||0)}<span class="sub">من ${sdg(c.goal)}</span>`:'—'}</td><td>${c.active?badge({1:'ظاهر'},1):badge({0:'مخفي'},0,[],[0])}</td>
+ <td><button class="btn ghost sm" data-ec="${esc(c.id)}">تعديل</button></td></tr>`).join('')}</tbody></table></div>
+ <p class="note">لإنهاء حالة عاجلة بعد اكتمالها: عدّلها وأزل علامة «ظاهر في الموقع» بدل حذفها، حتى تبقى تبرعاتها مسجلة.</p>`);
+ $('cAdd').onclick=async()=>{if(await form('إضافة حالة أو مشروع',F(true),{kind:'urgent'},async o=>{if(!/^[a-z0-9_-]+$/i.test(o.id||'')){toast('المعرّف يجب أن يكون بحروف إنجليزية وأرقام فقط.',true);return false}ok(await sb.from('campaigns').insert(o));toast('أُضيف')}))V.campaigns()};
+ $('main').onclick=async e=>{const b=e.target.closest('[data-ec]');if(!b)return;const c=camps.find(x=>x.id===b.dataset.ec);
+  if(await form('تعديل: '+c.title,F(false),c,async o=>{delete o.id;ok(await sb.from('campaigns').update(o).eq('id',c.id));toast('حُفظ')}))V.campaigns()};
+};
+
+/* طلبات التسجيل */
+V.registrations=async()=>{
+ const rows=ok(await sb.from('registration_requests').select('*').order('created_at',{ascending:false}));
+ M(`<div class="phead"><h2>طلبات تسجيل الأسر</h2></div>
+ <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>ولي الأمر</th><th>المنطقة</th><th>الأيتام</th><th>الاحتياج</th><th>الحالة</th><th></th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${fmtD(x.created_at)}</td><td><b>${esc(x.guardian_name)}</b><span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span></td><td>${esc(x.area)}</td><td>${ar(x.orphan_count)}</td>
+ <td>${esc(x.need||'')}${x.notes?`<span class="sub">${esc(x.notes)}</span>`:''}</td><td><select data-rs="${x.id}" aria-label="حالة الطلب">${opts(RST,x.status)}</select></td>
+ <td><button class="btn ghost sm" data-mk="${x.id}">إنشاء ملف أسرة</button> <button class="btn red sm" data-dr="${x.id}">حذف</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد طلبات بعد.</div>'}</div>`);
+ $('main').onchange=async e=>{const s=e.target.closest('[data-rs]');if(!s)return;try{ok(await sb.from('registration_requests').update({status:s.value}).eq('id',s.dataset.rs));toast('حُدّثت الحالة');counts()}catch(err){fail(err,'التحديث')}};
+ $('main').onclick=async e=>{
+  const d=e.target.closest('[data-dr]');if(d){if(await confirmDel('هذا الطلب')){try{ok(await sb.from('registration_requests').delete().eq('id',d.dataset.dr));toast('حُذف')}catch(err){fail(err,'الحذف')}V.registrations()}return}
+  const m=e.target.closest('[data-mk]');if(!m)return;const x=rows.find(r=>r.id===m.dataset.mk);
+  if(await familyForm({guardian_name:x.guardian_name,phone:x.phone,area:x.area,orphans_count:x.orphan_count,status:'active'},true)){await sb.from('registration_requests').update({status:'accepted'}).eq('id',x.id);location.hash='families'}};
+};
+
+/* الأسر */
+const famFields=[{k:'file_no',l:'رقم ملف الأسرة / بطاقة اليتيم',req:1},{k:'guardian_name',l:'اسم ولي الأمر',req:1},{k:'phone',l:'رقم الهاتف',type:'tel',req:1,ltr:1},{k:'area',l:'المحلية / الحي'},
+ {k:'orphans_count',l:'عدد الأيتام',type:'number',req:1,def:1},{k:'monthly_amount',l:'الكفالة الشهرية (ج.س)',type:'number',def:0},{k:'status',l:'حالة الملف',type:'select',opts:FST},
+ {k:'login_email',l:'بريد دخول الأسرة للبوابة (اختياري)',type:'email',ltr:1,help:'يجب أن تكون الأسرة قد دخلت الموقع بهذا البريد مرة واحدة على الأقل قبل الربط.'}];
+const familyForm=(v,isNew)=>form(isNew?'ملف أسرة جديد':'تعديل ملف أسرة',famFields,v,async o=>{
+ const em=o.login_email;delete o.login_email;
+ if(em){const uid=ok(await sb.rpc('admin_find_user',{p_email:em}));if(!uid){toast('لم نجد مستخدماً بهذا البريد. اطلب من الأسرة الدخول من الموقع مرة واحدة أولاً.',true);return false}o.user_id=uid}
+ else if(!isNew&&em===null&&v.login_email)o.user_id=null;
+ if(isNew)ok(await sb.from('families').insert(o));else ok(await sb.from('families').update(o).eq('id',v.id));toast('حُفظ ملف الأسرة')});
+V.families=async()=>{
+ const [f,u]=await Promise.all([sb.from('families').select('*').order('file_no'),sb.rpc('admin_users')]);
+ const rows=ok(f),mail=Object.fromEntries((u.data||[]).map(x=>[x.id,x.email]));
+ M(`<div class="phead"><h2>الأسر المكفولة</h2><button class="btn gold" id="fAdd">+ ملف أسرة جديد</button></div>
+ <div class="tools"><input id="fQ" type="search" placeholder="ابحث بالاسم أو رقم الملف أو الهاتف"></div>
+ <div class="card scroll" id="fTable"></div>`);
+ const draw=q=>{q=(q||'').trim().toLowerCase();const list=rows.filter(x=>!q||[x.file_no,x.guardian_name,x.phone,x.area].some(v=>String(v||'').toLowerCase().includes(q)));
+  $('fTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>الملف</th><th>ولي الأمر</th><th>الأيتام</th><th>الكفالة</th><th>الحالة</th><th>دخول البوابة</th><th></th></tr></thead><tbody>
+  ${list.map(x=>`<tr><td><b>${esc(x.file_no)}</b></td><td>${esc(x.guardian_name)}<span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span><span class="sub">${esc(x.area||'')}</span></td><td>${ar(x.orphans_count)}</td><td>${sdg(x.monthly_amount)}</td>
+  <td>${badge(FST,x.status,['paused'],['closed'])}</td><td>${x.user_id?`<span class="sub" dir="ltr">${esc(mail[x.user_id]||'مرتبط')}</span>`:'<span class="sub">غير مرتبط</span>'}</td>
+  <td><button class="btn ghost sm" data-ev="${x.id}">المواعيد والاستلام</button> <button class="btn ghost sm" data-ef="${x.id}">تعديل</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد ملفات أسر بعد. يمكنك إنشاؤها من طلبات التسجيل أو بزر «ملف أسرة جديد».</div>'};
+ draw();$('fQ').oninput=e=>draw(e.target.value);
+ $('fAdd').onclick=async()=>{if(await familyForm({status:'active',orphans_count:1,monthly_amount:0},true))V.families()};
+ $('main').onclick=async e=>{
+  const ef=e.target.closest('[data-ef]');if(ef){const x=rows.find(r=>r.id===ef.dataset.ef);if(await familyForm({...x,login_email:mail[x.user_id]||''},false))V.families();return}
+  const ev=e.target.closest('[data-ev]');if(ev)familyEvents(rows.find(r=>r.id===ev.dataset.ev))};
+};
+const familyEvents=async fam=>{
+ const rows=ok(await sb.from('family_events').select('*').eq('family_id',fam.id).order('event_date',{ascending:false}));
+ const F=[{k:'kind',l:'النوع',type:'select',opts:EVK,req:1},{k:'event_date',l:'التاريخ',type:'date',req:1,def:today()},{k:'title',l:'البند (تراه الأسرة)',req:1,wide:1,help:'مثل: صرف كفالة يناير، استلام سلة رمضان، قياسات كسوة العيد'},{k:'amount',l:'المبلغ (اختياري)',type:'number'},{k:'done',l:'تم الاستلام / انتهى الموعد',type:'checkbox'}];
+ M(`<div class="phead"><h2>ملف ${esc(fam.file_no)} — ${esc(fam.guardian_name)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="eAdd">+ موعد أو استلام</button><button class="btn ghost" id="eBulk">صرف الكفالة لكل الأسر النشطة</button><a class="btn ghost" href="#families">رجوع إلى الأسر</a></div></div>
+ <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>النوع</th><th>البند</th><th>المبلغ</th><th>الحالة</th><th></th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${fmtD(x.event_date)}</td><td>${esc(EVK[x.kind]||x.kind)}</td><td>${esc(x.title)}</td><td>${x.amount?sdg(x.amount):'—'}</td><td>${x.done?badge({1:'تم'},1):badge({0:'قادم'},0,[0])}</td>
+ <td><button class="btn ghost sm" data-ee="${x.id}">تعديل</button> <button class="btn red sm" data-de="${x.id}">حذف</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا مواعيد أو سجلات بعد.</div>'}</div>
+ <p class="note">ما تضيفه هنا يظهر للأسرة في بوابتها: البنود القادمة في «المواعيد القادمة»، والمنتهية في «ما استلمته الأسرة».</p>`);
+ $('eAdd').onclick=async()=>{if(await form('موعد أو استلام جديد',F,{kind:'payment',amount:fam.monthly_amount||null},async o=>{ok(await sb.from('family_events').insert({...o,family_id:fam.id}));toast('أُضيف')}))familyEvents(fam)};
+ $('eBulk').onclick=async()=>{const r=await form('صرف الكفالة الشهرية لكل الأسر النشطة',[{k:'title',l:'البند',req:1,def:'صرف كفالة شهر '+new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'}),wide:1},{k:'event_date',l:'تاريخ الصرف',type:'date',req:1,def:today()},{k:'done',l:'تم الصرف فعلاً',type:'checkbox'}],{},
+   async o=>{const fs=ok(await sb.from('families').select('id,monthly_amount').eq('status','active'));if(!fs.length){toast('لا توجد أسر نشطة.',true);return false}
+    ok(await sb.from('family_events').insert(fs.map(f=>({family_id:f.id,kind:'payment',title:o.title,event_date:o.event_date,amount:f.monthly_amount||null,done:o.done}))));toast(`أُضيف البند لـ ${ar(fs.length)} أسرة`)},
+   '<p class="note" style="margin-top:12px">يُضاف بند صرف لكل أسرة نشطة بمبلغ كفالتها الشهرية.</p>');if(r)familyEvents(fam)};
+ $('main').onclick=async e=>{
+  const ee=e.target.closest('[data-ee]');if(ee){const x=rows.find(r=>r.id===ee.dataset.ee);if(await form('تعديل',F,x,async o=>{ok(await sb.from('family_events').update(o).eq('id',x.id));toast('حُفظ')}))familyEvents(fam);return}
+  const de=e.target.closest('[data-de]');if(de&&await confirmDel('هذا البند')){try{ok(await sb.from('family_events').delete().eq('id',de.dataset.de));toast('حُذف')}catch(err){fail(err,'الحذف')}familyEvents(fam)}};
+};
+
+/* طلبات العلاج */
+V.aid=async()=>{
+ const rows=ok(await sb.from('aid_requests').select('*,families(file_no,guardian_name,phone)').order('created_at',{ascending:false}));
+ M(`<div class="phead"><h2>طلبات المساعدة العلاجية</h2></div>
+ <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>الأسرة</th><th>التفاصيل</th><th>الحالة</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${fmtD(x.created_at)}</td><td><b>${esc(x.families?.file_no||'')}</b> ${esc(x.families?.guardian_name||'')}<span class="sub" dir="ltr" style="text-align:end">${esc(x.families?.phone||'')}</span></td><td>${esc(x.details)}</td>
+ <td><select data-as="${x.id}" aria-label="حالة الطلب">${opts(AST,x.status)}</select></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد طلبات علاج.</div>'}</div>
+ <p class="note">تظهر حالة الطلب للأسرة في بوابتها. لفتح حالة عاجلة للتبرع العام، أضفها من «الحالات والمشاريع» برقم حالة دون أسماء.</p>`);
+ $('main').onchange=async e=>{const s=e.target.closest('[data-as]');if(!s)return;try{ok(await sb.from('aid_requests').update({status:s.value}).eq('id',s.dataset.as));toast('حُدّثت الحالة');counts()}catch(err){fail(err,'التحديث')}};
+};
+
+/* محتوى الموقع */
+const TXT=[['الواجهة الرئيسية',[['hero_title','العنوان الرئيسي'],['hero_highlight','الجزء الملوّن من العنوان'],['hero_text','النص التعريفي','textarea']]],
+ ['عن المنظمة',[['about_title','العنوان'],['about_p1','الفقرة الأولى','textarea'],['about_p2','الفقرة الثانية','textarea']]],
+ ['برنامج الاستقطاع',[['join_title','العنوان'],['join_text','النص','textarea']]],
+ ['التواصل',[['contact_address','العنوان (المدينة والحي)'],['contact_phone','رقم الهاتف وواتساب (بالصيغة الدولية)','tel'],['contact_hours','أوقات العمل (اتركه فارغاً لإخفائه)']]],
+ ['الحساب البنكي (يظهر في نافذة التبرع)',[['bank_name','اسم البنك'],['bank_account','رقم الحساب'],['bank_holder','اسم صاحب الحساب']]]];
+const LISTS={
+ seasons:{t:'المواسم والعد التنازلي',help:'يظهر في الشريط الذهبي أقرب موسم لم يحن تاريخه بعد.',f:[['t','العنوان'],['x','النص'],['d','التاريخ','date'],['p','وجهة التبرع','camp']]},
+ programs:{t:'البرامج',f:[['i','الأيقونة','icon'],['t','العنوان'],['d','الوصف']]},
+ pharmacy:{t:'أمثلة أسعار صيدلية اليتيم',f:[['t','البند'],['a','المبلغ (ج.س)','number']]},
+ waqf:{t:'مراحل تطوير الوقف',f:[['t','المرحلة'],['n','عدد الأيتام المكفولين','number']]}};
+V.content=async()=>{
+ const [c,st]=await Promise.all([sb.from('site_content').select('key,value'),sb.from('site_stats').select('*').order('key')]);
+ const C=Object.fromEntries((ok(c)||[]).map(r=>[r.key,r.value]));const stats=ok(st)||[];
+ const campOpts=Object.fromEntries(camps.map(x=>[x.id,x.title]));
+ const cell=(f,v,i)=>{const [k,l,t]=f,n=`${k}`;const val=v?.[k]??'';
+  const ctl=t==='camp'?`<select data-k="${n}">${opts(campOpts,val)}</select>`:t==='icon'?`<select data-k="${n}">${opts(ICONS,val)}</select>`
+   :`<input data-k="${n}" type="${t||'text'}" value="${esc(val)}"${t==='number'?' inputmode="numeric"':''}>`;
+  return `<div><label>${esc(l)}</label>${ctl}</div>`};
+ const listHtml=(key,L,arr)=>`<div class="card" data-list="${key}"><h3>${esc(L.t)}</h3>${L.help?`<p class="note">${esc(L.help)}</p>`:''}<div data-rows>${(arr||[]).map((v,i)=>`<div class="lrow">${L.f.map(f=>cell(f,v,i)).join('')}<button class="btn red sm" type="button" data-rm>حذف</button></div>`).join('')}</div>
+  <div class="dacts"><button class="btn ghost sm" type="button" data-addrow>+ إضافة صف</button><button class="btn sm" type="button" data-savelist>حفظ ${esc(L.t)}</button></div></div>`;
+ M(`<div class="phead"><h2>محتوى الموقع</h2><a class="btn ghost" href="index.html" target="_blank" rel="noopener">معاينة الموقع</a></div>
+ <div class="grid2">
+  <form class="card" id="txtForm"><h3>النصوص وبيانات التواصل</h3>${TXT.map(([g,fs])=>`<h3 style="margin-top:18px;font-size:16px;color:var(--g)">${esc(g)}</h3>${fs.map(([k,l,t])=>`<label for="t_${k}">${esc(l)}</label>${t==='textarea'?`<textarea id="t_${k}" rows="3">${esc(C[k]??'')}</textarea>`:`<input id="t_${k}" type="${t||'text'}" value="${esc(C[k]??'')}"${t==='tel'?' dir="ltr"':''}>`}`).join('')}`).join('')}
+   <div class="dacts"><button class="btn" type="submit">حفظ النصوص</button></div></form>
+  <div style="display:grid;gap:18px">
+   <form class="card" id="statForm"><h3>أرقام المنظمة في الواجهة</h3>${stats.map(s=>`<label for="s_${esc(s.key)}">${esc(s.label||s.key)}</label><input id="s_${esc(s.key)}" data-sk="${esc(s.key)}" type="number" value="${esc(s.value)}">`).join('')}
+    <div class="dacts"><button class="btn" type="submit">حفظ الأرقام</button></div></form>
+   ${Object.entries(LISTS).map(([k,L])=>listHtml(k,L,C[k])).join('')}
+  </div></div>`);
+ const save=async(key,value)=>ok(await sb.from('site_content').upsert({key,value,updated_at:new Date().toISOString()}));
+ $('txtForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{for(const [,fs] of TXT)for(const [k] of fs){const v=$('t_'+k).value.trim();if(v!==(C[k]??''))await save(k,v)}toast('حُفظت النصوص، وتظهر في الموقع عند تحديثه')}catch(err){fail(err,'الحفظ')}finally{b.disabled=false}};
+ $('statForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{for(const el of e.target.querySelectorAll('[data-sk]'))ok(await sb.from('site_stats').update({value:Number(el.value)||0}).eq('key',el.dataset.sk));toast('حُفظت الأرقام')}catch(err){fail(err,'الحفظ')}finally{b.disabled=false}};
+ $('main').onclick=async e=>{const box=e.target.closest('[data-list]');if(!box)return;const key=box.dataset.list,L=LISTS[key];
+  if(e.target.closest('[data-rm]')){e.target.closest('.lrow').remove();return}
+  if(e.target.closest('[data-addrow]')){box.querySelector('[data-rows]').insertAdjacentHTML('beforeend',`<div class="lrow">${L.f.map(f=>cell(f,{},0)).join('')}<button class="btn red sm" type="button" data-rm>حذف</button></div>`);return}
+  if(e.target.closest('[data-savelist]')){const b=e.target.closest('[data-savelist]');
+   const arr=[...box.querySelectorAll('.lrow')].map(r=>Object.fromEntries(L.f.map(([k,,t])=>{const v=r.querySelector(`[data-k="${k}"]`).value.trim();return [k,t==='number'?Number(v)||0:v]}))).filter(o=>String(o[L.f[0][0]]??'').trim()!=='');
+   b.disabled=true;try{await save(key,arr);toast('حُفظ: '+L.t)}catch(err){fail(err,'الحفظ')}finally{b.disabled=false}}};
+};
+
+/* المستخدمون */
+V.users=async()=>{
+ const rows=ok(await sb.rpc('admin_users'));
+ M(`<div class="phead"><h2>المستخدمون</h2></div>
+ <div class="card scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td dir="ltr" style="text-align:end">${esc(x.email||x.phone||'—')}</td><td>${fmtD(x.created_at)}</td><td>${fmtD(x.last_sign_in_at)||'—'}</td>
+ <td><select data-role="${x.id}" aria-label="الدور"${x.id===me?.id?' disabled title="لا يمكنك تغيير دورك بنفسك"':''}>${opts(ROLE,x.role)}</select></td></tr>`).join('')}</tbody></table></div>
+ <p class="note">يُنشأ المستخدم تلقائياً عند أول دخول للموقع برابط البريد. لإضافة مدير جديد: اطلب منه الدخول مرة واحدة، ثم غيّر دوره هنا إلى «مدير». المدير يرى كل البيانات، فامنح هذا الدور بحذر.</p>`);
+ $('main').onchange=async e=>{const s=e.target.closest('[data-role]');if(!s)return;try{ok(await sb.from('profiles').update({role:s.value}).eq('id',s.dataset.role));toast('حُدّث الدور')}catch(err){fail(err,'التحديث')}};
+};
+
+/* ===== التنقل والدخول ===== */
+let me=null;
+const route=async()=>{const t=(location.hash.slice(1)||'overview');const k=V[t]?t:'overview';drawSide(k);
+ $('main').onclick=$('main').onchange=null;M('<p class="note">جارٍ التحميل…</p>');
+ try{await V[k]()}catch(err){fail(err,'تحميل البيانات');M(`<div class="card"><p>تعذر تحميل هذا القسم.</p><p class="note">${esc(err?.message||'')}</p></div>`)}};
+addEventListener('hashchange',()=>{if(me)route()});
+$('loginForm').onsubmit=async e=>{e.preventDefault();const el=$('lgOk');el.hidden=false;
+ if(!sb){el.textContent='تعذر الاتصال بقاعدة البيانات.';return}
+ el.textContent='جارٍ الإرسال…';const em=$('lgEmail').value.trim();
+ const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+ el.textContent=error?(error.status===429?'طلبات كثيرة. انتظر دقائق ثم حاول مرة أخرى.':'تعذر إرسال الرابط: '+error.message):`أرسلنا رابط الدخول إلى ${em}. افتح بريدك واضغط الرابط.`};
+$('outBtn').onclick=async()=>{await sb.auth.signOut();location.hash='';location.reload()};
+const enter=async user=>{
+ const {data:isAdmin,error}=await sb.rpc('is_admin');
+ $('whoEmail').textContent=user.email||'';$('outBtn').hidden=false;
+ if(error||!isAdmin){$('gate').hidden=false;$('shell').hidden=true;$('loginForm').hidden=true;$('gateMsg').innerHTML=`الحساب <b dir="ltr">${esc(user.email)}</b> ليست لديه صلاحية الإدارة. اطلب من مدير حالي تغيير دورك من قسم «المستخدمون».`;return}
+ me=user;$('gate').hidden=true;$('shell').hidden=false;
+ try{await loadCamps()}catch(err){fail(err,'تحميل الحالات والمشاريع')}
+ route()};
+if(sb){sb.auth.onAuthStateChange((ev,s)=>{if(s?.user&&!me&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'))setTimeout(()=>enter(s.user),0);if(ev==='SIGNED_OUT')me=null})}
+else{$('gateMsg').textContent='تعذر تحميل مكتبة قاعدة البيانات. تأكد من الاتصال بالإنترنت ثم حدّث الصفحة.'}
+}
+</script>
+</body>
+</html>
