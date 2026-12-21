@@ -627,3 +627,73 @@ end $$;
 drop trigger if exists donation_status_email on public.donations;
 create trigger donation_status_email after update of status on public.donations
   for each row execute function public.notify_donor();
+
+
+-- =====================================================================
+-- 13) إشعار الدفع (رقم العملية + صورة الإشعار) وتسريع لوحة التحكم
+-- =====================================================================
+
+-- ---------- أعمدة الإشعار في التبرعات ----------
+alter table public.donations add column if not exists txn_no     text;
+alter table public.donations add column if not exists receipt_path text;
+alter table public.donations add column if not exists receipt_at timestamptz;
+create index if not exists donations_txn_no_idx on public.donations (txn_no);
+create index if not exists donations_status_idx on public.donations (status, created_at desc);
+
+-- يرسل المتبرع رقم العملية وصورة الإشعار (يُشترط تطابق الرقم المرجعي ورقم الهاتف)
+create or replace function public.submit_receipt(p_ref text, p_phone text, p_txn text, p_path text)
+returns text language plpgsql security definer set search_path = public as $$
+declare d public.donations;
+begin
+  p_txn := nullif(trim(p_txn), '');
+  if p_txn is null or length(p_txn) > 60 then raise exception 'رقم العملية غير صالح'; end if;
+  if p_path is not null and p_path not like 'receipts/' || upper(trim(p_ref)) || '/%' and p_path not like upper(trim(p_ref)) || '/%' then
+    raise exception 'مسار الملف غير صالح';
+  end if;
+  select * into d from public.donations
+   where upper(ref) = upper(trim(p_ref))
+     and right(regexp_replace(phone, '\D', '', 'g'), 9) = right(regexp_replace(p_phone, '\D', '', 'g'), 9);
+  if d.id is null then raise exception 'لم نجد تبرعاً بهذا الرقم المرجعي ورقم الهاتف'; end if;
+  if d.status <> 'pledged' then raise exception 'تم تأكيد هذا التبرع مسبقاً'; end if;
+  if d.receipt_at is not null and d.receipt_at > now() - interval '1 minute' then raise exception 'submission limit reached'; end if;
+  update public.donations set txn_no = p_txn, receipt_path = coalesce(p_path, receipt_path), receipt_at = now() where id = d.id;
+  return d.ref;
+end $$;
+grant execute on function public.submit_receipt(text, text, text, text) to anon, authenticated;
+
+-- مخزن خاص لصور الإشعارات: يرفع إليه أي زائر، ولا يقرؤه إلا المدير
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('receipts', 'receipts', false, 5242880,
+        array['image/jpeg','image/png','image/webp','image/heic','application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "receipts_upload" on storage.objects;
+drop policy if exists "receipts_admin_read" on storage.objects;
+drop policy if exists "receipts_admin_delete" on storage.objects;
+create policy "receipts_upload" on storage.objects for insert to anon, authenticated
+  with check (bucket_id = 'receipts');
+create policy "receipts_admin_read" on storage.objects for select to authenticated
+  using (bucket_id = 'receipts' and public.is_admin());
+create policy "receipts_admin_delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'receipts' and public.is_admin());
+
+-- ---------- تسريع: فحص صلاحية المدير مرة واحدة لكل طلب بدل كل صف ----------
+do $$
+declare r record; q text; w text; s text;
+begin
+  for r in select * from pg_policies
+           where schemaname in ('public', 'storage')
+             and (coalesce(qual, '') ~ '(is_admin|my_role)\(\)' or coalesce(with_check, '') ~ '(is_admin|my_role)\(\)')
+  loop
+    q := r.qual; w := r.with_check;
+    if coalesce(q, '') ~* 'select (public\.)?(is_admin|my_role)\(\)' or coalesce(w, '') ~* 'select (public\.)?(is_admin|my_role)\(\)' then
+      continue;
+    end if;
+    q := regexp_replace(q, '(public\.)?(is_admin|my_role)\(\)', '(select public.\2())', 'g');
+    w := regexp_replace(w, '(public\.)?(is_admin|my_role)\(\)', '(select public.\2())', 'g');
+    s := format('alter policy %I on %I.%I', r.policyname, r.schemaname, r.tablename);
+    if q is not null then s := s || ' using (' || q || ')'; end if;
+    if w is not null then s := s || ' with check (' || w || ')'; end if;
+    execute s;
+  end loop;
+end $$;

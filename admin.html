@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:light dark;--bg:light-dark(#f6f5ef,#10150c);--card:light-dark(#ffffff,#1a2213);--ink:light-dark(#1d2614,#eef2e6);--mute:light-dark(#5b6450,#a9b39c);--line:light-dark(#e3e6da,#2c3822);--g:#557a2a;--gd:light-dark(#2e4714,#0c1407);--gl:light-dark(#eaf1df,#223015);--gold:#e2a227;--red:#c2412d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -53,7 +54,7 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 </style>
 <header class="top"><div class="in">
  <a class="brand" href="admin.html"><img src="logo-light.png" alt=""><span>لوحة التحكم<small>منظمة الأشعريين للتكافل وكفالة الأيتام</small></span></a>
- <div class="who"><span id="whoEmail"></span><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">عرض الموقع</a><button class="btn ghost sm" id="outBtn" hidden>تسجيل الخروج</button></div>
+ <div class="who"><span id="whoEmail"></span><a class="btn ghost sm" href="index.html">عرض الموقع</a><button class="btn ghost sm" id="pwBtn" type="button" hidden>كلمة المرور</button><button class="btn ghost sm" id="outBtn" hidden>تسجيل الخروج</button></div>
 </div></header>
 
 <style>
@@ -93,11 +94,20 @@ td select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
 <div class="gate" id="gate">
  <div class="card">
   <h2>دخول الإدارة</h2>
-  <p class="note" id="gateMsg">اكتب بريد الإدارة، وسيصلك رابط دخول.</p>
-  <form id="loginForm">
-   <label for="lgEmail">البريد الإلكتروني</label><input id="lgEmail" type="email" autocomplete="email" required>
+  <p class="note" id="gateMsg">ادخل ببريد الإدارة وكلمة المرور.</p>
+  <form id="pwForm" autocomplete="on">
+   <label for="pwEmail">البريد الإلكتروني</label><input id="pwEmail" name="username" type="email" autocomplete="username" dir="ltr" required>
+   <label for="pwPass">كلمة المرور</label><input id="pwPass" name="password" type="password" autocomplete="current-password" dir="ltr" required>
+   <label class="chk"><input type="checkbox" id="pwRem" checked> تذكرني على هذا الجهاز</label>
+   <p style="margin-bottom:0"><button class="btn" type="submit">دخول</button></p>
+   <div class="ok" id="pwOk" role="status" hidden></div>
+   <p class="note" style="margin:14px 0 0">أول مرة تدخل، أو نسيت كلمة المرور؟ <a href="#" id="toLink">ادخل برابط يصل بريدك</a>، ثم عيّن كلمة المرور من زر «كلمة المرور» أعلى اللوحة.</p>
+  </form>
+  <form id="loginForm" hidden>
+   <label for="lgEmail">البريد الإلكتروني</label><input id="lgEmail" type="email" autocomplete="email" dir="ltr" required>
    <p style="margin-bottom:0"><button class="btn" type="submit">أرسل لي رابط الدخول</button></p>
    <div class="ok" id="lgOk" role="status" hidden></div>
+   <p class="note" style="margin:14px 0 0"><a href="#" id="toPw">العودة للدخول بكلمة المرور</a></p>
   </form>
  </div>
 </div>
@@ -122,7 +132,11 @@ dialog::backdrop{background:rgba(10,18,6,.55)}
 {
 /* ===== الإعداد ===== */
 const SB_URL='https://gqhiwgutbkbmfmpblvfi.supabase.co',SB_KEY='sb_publishable_tSadFXAQo_5G7SZOfC6gyQ_ErDmuExB';
-let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){console.warn(e)}
+/* «تذكرني»: الجلسة تبقى في المتصفح، وإلا تنتهي بإغلاقه */
+const REM=()=>{try{return localStorage.getItem('admRemember')!=='0'}catch(_){return true}};
+const authStore={getItem:k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(_){return null}},
+ setItem:(k,v)=>{try{(REM()?localStorage:sessionStorage).setItem(k,v)}catch(_){}},removeItem:k=>{try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(_){}}};
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:authStore,persistSession:true,autoRefreshToken:true}})}catch(e){console.warn(e)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>Number(n||0).toLocaleString('ar-EG');
@@ -179,30 +193,35 @@ const xbtn='<button class="btn ghost" id="xls" type="button">⤓ تصدير إل
 const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['aid','طلبات العلاج'],['messages','الرسائل'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['pharmacy','أصناف الصيدلية'],['content','محتوى الموقع'],['users','المستخدمون']];
 let camps=[];const campName=id=>camps.find(c=>c.id===id)?.title||id;
 const loadCamps=async()=>{camps=ok(await sb.from('campaigns').select('*').order('sort'))};
-const counts=async()=>{const [r,a,p,m]=await Promise.all([
+let CN={},cntAt=0;
+const paintCounts=()=>document.querySelectorAll('#side a').forEach(x=>{const b=x.querySelector('b');if(b)b.textContent=CN[x.dataset.t]?ar(CN[x.dataset.t]):''});
+const counts=async()=>{cntAt=Date.now();const [r,a,p,m]=await Promise.all([
   sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
-  sb.from('donations').select('id',{count:'exact',head:true}).eq('status','pledged'),
+  sb.from('donations').select('id',{count:'exact',head:true}).eq('status','pledged').not('receipt_at','is',null),
   sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
- const n={registrations:r.count,aid:a.count,donations:p.count,messages:m.count};
- document.querySelectorAll('#side a').forEach(x=>{const b=x.querySelector('b');if(b)b.textContent=n[x.dataset.t]?ar(n[x.dataset.t]):''})};
-const drawSide=cur=>{$('side').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" data-t="${k}"${k===cur?' aria-current="page"':''}><span>${t}</span><b></b></a>`).join('');counts().catch(()=>{})};
+ CN={registrations:r.count,aid:a.count,donations:p.count,messages:m.count};paintCounts()};
+const drawSide=cur=>{$('side').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" data-t="${k}"${k===cur?' aria-current="page"':''}><span>${t}</span><b></b></a>`).join('');paintCounts();if(Date.now()-cntAt>60000)counts().catch(()=>{})};
 const M=h=>{$('main').innerHTML=h};
 const V={};
 
 /* نظرة عامة */
+document.addEventListener('click',e=>{if(e.target.closest('[data-review]'))dFilter.st='review'});
 V.overview=async()=>{
- const [d,r,a,f]=await Promise.all([sb.from('donations').select('amount,status,created_at'),
+ const [d,r,a,f,mm]=await Promise.all([sb.from('donations').select('amount,status,created_at,receipt_at'),
   sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
-  sb.from('families').select('id',{count:'exact',head:true}).eq('status','active')]);
- const mm=await sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new');
+  sb.from('families').select('id',{count:'exact',head:true}).eq('status','active'),
+  sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
  const ds=ok(d)||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
- const pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
+ const rev=ds.filter(x=>x.status==='pledged'&&x.receipt_at),pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
  const sum=a=>a.reduce((s,x)=>s+ +x.amount,0);
+ let pwSet=false;try{pwSet=localStorage.getItem('admPw')==='1'}catch(_){}
  M(`<div class="phead"><h2>نظرة عامة</h2></div>
+ ${pwSet?'':`<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;background:var(--gl)"><span><b>ادخل مباشرة دون رسالة بريد:</b> عيّن كلمة مرور لحسابك مرة واحدة.</span><button class="btn sm" type="button" data-setpw>تعيين كلمة المرور</button></div>`}
  <div class="kpis">
-  <a href="#donations"><div class="card"><strong>${ar(pend.length)}</strong><span>تبرعات بانتظار تأكيد الاستلام (${sdg(sum(pend))})</span></div></a>
+  <a href="#donations" data-review><div class="card"><strong>${ar(rev.length)}</strong><span>إشعارات دفع تنتظر المراجعة (${sdg(sum(rev))})</span></div></a>
+  <a href="#donations"><div class="card"><strong>${ar(pend.length)}</strong><span>تعهدات لم يُستلم مبلغها بعد (${sdg(sum(pend))})</span></div></a>
   <a href="#donations"><div class="card"><strong>${sdg(sum(month))}</strong><span>استُلم هذا الشهر (${ar(month.length)} تبرع)</span></div></a>
   <a href="#registrations"><div class="card"><strong>${ar(r.count)}</strong><span>طلبات تسجيل أسر جديدة</span></div></a>
   <a href="#aid"><div class="card"><strong>${ar(a.count)}</strong><span>طلبات علاج جديدة</span></div></a>
@@ -210,7 +229,7 @@ V.overview=async()=>{
   <a href="#messages"><div class="card"><strong>${ar(mm.count)}</strong><span>رسائل جديدة</span></div></a>
  </div>
  <div class="card"><h3>العمل اليومي باختصار</h3><ol style="margin:0;padding-inline-start:20px">
-  <li>عند وصول تحويل أو مبلغ نقدي: افتح <a href="#donations">التبرعات</a>، ابحث بالرقم المرجعي، وغيّر الحالة إلى «استُلم».</li>
+  <li>عند وصول إشعار دفع: افتح <a href="#donations">التبرعات</a> ← «إشعارات تنتظر المراجعة»، اعرض الإشعار وطابق رقم العملية مع كشف الحساب، ثم غيّر الحالة إلى «استُلم» فتصل المتبرعَ رسالة التأكيد.</li>
   <li>عند الصرف: اضغط «الصرف» بجانب التبرع وسجّل أين صُرف، فيراه المتبرع في حسابه.</li>
   <li>راجع <a href="#registrations">طلبات التسجيل</a> الجديدة، وبعد اعتماد الأسرة أنشئ لها ملفاً.</li>
   <li>حدّث <a href="#campaigns">الحالات العاجلة والمشاريع</a> و<a href="#content">محتوى الموقع</a> عند الحاجة.</li></ol></div>`)};
@@ -220,18 +239,20 @@ let dFilter={st:'',q:''};
 V.donations=async()=>{
  const rows=ok(await sb.from('donations').select('*,donation_uses(id,amount,note,spent_on)').order('created_at',{ascending:false}).limit(1000));
  const draw=()=>{const q=dFilter.q.trim().toLowerCase();
-  const list=rows.filter(x=>(!dFilter.st||x.status===dFilter.st)&&(!q||[x.ref,x.phone,x.donor_name,x.email].some(v=>String(v||'').toLowerCase().includes(q))));
-  $('dTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرجع</th><th>المتبرع</th><th>الوجهة</th><th>المبلغ</th><th>الحالة</th><th>المصروف منه</th><th></th></tr></thead><tbody>
+  const tx={};rows.forEach(x=>{if(x.txn_no){const k=x.txn_no.replace(/\s/g,'');tx[k]=(tx[k]||0)+1}});
+  const list=rows.filter(x=>(!dFilter.st||(dFilter.st==='review'?x.status==='pledged'&&x.receipt_at:x.status===dFilter.st))&&(!q||[x.ref,x.phone,x.donor_name,x.email,x.txn_no].some(v=>String(v||'').toLowerCase().includes(q))));
+  $('dTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرجع</th><th>المتبرع</th><th>الوجهة</th><th>المبلغ</th><th>إشعار الدفع</th><th>الحالة</th><th>المصروف منه</th><th></th></tr></thead><tbody>
   ${list.map(x=>{const used=(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0);return `<tr>
    <td>${fmtD(x.created_at)}</td><td dir="ltr" style="text-align:end"><b>${esc(x.ref)}</b></td>
    <td>${esc(x.donor_name||'—')}<span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span>${x.email?`<span class="sub">${esc(x.email)}</span>`:''}</td>
    <td>${esc(campName(x.campaign_id))}<span class="sub">${esc(METH[x.method]||x.method)}</span></td><td><b>${sdg(x.amount)}</b></td>
+   <td>${x.txn_no?`<span class="sub">رقم العملية</span><b dir="ltr">${esc(x.txn_no)}</b>${tx[x.txn_no.replace(/\s/g,'')]>1?'<span class="sub" style="color:var(--red);font-weight:700">⚠ الرقم مكرر في تبرع آخر</span>':''}${x.receipt_path?` <button class="btn ghost sm" type="button" data-rv="${esc(x.receipt_path)}">عرض الإشعار</button>`:''}`:'—'}</td>
    <td><select data-st="${x.id}" aria-label="حالة التبرع">${opts(DST,x.status)}</select></td>
    <td>${used?sdg(used):'—'}</td>
    <td><button class="btn ghost sm" data-use="${x.id}">الصرف</button> <button class="btn ghost sm" data-ed="${x.id}">تعديل</button></td></tr>`}).join('')}</tbody></table>`
    :'<div class="empty">لا توجد تبرعات مطابقة.</div>'};
  M(`<div class="phead"><h2>التبرعات</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${xbtn}<button class="btn gold" id="dAdd">+ تسجيل تبرع يدوياً</button></div></div>
- <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt">${opts(DST,dFilter.st,'كل الحالات')}</select></div>
+ <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt"><option value="">كل الحالات</option><option value="review"${dFilter.st==='review'?' selected':''}>إشعارات تنتظر المراجعة</option>${opts(DST,dFilter.st)}</select></div>
  <div class="card scroll" id="dTable"></div><p class="note">الحالات: «بانتظار الاستلام» عند التسجيل من الموقع ← «استُلم» عند وصول المبلغ ← «صُرف» بعد صرفه كاملاً. المبالغ المستلمة والمصروفة فقط تُحسب في أشرطة التقدم على الموقع. وإن كان للمتبرع بريد، تصله رسالة تلقائية عند تغيير الحالة إلى «استُلم» ثم «صُرف»، فسجّل تفاصيل الصرف قبل تغيير الحالة إلى «صُرف».</p>`);
  draw();
  $('xls').onclick=()=>exportCSV('التبرعات',[['التاريخ',x=>(x.created_at||'').slice(0,10)],['الرقم المرجعي',x=>x.ref],['المتبرع',x=>x.donor_name],['الهاتف',x=>x.phone],['البريد',x=>x.email],['الوجهة',x=>campName(x.campaign_id)],['المبلغ',x=>x.amount],['طريقة الدفع',x=>METH[x.method]||x.method],['الحالة',x=>DST[x.status]||x.status],['المصروف منه',x=>(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0)],['أين صُرف',x=>(x.donation_uses||[]).map(u=>u.note).join(' | ')]],rows);
@@ -241,8 +262,9 @@ V.donations=async()=>{
   {k:'donor_name',l:'اسم المتبرع'},{k:'phone',l:'رقم الهاتف',type:'tel',req:1,ltr:1},{k:'email',l:'البريد الإلكتروني',type:'email',help:'إن كتبته يظهر التبرع في حساب المتبرع عند دخوله بهذا البريد.',ltr:1},{k:'status',l:'الحالة',type:'select',opts:DST}];
  $('dAdd').onclick=async()=>{if(await form('تسجيل تبرع يدوياً',dFields,{status:'confirmed',method:'office'},async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').insert(o));toast('سُجّل التبرع')}))V.donations()};
  $('dTable').onchange=async e=>{const s=e.target.closest('[data-st]');if(!s)return;
-  try{ok(await sb.from('donations').update({status:s.value}).eq('id',s.dataset.st));const x=rows.find(r=>r.id===s.dataset.st);x.status=s.value;toast('حُدّثت الحالة: '+DST[s.value]);counts()}catch(err){fail(err,'تحديث الحالة')}};
+  try{ok(await sb.from('donations').update({status:s.value}).eq('id',s.dataset.st));const x=rows.find(r=>r.id===s.dataset.st);x.status=s.value;toast('حُدّثت الحالة: '+DST[s.value]+(x.email&&['confirmed','spent'].includes(s.value)?' — وأُرسلت رسالة للمتبرع':''));counts()}catch(err){fail(err,'تحديث الحالة')}};
  $('dTable').onclick=async e=>{
+  const rv=e.target.closest('[data-rv]');if(rv){const w=window.open('','_blank');try{const r=ok(await sb.storage.from('receipts').createSignedUrl(rv.dataset.rv,3600));if(w)w.location=r.signedUrl;else location.href=r.signedUrl}catch(err){w?.close();fail(err,'فتح الإشعار')}return}
   const ed=e.target.closest('[data-ed]');if(ed){const x=rows.find(r=>r.id===ed.dataset.ed);
    let del=false;
    const r=await form('تعديل تبرع '+x.ref,dFields,x,async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').update(o).eq('id',x.id));toast('حُفظ التعديل')},`<p style="margin-top:14px"><button class="btn red sm" type="button" data-del>حذف هذا التبرع</button></p>`,
@@ -444,7 +466,7 @@ V.content=async()=>{
   return `<div><label>${esc(l)}</label>${ctl}</div>`};
  const listHtml=(key,L,arr)=>`<details class="card fold" data-list="${key}"><summary>${esc(L.t)}</summary>${L.help?`<p class="note">${esc(L.help)}</p>`:''}<div data-rows>${(arr||[]).map((v,i)=>`<div class="lrow">${L.f.map(f=>cell(f,v,i)).join('')}<button class="btn red sm" type="button" data-rm>حذف</button></div>`).join('')}</div>
   <div class="dacts"><button class="btn ghost sm" type="button" data-addrow>+ إضافة صف</button><button class="btn sm" type="button" data-savelist>حفظ ${esc(L.t)}</button></div></details>`;
- M(`<div class="phead"><h2>محتوى الموقع</h2><a class="btn ghost" href="index.html" target="_blank" rel="noopener">معاينة الموقع</a></div>
+ M(`<div class="phead"><h2>محتوى الموقع</h2><a class="btn ghost" href="index.html">معاينة الموقع</a></div>
  <p class="note" style="margin-top:-8px">افتح أي قسم لتعديله، ثم اضغط زر الحفظ الخاص به. تظهر التعديلات في الموقع عند تحديث الصفحة.</p>
  <div class="grid2">
   <form id="txtForm" style="display:grid;gap:10px;align-content:start"><h3 style="margin:0">النصوص</h3>${TXT.map(([g,fs])=>`<details class="card fold"><summary>${esc(g)}</summary>${fs.map(([k,l,t])=>`<label for="t_${k}">${esc(l)}</label>${t==='textarea'?`<textarea id="t_${k}" rows="3">${esc(C[k]??'')}</textarea>`:t==='onoff'?`<select id="t_${k}"><option value="">لا (الدخول بالبريد فقط)</option><option value="on"${C[k]==='on'?' selected':''}>نعم</option></select>`:`<input id="t_${k}" type="${t||'text'}" value="${esc(C[k]??'')}"${t==='tel'||t==='url'?' dir="ltr"':''}>`}`).join('')}
@@ -522,12 +544,29 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();const el=$('lgOk');el.hidde
  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
  el.textContent=error?(error.status===429?'طلبات كثيرة. انتظر دقائق ثم حاول مرة أخرى.':'تعذر إرسال الرابط: '+error.message):`أرسلنا رابط الدخول إلى ${em}. افتح بريدك واضغط الرابط.`};
 $('outBtn').onclick=async()=>{await sb.auth.signOut();location.hash='';location.reload()};
+$('toLink').onclick=e=>{e.preventDefault();$('pwForm').hidden=true;$('loginForm').hidden=false;$('gateMsg').textContent='اكتب بريد الإدارة، وسيصلك رابط دخول.';$('lgEmail').value=$('pwEmail').value};
+$('toPw').onclick=e=>{e.preventDefault();$('pwForm').hidden=false;$('loginForm').hidden=true;$('gateMsg').textContent='ادخل ببريد الإدارة وكلمة المرور.'};
+$('pwForm').onsubmit=async e=>{e.preventDefault();const el=$('pwOk'),b=e.submitter;el.hidden=false;
+ if(!sb){el.textContent='تعذر الاتصال بقاعدة البيانات.';return}
+ try{localStorage.setItem('admRemember',$('pwRem').checked?'1':'0')}catch(_){}
+ el.textContent='جارٍ الدخول…';b.disabled=true;
+ const {error}=await sb.auth.signInWithPassword({email:$('pwEmail').value.trim(),password:$('pwPass').value});b.disabled=false;
+ if(error)el.textContent=error.status===429?'محاولات كثيرة. انتظر دقائق ثم حاول مرة أخرى.':/confirm/i.test(error.message)?'البريد لم يُؤكَّد بعد. ادخل برابط البريد أولاً.':'البريد أو كلمة المرور غير صحيحة. إن لم تعيّن كلمة مرور بعد، فادخل برابط البريد أولاً.';
+ else el.hidden=true};
+const setPw=()=>form('تعيين كلمة المرور',[{k:'p1',l:'كلمة المرور الجديدة',type:'password',req:1,ltr:1,help:'٨ أحرف على الأقل، ويُفضّل أن تجمع بين حروف وأرقام.'},{k:'p2',l:'أعد كتابتها',type:'password',req:1,ltr:1}],{},async o=>{
+ if(o.p1.length<8){toast('كلمة المرور قصيرة: ٨ أحرف على الأقل.',true);return false}
+ if(o.p1!==o.p2){toast('كلمتا المرور غير متطابقتين.',true);return false}
+ ok(await sb.auth.updateUser({password:o.p1}));try{localStorage.setItem('admPw','1')}catch(_){}
+ toast('حُفظت كلمة المرور. ادخل بها في المرة القادمة، ويمكن للمتصفح حفظها لك.');if(location.hash.slice(1)==='overview'||!location.hash)route()});
+$('pwBtn').onclick=setPw;
+document.addEventListener('click',e=>{if(e.target.closest('[data-setpw]'))setPw()});
 const enter=async user=>{
+ const campsP=loadCamps().catch(err=>fail(err,'تحميل الحالات والمشاريع'));
  const {data:isAdmin,error}=await sb.rpc('is_admin');
- $('whoEmail').textContent=user.email||'';$('outBtn').hidden=false;
- if(error||!isAdmin){$('gate').hidden=false;$('shell').hidden=true;$('loginForm').hidden=true;$('gateMsg').innerHTML=`الحساب <b dir="ltr">${esc(user.email)}</b> ليست لديه صلاحية الإدارة. اطلب من مدير حالي تغيير دورك من قسم «المستخدمون».`;return}
+ $('whoEmail').textContent=user.email||'';$('outBtn').hidden=false;$('pwBtn').hidden=false;
+ if(error||!isAdmin){$('gate').hidden=false;$('shell').hidden=true;$('loginForm').hidden=true;$('pwForm').hidden=true;$('pwBtn').hidden=true;$('gateMsg').innerHTML=`الحساب <b dir="ltr">${esc(user.email)}</b> ليست لديه صلاحية الإدارة. اطلب من مدير حالي تغيير دورك من قسم «المستخدمون».`;return}
  me=user;$('gate').hidden=true;$('shell').hidden=false;
- try{await loadCamps()}catch(err){fail(err,'تحميل الحالات والمشاريع')}
+ await campsP;
  route()};
 if(sb){sb.auth.onAuthStateChange((ev,s)=>{if(s?.user&&!me&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'))setTimeout(()=>enter(s.user),0);if(ev==='SIGNED_OUT')me=null})}
 else{$('gateMsg').textContent='تعذر تحميل مكتبة قاعدة البيانات. تأكد من الاتصال بالإنترنت ثم حدّث الصفحة.'}
