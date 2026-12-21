@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منظمة الأشعريين للتكافل وكفالة الأيتام</title>
 <meta name="claude:search" content="الموقع الإلكتروني لمنظمة خيرية غير ربحية لكفالة الأيتام في ولاية نهر النيل بالسودان. يعرض برامج الكفالة الشهرية ودعم التعليم وكسوة العيد والأضاحي وصيدلية اليتيم والوقف، مع حالات عاجلة ومشاريع مفتوحة للتبرع وبوابة للأسر وحساب للمتبرع. تصميم عربي باللون الأخضر مع شعار المنظمة.">
-<meta name="description" content="منظمة خيرية غير ربحية منذ ١٩٩٤م في ولاية نهر النيل بالسودان، تكفل الأيتام وترعى أسرهم: كفالة شهرية وتعليم وكسوة وأضاحي وعلاج ودواء. تبرّع وتابع أين صُرف تبرعك.">
+<meta name="description" content="منظمة خيرية غير ربحية منذ 1994م في ولاية نهر النيل بالسودان، تكفل الأيتام وترعى أسرهم: كفالة شهرية وتعليم وكسوة وأضاحي وعلاج ودواء. تبرّع وتابع أين صُرف تبرعك.">
 <meta name="theme-color" content="#2e4714">
 <link rel="canonical" href="https://ashariyeen.com/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="منظمة الأشعريين للتكافل وكفالة الأيتام">
 <meta property="og:title" content="منظمة الأشعريين للتكافل وكفالة الأيتام">
-<meta property="og:description" content="معاً لكفالة الأيتام منذ ١٩٩٤م في ولاية نهر النيل. اكفل يتيماً، أو ساهم في حالة عاجلة، وتابع أين صُرف تبرعك.">
+<meta property="og:description" content="معاً لكفالة الأيتام منذ 1994م في ولاية نهر النيل. اكفل يتيماً، أو ساهم في حالة عاجلة، وتابع أين صُرف تبرعك.">
 <meta property="og:url" content="https://ashariyeen.com/">
 <meta property="og:image" content="https://ashariyeen.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@ label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
 .note{font-size:13px;color:var(--mute)}
 .scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
 section p,section li,.need span,footer p{text-align:justify;text-justify:inter-word;hyphens:none}
-@media(max-width:480px){section p,section li,.need span,footer p{text-align:start}}
+@media(max-width:480px){section p,section li,.need span,footer p{text-align:justify;text-align-last:start}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -93,7 +93,7 @@ nav .mOnly{display:none}
   <div class="dd" id="dd">
    <button class="ddBtn" id="ddBtn" aria-expanded="false" aria-controls="ddMenu">ساهم معنا<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
    <div class="ddMenu" id="ddMenu">
-    <a class="urg" href="#urgent"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><b>الحالات العاجلة</b><small>علاج وعمليات تنتظر من يسندها</small></a>
+    <a class="urg" href="#urgent" id="navUrgent"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><b>الحالات العاجلة</b><small>علاج وعمليات تنتظر من يسندها</small></a>
     <a href="#projects"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l2-5h14l2 5M12 9v12"/></svg></span><b>المشاريع المفتوحة</b><small>المواسم والكفالة والعام الدراسي</small></a>
     <a href="#pharmacy"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></span><b>صيدلية اليتيم</b><small>دواء مجاني أو برمز بسيط للأيتام</small></a>
     <a href="#waqf"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C12 7 8 4 3 4c0 5 4 8 9 8zM12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></span><b>الوقف</b><small>صدقة جارية لا تنقطع</small></a>
@@ -121,7 +121,7 @@ nav .mOnly{display:none}
 #season button{margin-inline-start:auto;background:#1d2614;color:#fff;border:0;border-radius:9px;min-height:40px;padding:0 16px;font:700 15px Tajawal;cursor:pointer}
 </style>
 <div id="season" role="region" aria-label="الموسم القادم"><div class="wrap">
- <b id="seasonTitle">حملة رمضان ١٤٤٨هـ</b><span id="seasonText">سلة رمضان وإفطار الأسر الكافلة — يبدأ الشهر خلال</span>
+ <b id="seasonTitle">حملة رمضان 1448هـ</b><span id="seasonText">سلة رمضان وإفطار الأسر الكافلة — يبدأ الشهر خلال</span>
  <div class="cd" id="cd"></div>
  <button data-donate="ramadan">ساهم في الحملة</button>
 </div></div>
@@ -164,7 +164,7 @@ nav .mOnly{display:none}
 </style>
 <section id="top"><div class="wrap hero">
  <div>
-  <span class="kicker"><img src="logo-light.png" alt=""><span data-c="hero_kicker">منذ ١٩٩٤م في ولاية نهر النيل</span></span>
+  <span class="kicker"><img src="logo-light.png" alt=""><span data-c="hero_kicker">منذ 1994م في ولاية نهر النيل</span></span>
   <h1><span data-c="hero_title">معاً</span> <em data-c="hero_highlight">لكفالة الأيتام</em></h1>
   <p class="hadith"><span data-c="hero_hadith">قال صلى الله عليه وسلم: «أنا وكافل اليتيم كهاتين في الجنة» وأشار بأصبعيه السبابة والوسطى.</span><small data-c="hero_hadith_src">رواه البخاري</small></p>
   <p class="heroTxt" data-c="hero_text">منظمة خيرية غير ربحية تكفل الأيتام وترعاهم: كفالة شهرية، وتعليم، وكسوة، وأضاحي، وعلاج، ودواء. نجمع القليل من الكثيرين ليصل إلى من يحتاجه.</p>
@@ -199,7 +199,10 @@ nav .mOnly{display:none}
 @media(max-width:640px){
  section{padding-block:38px}
  h2{font-size:24px}.lead{font-size:16px}
- section h2,section h3,section p,section li,section span,.lead{text-align:start!important}
+ section h2,section h3,section h4,legend{text-align:start!important}
+ section p,section li,.lead,.pcard p,footer p,dialog p{text-align:justify!important;text-align-last:start!important;text-justify:inter-word}
+ ol.steps li,#regSteps li,ol.steps li span,#regSteps li span,.need span,.step span,#programs .card p,.note,small,#docList li,.kpis span,.it span{text-align:start!important;text-align-last:auto!important}
+ .amt,.amt span,.badge,.chip,.tag,.fcode p{text-align:start!important;text-align-last:auto!important}
  .ico,.ico.lg{width:40px!important;height:40px!important;border-radius:11px!important}
  .ico svg,.ico.lg svg{width:22px!important;height:22px!important}
  .grid{gap:12px}
@@ -211,7 +214,7 @@ nav .mOnly{display:none}
  #progGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  #programs .card{grid-template-columns:1fr!important;padding:14px 12px!important;gap:6px!important;align-content:start}#programs .card .ico{grid-row:auto!important}
  #programs .card h3{font-size:15.5px!important;margin:0!important}#programs .card p{font-size:13.5px!important;line-height:1.55!important}
- /* المسيرة: شبكة ٢×٢ */
+ /* المسيرة: شبكة 2×2 */
  .journey{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 12px!important;margin-top:24px}
  .step{padding:0!important}.step .ji{width:40px!important;height:40px!important;margin-bottom:6px!important}.step .ji svg{width:20px!important;height:20px!important}
  .step b{font-size:16px!important}.step span{font-size:13.5px!important}
@@ -441,6 +444,14 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
    <p class="note" data-c="reg_note">يمكن أيضاً تقديم الطلب في مقر المنظمة، وتُستكمل أصول المستندات عند زيارة الباحث الاجتماعي.</p>
   </div>
  </div>
+ <div class="card track" id="track">
+  <h3><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>تابع طلب أسرتك أو ملفها</h3>
+  <p class="note" style="margin:0 0 10px">اكتب رقم الملف الذي وصلكم عند التسجيل (مثل <bdi dir="ltr">ASH-1001</bdi>) ورقم الهاتف المسجّل.</p>
+  <form id="trackForm"><div><label for="tkCode">رقم الملف</label><input id="tkCode" dir="ltr" autocomplete="off" required placeholder="ASH-1001"></div>
+  <div><label for="tkPhone">رقم الهاتف</label><input id="tkPhone" type="tel" inputmode="tel" dir="ltr" required placeholder="09xxxxxxxx"></div>
+  <button class="btn" type="submit">تابع</button></form>
+  <div class="res" id="tkRes" role="status" hidden></div>
+ </div>
 </div></section>
 
 <style>
@@ -493,7 +504,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
    <div class="lseg" id="dnSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
    <div data-mode="email"><label for="dnEmail">بريدك الإلكتروني</label><input id="dnEmail" type="email" autocomplete="email" required></div>
    <div data-mode="phone" hidden><label for="dnPhone">رقم الهاتف</label><input id="dnPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
-    <div id="dnCodeRow" hidden><label for="dnCode">رمز التأكيد (٦ أرقام)</label><input id="dnCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
+    <div id="dnCodeRow" hidden><label for="dnCode">رمز التأكيد (6 أرقام)</label><input id="dnCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
    <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="donorDemo">شاهد مثالاً توضيحياً</button></p>
    <div class="ok" id="dnOk" role="status"></div>
    <p class="note">تدخل دون كلمة مرور: برابط يصل بريدك، أو برمز يصل هاتفك. تظهر في حسابك التبرعات التي سجّلتها بنفس البريد أو رقم الهاتف.</p>
@@ -507,7 +518,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
    <div class="lseg" id="fmSeg" role="group" aria-label="طريقة الدخول" hidden><button type="button" data-m="email" aria-pressed="true">بالبريد الإلكتروني</button><button type="button" data-m="phone" aria-pressed="false">برقم الهاتف</button></div>
    <div data-mode="email"><label for="fmEmail">البريد الإلكتروني المسجّل لدى المنظمة</label><input id="fmEmail" type="email" autocomplete="email" required></div>
    <div data-mode="phone" hidden><label for="fmPhone">رقم الهاتف</label><input id="fmPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
-    <div id="fmCodeRow" hidden><label for="fmCode">رمز التأكيد (٦ أرقام)</label><input id="fmCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
+    <div id="fmCodeRow" hidden><label for="fmCode">رمز التأكيد (6 أرقام)</label><input id="fmCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
    <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="familyDemo">شاهد مثالاً توضيحياً</button></p>
    <div class="ok" id="fmOk" role="status"></div>
    <p class="note">يُربط بريد الأسرة أو رقم هاتفها بملفها عند اعتماد التسجيل في المقر.</p>
@@ -517,13 +528,18 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </div></section>
 
 <style>
-#join{background:var(--g);color:#fff;padding:40px 0}
-#join .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-#join h2{margin:0 0 6px}#join p{margin:0;color:#e6efd8}#join .wrap>div:first-child{flex:1 1 560px}
+#join{background:var(--g);color:#fff;padding:22px 0}
+#join .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+#join .jt{flex:1 1 560px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;align-items:center}
+#join .jt .ji{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:var(--gold)}
+#join .jt .ji svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#join h2{margin:0;font-size:22px}#join p{margin:0;color:#e6efd8;font-size:15px;line-height:1.6}
+#join .jb{display:flex;gap:10px;flex-wrap:wrap}#join .jb .btn{min-height:42px}
+@media(max-width:640px){#join{padding:20px 0}#join .jt{grid-template-columns:44px minmax(0,1fr);flex-basis:100%}#join .jt .ji{width:44px;height:44px}#join .jt .ji svg{width:26px;height:26px}#join h2{font-size:19px}#join .jb{width:100%}#join .jb .btn{flex:1}}
 </style>
 <section id="join"><div class="wrap">
- <div><h2 data-c="join_title">انضم لبرنامج الاستقطاع الشهري</h2><p data-c="join_text">إن كنت عاملاً أو موظفاً، يمكنك المشاركة بمبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاق القائم مع اتحاد العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً.</p></div>
- <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" data-donate="deduct">أرغب في الانضمام</button><button class="btn ghost" type="button" data-msg="تطوع">تطوّع معنا</button></div>
+ <div class="jt"><span class="ji"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13h17v7.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9 13.2h6" stroke-width="2.4"/><circle cx="12" cy="6.5" r="3"/><path d="M12 5.3v2.4"/><path d="M12 10.6v1.4M8.2 9.5l.8.8M15.8 9.5l-.8.8"/></svg></span><h2 data-c="join_title">انضم لبرنامج الاستقطاع الشهري</h2><p data-c="join_text">إن كنت عاملاً أو موظفاً، يمكنك المشاركة بمبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاق القائم مع اتحاد العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً.</p></div>
+ <div class="jb"><button class="btn gold" data-donate="deduct">أرغب في الانضمام</button><button class="btn ghost" type="button" data-msg="تطوع">تطوّع معنا</button></div>
 </div></section>
 
 <style>
@@ -555,7 +571,7 @@ footer a{color:#eef2e6;text-decoration:none}footer a:hover{text-decoration:under
   <ul class="fcontact" id="fContact"></ul>
   <div class="fside"><div class="soc" id="socList"></div><button class="btn gold" type="button" data-msg="استفسار">أرسل لنا رسالة</button></div>
  </div>
- <div class="fbar"><span><span data-c="footer_copy">© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ ١٩٩٤م / ١٤١٤هـ</span> · <a href="privacy.html">سياسة الخصوصية</a></span><span data-c="footer_quote">«أنا وكافل اليتيم كهاتين في الجنة»</span><a class="credit" href="https://www.alrubactcb.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 6.5 14 15 5.5a2.1 2.1 0 0 1 3 3L9.5 17z"/><path d="m13.5 7 3 3"/><path d="M5 19h4.5"/><path class="ink" d="M18.5 16.5c0 1.1-.7 2-1.5 2s-1.5-.9-1.5-2 1.5-3 1.5-3 1.5 1.9 1.5 3z"/></svg><span>صُمّم الموقع بواسطة <b>مركز الرُبى</b> · <bdi dir="ltr">www.alrubactcb.com</bdi></span></a></div>
+ <div class="fbar"><span><span data-c="footer_copy">© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ 1994م / 1414هـ</span> · <a href="privacy.html">سياسة الخصوصية</a></span><span data-c="footer_quote">«أنا وكافل اليتيم كهاتين في الجنة»</span><a class="credit" href="https://www.alrubactcb.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 6.5 14 15 5.5a2.1 2.1 0 0 1 3 3L9.5 17z"/><path d="m13.5 7 3 3"/><path d="M5 19h4.5"/><path class="ink" d="M18.5 16.5c0 1.1-.7 2-1.5 2s-1.5-.9-1.5-2 1.5-3 1.5-3 1.5 1.9 1.5 3z"/></svg><span>صُمّم الموقع بواسطة <b>مركز الرُبى</b> · <bdi dir="ltr">www.alrubactcb.com</bdi></span></a></div>
 </div></footer>
 
 <style>
@@ -580,23 +596,41 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 .pay input{width:auto;min-height:0}
 .payinfo{background:var(--gl);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:10px}
 </style>
+<style>
+.fup{display:flex;gap:6px;align-items:stretch}.fup input{flex:1;min-width:0;margin:0}
+.fsave{flex:none;width:44px;border-radius:10px;border:1.5px solid var(--g);background:var(--card);color:var(--g);display:grid;place-items:center;cursor:pointer}
+.fsave svg,.draftnote svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fsave.saved{background:var(--g);color:#fff}.fsave:disabled{opacity:.6;cursor:wait}
+.fst{display:block;min-height:1.2em;font-size:12.5px;color:var(--g);font-weight:700;margin-top:3px}.fst.bad{color:var(--red)}
+.draftnote{display:flex;gap:8px;align-items:flex-start;background:var(--gl);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;color:var(--ink)}.draftnote svg{color:var(--g);flex:none;margin-top:2px}
+.fcode{margin-top:12px;border:2px solid var(--g);border-radius:14px;padding:14px 16px;background:var(--card);text-align:center}
+.fcode b{display:block;font:800 30px/1.3 "Noto Kufi Arabic",sans-serif;color:var(--g);letter-spacing:1px}
+.fcode p{margin:4px 0 10px;font-size:14px;color:var(--mute);text-align:center!important}
+.track{margin-top:18px}.track h3{margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.track form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.track form input{margin:0}.track .res{margin-top:12px}
+.track .res .st{display:inline-block;padding:3px 12px;border-radius:20px;background:var(--gl);color:var(--g);font-weight:700}
+@media(max-width:640px){.track form{grid-template-columns:1fr}}
+</style>
 <dialog id="famDlg" class="wide" aria-labelledby="fTitle"><form class="dl" id="famForm" method="dialog">
  <h3 id="fTitle">تسجيل أسرة جديدة <button class="x" type="button" id="fClose" aria-label="إغلاق">×</button></h3>
+ <p class="draftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg> تُحفظ بياناتك تلقائياً على هذا الجهاز. وبعد اختيار كل مستند اضغط زر الحفظ بجانبه، فلا يضيع إن خرجت من الموقع وعدت لاحقاً. جميع الخانات إلزامية ما عدا الملاحظات.</p>
  <fieldset><legend>بيانات الأب المتوفى</legend>
   <div class="frow3"><div><label for="fDec">اسم المتوفى رباعياً</label><input id="fDec" required autocomplete="off"></div>
-  <div><label for="fDeath">تاريخ الوفاة</label><input id="fDeath" type="date"></div>
-  <div><label for="fCert">شهادة الوفاة (صورة أو PDF)</label><input id="fCert" type="file" accept="image/*,application/pdf"></div></div>
+  <div><label for="fDeath">تاريخ الوفاة</label><input id="fDeath" type="date" required></div>
+  <div><label for="fCert">شهادة الوفاة (صورة أو PDF)</label><div class="fup"><input id="fCert" type="file" accept="image/*,application/pdf" data-doc><button class="fsave" type="button" data-save="fCert" title="احفظ المستند الآن" aria-label="حفظ شهادة الوفاة (صورة أو PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button></div><small class="fst" id="st_fCert"></small></div></div>
  </fieldset>
  <fieldset><legend>بيانات الأسرة</legend>
   <div class="frow3"><div><label for="fWid">اسم الأرملة / ولي الأمر</label><input id="fWid" required autocomplete="off"></div>
   <div><label for="fPhone">رقم الهاتف</label><input id="fPhone" type="tel" inputmode="tel" required></div>
   <div><label for="fArea">المحلية / الحي</label><input id="fArea" required></div></div>
-  <div class="frow3"><div><label for="fCount">عدد الأبناء</label><select id="fCount"></select></div>
+  <div class="frow3"><div><label for="fCount">عدد الأبناء</label><select id="fCount" required></select></div>
   <div><label for="fNeed">أهم الاحتياجات</label><select id="fNeed"><option>كفالة شهرية</option><option>دعم التعليم</option><option>علاج / دواء</option><option>أكثر من احتياج</option></select></div>
   <div><label for="fNotes">ملاحظات (اختياري)</label><input id="fNotes"></div></div>
  </fieldset>
  <fieldset><legend>بيانات الأبناء</legend><div id="kids"></div></fieldset>
- <p class="note" style="margin:10px 0 0">المستندات تُحفظ بشكل آمن ولا يطّلع عليها إلا المختصون في المنظمة. الحد الأقصى لكل ملف ٥ ميغابايت.</p>
+ <p class="note" style="margin:10px 0 0">المستندات تُحفظ بشكل آمن ولا يطّلع عليها إلا المختصون في المنظمة. الحد الأقصى لكل ملف 5 ميغابايت.</p>
+ <p style="margin:8px 0 0"><button class="btn ghost sm" type="button" id="fReset">مسح البيانات والبدء من جديد</button></p>
  <label class="cons"><input type="checkbox" id="fCons" required> أوافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> وحفظ بياناتي لهذا الغرض.</label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
  <p style="margin:12px 0 0"><button class="btn" type="submit">إرسال طلب التسجيل</button></p>
  <div class="ok" id="fOk" role="status"></div>
@@ -650,9 +684,10 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
-const ar=n=>Number(n).toLocaleString('ar-EG');
+const ar=n=>Number(n).toLocaleString('en-US');
+const lat=v=>typeof v==='string'?v.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/\u066C/g,',').replace(/\u066A/g,'%'):Array.isArray(v)?v.map(lat):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,lat(x)])):v;
 const sdg=n=>ar(n)+' ج.س';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>lat(String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 /* قاعدة البيانات (Supabase): المفتاح العام فقط، وهو آمن للعرض */
 const SB_URL='https://gqhiwgutbkbmfmpblvfi.supabase.co',SB_KEY='sb_publishable_tSadFXAQo_5G7SZOfC6gyQ_ErDmuExB';
@@ -686,7 +721,7 @@ let renderQD=()=>{};
  renderQD=()=>{parse();cur=Q[0]||null;amt=cur?cur.a[0][0]:0;draw()};}
 
 /* محتوى الموقع (يُستبدل بما في لوحة التحكم) */
-const C={"hero_title": "معاً", "hero_highlight": "لكفالة الأيتام", "hero_text": "منظمة خيرية غير ربحية بدأت في عطبرة عام ١٩٩٤م، تكفل الأيتام وترعى أسرهم: كفالة شهرية، وتعليم، وكسوة، وأضاحي، وعلاج، ودواء. نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "about_title": "من فكرة صغيرة إلى منظمة", "about_p1": "بدأت الفكرة عام ١٩٩٤م في مدينة عطبرة، حين اتفق العاملون في إدارة الكهرباء والمياه على كفالة ثلاثين يتيماً من رواتبهم. ثم كبرت الفكرة لتصبح منظمة للتكافل وكفالة الأيتام، لها مكاتب في عدد من الولايات، وتقوم على سُنّة الاستقطاع الشهري من العاملين، وعلى شراكات مع جهات خيرية داخل السودان وخارجه.", "about_p2": "اسمنا مستلهم من الأشعريين الذين أثنى عليهم النبي صلى الله عليه وسلم، لأنهم كانوا إذا قلّ طعامهم جمعوا ما عندهم واقتسموه بينهم بالسوية. وهذا ما نفعله: نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "join_title": "انضم لبرنامج الاستقطاع الشهري", "join_text": "على هذه السُّنّة قامت المنظمة: مبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاقات القائمة مع اتحادات ونقابات العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً.", "contact_address": "ولاية نهر النيل", "contact_phone": "+249924170090", "contact_hours": "", "bank_name": "", "bank_account": "9356787", "bank_holder": "منظمة الأشعريين لكفالة الأيتام", "seasons": [{"t": "حملة رمضان ١٤٤٨هـ", "x": "سلة رمضان للأسر المكفولة — يبدأ الشهر تقريباً خلال", "d": "2027-02-08", "p": "ramadan"}, {"t": "كسوة عيد الفطر", "x": "كسوة العيد لكل يتيم — العيد تقريباً خلال", "d": "2027-03-10", "p": "eid"}, {"t": "أضاحي ١٤٤٨هـ", "x": "اكفل أضحية لأسرة يتيم — عيد الأضحى تقريباً خلال", "d": "2027-05-16", "p": "adha"}], "programs": [{"i": "hand", "t": "الكفالة الشهرية", "d": "مبلغ شهري ثابت للأسر المكفولة يعينها على المعيشة ويحفظ كرامتها."}, {"i": "book", "t": "دعم التعليم", "d": "رسوم دراسية وزي مدرسي وحقيبة وأدوات مع بداية كل عام دراسي."}, {"i": "shirt", "t": "كسوة العيد", "d": "ثياب جديدة لكل يتيم مكفول في عيدي الفطر والأضحى."}, {"i": "moon", "t": "مشروع الأضاحي", "d": "لحوم الأضاحي تصل إلى بيوت الأيتام صبيحة يوم العيد."}, {"i": "cross", "t": "المساعدات العلاجية", "d": "دعم العمليات وعلاج الأمراض المزمنة بعد دراسة كل حالة."}, {"i": "pill", "t": "صيدلية اليتيم", "d": "دواء مجاني أو بسعر رمزي للأيتام المسجلين بالمنظمة."}], "pharmacy": [{"t": "علاج التهاب لطفل لمدة أسبوع", "a": 8000}, {"t": "دواء ربو لشهر كامل", "a": 25000}, {"t": "علاج سكري الأطفال لشهر", "a": 60000}, {"t": "تموين الصيدلية لأسبوع", "a": 400000}], "waqf": [{"t": "الوقف اليوم", "n": 15}, {"t": "بعد المرحلة الأولى", "n": 40}, {"t": "بعد اكتمال التطوير", "n": 85}], "org_name": "منظمة الأشعريين للتكافل وكفالة الأيتام", "secretary": "مصطفى العوض أحمد", "verse": "وَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", "hadith_ash": "إن الأشعريين إذا أرملوا في الغزو أو قلّ في أيديهم الطعام، جمعوا ما عندهم في ثوب واحد ثم اقتسموه بالسوية، فهم مني وأنا منهم.", "needs_title": "ماذا يحتاج اليتيم؟", "needs_text": "مع غلاء المعيشة يحتاج اليتيم وأسرته إلى سند ثابت لا ينقطع. هذه أكثر الاحتياجات التي تصلنا كل شهر، وتبرعك يذهب إلى واحدة منها مباشرة.", "needs": [{"i": "hand", "t": "لقمة العيش", "d": "كفالة شهرية تعين الأسرة على الطعام والسكن.", "p": "kafala"}, {"i": "book", "t": "مقعد في المدرسة", "d": "رسوم وزي وحقيبة وأدوات مع كل عام دراسي.", "p": "school"}, {"i": "cross", "t": "علاج ودواء", "d": "عمليات وأمراض مزمنة ودواء من صيدلية اليتيم.", "p": "pharmacy"}, {"i": "shirt", "t": "فرحة العيد", "d": "كسوة جديدة ولحم أضحية في العيدين.", "p": "eid"}], "journey": [{"i": "sprout", "y": "١٩٩٤م", "t": "البداية في مدينة عطبرة بكفالة ٣٠ يتيماً من العاملين في إدارة الكهرباء والمياه."}, {"i": "shirt", "y": "٢٠١٠م", "t": "مشروع كساء العيد العاشر للأيتام (١٤٣١هـ)."}, {"i": "handshake", "y": "٢٠١٤م", "t": "مشروع كساء الأيتام (١٤٣٥هـ)، واتساع الشراكات داخل السودان وخارجه."}, {"i": "map", "y": "اليوم", "t": "مكاتب في ولايات نهر النيل والخرطوم وشمال دارفور والنيل الأبيض."}], "goals": [{"t": "استنفار المجتمع المسلم أفراداً وجماعات وكيانات ومؤسسات ومصالح حكومية وقطاعاً خاصاً لتبنّي كفالة الأيتام ورعايتهم."}, {"t": "نشر فكرة الوقف لمصلحة الأيتام."}, {"t": "إشاعة روح التكافل والتراحم بين المسلمين."}], "means": [{"t": "تعظيم القليل من الصدقات لما يقابلها من عظيم الثواب، فقليل متصل خير من كثير منقطع."}, {"t": "العمل على كفالات شهرية ثابتة للأيتام القُصّر."}, {"t": "المساهمة في توفير العلاج والسكن لأسر الأيتام."}, {"t": "توفير الكساء للأيتام في مناسبات الأعياد."}, {"t": "السعي لإيجاد وظائف للأيتام الخريجين بالتنسيق مع لجنة الاختيار."}], "partners": [{"t": "اتحاد عمال ولاية نهر النيل", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة الهيئة القومية لعمال كهرباء السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة عمال هيئة سكك حديد السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}], "branches": [{"t": "نهر النيل"}, {"t": "الخرطوم"}, {"t": "شمال دارفور"}, {"t": "النيل الأبيض"}], "hero_kicker": "منذ ١٩٩٤م في ولاية نهر النيل", "hero_hadith": "قال صلى الله عليه وسلم: «أنا وكافل اليتيم كهاتين في الجنة» وأشار بأصبعيه السبابة والوسطى.", "hero_hadith_src": "رواه البخاري", "qd_title": "ابدأ عطاءك الآن", "qd_text": "اختر وجهة تبرعك والمبلغ، وأكمل في خطوة واحدة.", "qd_trust": "يُسجَّل تبرعك برقم هاتفك، وتتابع أين صُرف من حسابك في الموقع.", "qd": [{"p": "kafala", "t": "اكفل يتيماً", "a": "30000, 90000, 360000", "l": "شهر واحد، ٣ أشهر، سنة كاملة"}, {"p": "ramadan", "t": "سلة رمضان", "a": "85000, 170000, 425000", "l": "سلة واحدة، سلتان، ٥ سلال"}, {"p": "general", "t": "حيث الحاجة", "a": "10000, 50000, 100000", "l": ""}], "stats": [{"v": "+٣٢", "l": "عاماً من العطاء منذ ١٩٩٤م", "i": "calendar"}, {"v": "+١٬٢٤٠", "l": "يتيماً مكفولاً", "i": "child"}, {"v": "+٦١٠", "l": "أسرة تتلقى كفالة شهرية", "i": "home"}, {"v": "+٣٬٨٥٠", "l": "وصفة صُرفت من صيدلية اليتيم", "i": "pill"}], "stats_note": "أرقام توضيحية، تُحدَّث من لوحة التحكم.", "programs_title": "برامجنا", "programs_text": "برامج تغطي حاجات اليتيم من يوم تسجيله حتى يكبر ويستقل.", "urgent_title": "حالات عاجلة تحتاج دعمكم", "urgent_text": "أمراض مزمنة وعمليات وعلاج طويل يفوق طاقة الكفالة الشهرية. تُعرض الحالات بلا أسماء حفاظاً على خصوصية الأطفال وأسرهم، ويتابع المتبرع ما يُصرف منها في حسابه.", "urgent_note": "حالات ومبالغ توضيحية، تُستبدل بالحالات الفعلية بعد اعتمادها من لجنة المنظمة.", "projects_title": "المشاريع المفتوحة", "projects_text": "مشاريع موسمية ودائمة يمكنك أن تسهم فيها بأي مبلغ، أو أن تتكفل بوحدة كاملة منها.", "projects_note": "أسعار الوحدات والمبالغ توضيحية، تُحدَّث في كل موسم.", "pharmacy_title": "صيدلية اليتيم", "pharmacy_text": "صيدلية تابعة للمنظمة يصرف منها الأيتام المسجلون دواءهم مجاناً، أو بمبلغ رمزي في بعض الأصناف، حتى لا يتوقف علاج طفل لأن أسرته لا تملك ثمنه.", "pharmacy_steps": [{"t": "يحضر ولي الأمر بطاقة اليتيم الصادرة من المنظمة مع الوصفة الطبية."}, {"t": "تراجع الصيدلية الوصفة وتصرف المتوفر مجاناً أو بالمبلغ الرمزي المحدد."}, {"t": "الأدوية غير المتوفرة تُحال إلى لجنة الحالات العلاجية للنظر في دعمها."}], "pharmacy_box_title": "كيف يدعم تبرعك الصيدلية", "pharmacy_note": "أسعار توضيحية.", "waqf_title": "الوقف: صدقة لا تنقطع", "waqf_p1": "للمنظمة وقف بسيط يدرّ دخلاً ثابتاً. تطويره يعني دخلاً دائماً لا يرتبط بالمواسم، وكفالات مضمونة لسنوات قادمة.", "waqf_p2": "يمكنك المساهمة بسهم في مشروع تطوير الوقف، ويبقى أجره جارياً ما دام الوقف قائماً، وتتابع مراحل التنفيذ من حسابك.", "waqf_box_title": "ماذا يعني تطوير الوقف؟", "waqf_box_sub": "عدد الأيتام الذين يكفلهم ريع الوقف شهرياً (تقديري)", "waqf_note": "أرقام تقديرية للتوضيح، تُحدَّث بعد دراسة الجدوى.", "partners_title": "شركاؤنا في الخير", "partners_text": "اتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري، وجهات داعمة تشاركنا رعاية الأيتام.", "families_title": "للأسر والأيتام: كيف تستفيدون من المنظمة؟", "families_text": "إذا كان في أسرتك يتيم دون سن الثامنة عشرة في ولاية نهر النيل، يمكنك التقديم للتسجيل. بعد القبول تحصل الأسرة على حساب في بوابة الأسر لمتابعة الكفالة ومواعيد التوزيع.", "reg_steps": [{"t": "تعبئة طلب التسجيل المبدئي هنا أو في مقر المنظمة."}, {"t": "إحضار المستندات المطلوبة إلى المقر."}, {"t": "زيارة باحث اجتماعي من المنظمة للأسرة."}, {"t": "اعتماد الطلب من اللجنة وإصدار بطاقة اليتيم ورقم دخول البوابة."}], "docs": [{"t": "شهادة وفاة الأب"}, {"t": "شهادة ميلاد كل يتيم"}, {"t": "إثبات شخصية ولي الأمر أو الوصي"}, {"t": "إفادة من المدرسة للأيتام في سن الدراسة"}, {"t": "تقرير طبي إن وُجد مرض مزمن"}], "reg_note": "يمكن أيضاً تقديم الطلب في مقر المنظمة، وتُستكمل أصول المستندات عند زيارة الباحث الاجتماعي.", "portal_title": "حسابي", "portal_text": "للمتبرع: تابع كل جنيه تبرعت به وأين صُرف. وللأسرة المكفولة: تابع الكفالة ومواعيد الصرف والتوزيع وخدمات الصيدلية.", "contact_title": "تواصل معنا", "contact_text": "نسعد بتواصلكم للتبرع أو الاستفسار أو الشراكة أو التطوع.", "website": "https://ashariyeen.com", "social": [{"k": "facebook", "u": "https://www.facebook.com/ashariyeen/"}], "footer_copy": "© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ ١٩٩٤م / ١٤١٤هـ", "footer_quote": "«أنا وكافل اليتيم كهاتين في الجنة»", "reg_cta_title": "سجّل أسرتك لدى المنظمة", "reg_cta_text": "املأ بيانات الأب المتوفى والأسرة والأبناء، وارفع صور المستندات من هاتفك. يصل الطلب إلى المنظمة ويتصل بكم الباحث الاجتماعي.", "news_title": "أخبارنا وأنشطتنا", "news_text": "من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.", "phone_login": ""};
+const C={"hero_title": "معاً", "hero_highlight": "لكفالة الأيتام", "hero_text": "منظمة خيرية غير ربحية بدأت في عطبرة عام 1994م، تكفل الأيتام وترعى أسرهم: كفالة شهرية، وتعليم، وكسوة، وأضاحي، وعلاج، ودواء. نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "about_title": "من فكرة صغيرة إلى منظمة", "about_p1": "بدأت الفكرة عام 1994م في مدينة عطبرة، حين اتفق العاملون في إدارة الكهرباء والمياه على كفالة ثلاثين يتيماً من رواتبهم. ثم كبرت الفكرة لتصبح منظمة للتكافل وكفالة الأيتام، لها مكاتب في عدد من الولايات، وتقوم على سُنّة الاستقطاع الشهري من العاملين، وعلى شراكات مع جهات خيرية داخل السودان وخارجه.", "about_p2": "اسمنا مستلهم من الأشعريين الذين أثنى عليهم النبي صلى الله عليه وسلم، لأنهم كانوا إذا قلّ طعامهم جمعوا ما عندهم واقتسموه بينهم بالسوية. وهذا ما نفعله: نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "join_title": "انضم لبرنامج الاستقطاع الشهري", "join_text": "على هذه السُّنّة قامت المنظمة: مبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاقات القائمة مع اتحادات ونقابات العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً.", "contact_address": "ولاية نهر النيل", "contact_phone": "+249924170090", "contact_hours": "", "bank_name": "", "bank_account": "9356787", "bank_holder": "منظمة الأشعريين لكفالة الأيتام", "seasons": [{"t": "حملة رمضان 1448هـ", "x": "سلة رمضان للأسر المكفولة — يبدأ الشهر تقريباً خلال", "d": "2027-02-08", "p": "ramadan"}, {"t": "كسوة عيد الفطر", "x": "كسوة العيد لكل يتيم — العيد تقريباً خلال", "d": "2027-03-10", "p": "eid"}, {"t": "أضاحي 1448هـ", "x": "اكفل أضحية لأسرة يتيم — عيد الأضحى تقريباً خلال", "d": "2027-05-16", "p": "adha"}], "programs": [{"i": "hand", "t": "الكفالة الشهرية", "d": "مبلغ شهري ثابت للأسر المكفولة يعينها على المعيشة ويحفظ كرامتها."}, {"i": "book", "t": "دعم التعليم", "d": "رسوم دراسية وزي مدرسي وحقيبة وأدوات مع بداية كل عام دراسي."}, {"i": "shirt", "t": "كسوة العيد", "d": "ثياب جديدة لكل يتيم مكفول في عيدي الفطر والأضحى."}, {"i": "moon", "t": "مشروع الأضاحي", "d": "لحوم الأضاحي تصل إلى بيوت الأيتام صبيحة يوم العيد."}, {"i": "cross", "t": "المساعدات العلاجية", "d": "دعم العمليات وعلاج الأمراض المزمنة بعد دراسة كل حالة."}, {"i": "pill", "t": "صيدلية اليتيم", "d": "دواء مجاني أو بسعر رمزي للأيتام المسجلين بالمنظمة."}], "pharmacy": [{"t": "علاج التهاب لطفل لمدة أسبوع", "a": 8000}, {"t": "دواء ربو لشهر كامل", "a": 25000}, {"t": "علاج سكري الأطفال لشهر", "a": 60000}, {"t": "تموين الصيدلية لأسبوع", "a": 400000}], "waqf": [{"t": "الوقف اليوم", "n": 15}, {"t": "بعد المرحلة الأولى", "n": 40}, {"t": "بعد اكتمال التطوير", "n": 85}], "org_name": "منظمة الأشعريين للتكافل وكفالة الأيتام", "secretary": "مصطفى العوض أحمد", "verse": "وَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", "hadith_ash": "إن الأشعريين إذا أرملوا في الغزو أو قلّ في أيديهم الطعام، جمعوا ما عندهم في ثوب واحد ثم اقتسموه بالسوية، فهم مني وأنا منهم.", "needs_title": "ماذا يحتاج اليتيم؟", "needs_text": "مع غلاء المعيشة يحتاج اليتيم وأسرته إلى سند ثابت لا ينقطع. هذه أكثر الاحتياجات التي تصلنا كل شهر، وتبرعك يذهب إلى واحدة منها مباشرة.", "needs": [{"i": "hand", "t": "لقمة العيش", "d": "كفالة شهرية تعين الأسرة على الطعام والسكن.", "p": "kafala"}, {"i": "book", "t": "مقعد في المدرسة", "d": "رسوم وزي وحقيبة وأدوات مع كل عام دراسي.", "p": "school"}, {"i": "cross", "t": "علاج ودواء", "d": "عمليات وأمراض مزمنة ودواء من صيدلية اليتيم.", "p": "pharmacy"}, {"i": "shirt", "t": "فرحة العيد", "d": "كسوة جديدة ولحم أضحية في العيدين.", "p": "eid"}], "journey": [{"i": "sprout", "y": "1994م", "t": "البداية في مدينة عطبرة بكفالة 30 يتيماً من العاملين في إدارة الكهرباء والمياه."}, {"i": "shirt", "y": "2010م", "t": "مشروع كساء العيد العاشر للأيتام (1431هـ)."}, {"i": "handshake", "y": "2014م", "t": "مشروع كساء الأيتام (1435هـ)، واتساع الشراكات داخل السودان وخارجه."}, {"i": "map", "y": "اليوم", "t": "مكاتب في ولايات نهر النيل والخرطوم وشمال دارفور والنيل الأبيض."}], "goals": [{"t": "استنفار المجتمع المسلم أفراداً وجماعات وكيانات ومؤسسات ومصالح حكومية وقطاعاً خاصاً لتبنّي كفالة الأيتام ورعايتهم."}, {"t": "نشر فكرة الوقف لمصلحة الأيتام."}, {"t": "إشاعة روح التكافل والتراحم بين المسلمين."}], "means": [{"t": "تعظيم القليل من الصدقات لما يقابلها من عظيم الثواب، فقليل متصل خير من كثير منقطع."}, {"t": "العمل على كفالات شهرية ثابتة للأيتام القُصّر."}, {"t": "المساهمة في توفير العلاج والسكن لأسر الأيتام."}, {"t": "توفير الكساء للأيتام في مناسبات الأعياد."}, {"t": "السعي لإيجاد وظائف للأيتام الخريجين بالتنسيق مع لجنة الاختيار."}], "partners": [{"t": "اتحاد عمال ولاية نهر النيل", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة الهيئة القومية لعمال كهرباء السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة عمال هيئة سكك حديد السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}], "branches": [{"t": "نهر النيل"}, {"t": "الخرطوم"}, {"t": "شمال دارفور"}, {"t": "النيل الأبيض"}], "hero_kicker": "منذ 1994م في ولاية نهر النيل", "hero_hadith": "قال صلى الله عليه وسلم: «أنا وكافل اليتيم كهاتين في الجنة» وأشار بأصبعيه السبابة والوسطى.", "hero_hadith_src": "رواه البخاري", "qd_title": "ابدأ عطاءك الآن", "qd_text": "اختر وجهة تبرعك والمبلغ، وأكمل في خطوة واحدة.", "qd_trust": "يُسجَّل تبرعك برقم هاتفك، وتتابع أين صُرف من حسابك في الموقع.", "qd": [{"p": "kafala", "t": "اكفل يتيماً", "a": "30000, 90000, 360000", "l": "شهر واحد، 3 أشهر، سنة كاملة"}, {"p": "ramadan", "t": "سلة رمضان", "a": "85000, 170000, 425000", "l": "سلة واحدة، سلتان، 5 سلال"}, {"p": "general", "t": "حيث الحاجة", "a": "10000, 50000, 100000", "l": ""}], "stats": [{"v": "+32", "l": "عاماً من العطاء منذ 1994م", "i": "calendar"}, {"v": "+1,240", "l": "يتيماً مكفولاً", "i": "child"}, {"v": "+610", "l": "أسرة تتلقى كفالة شهرية", "i": "home"}, {"v": "+3,850", "l": "وصفة صُرفت من صيدلية اليتيم", "i": "pill"}], "stats_note": "أرقام توضيحية، تُحدَّث من لوحة التحكم.", "programs_title": "برامجنا", "programs_text": "برامج تغطي حاجات اليتيم من يوم تسجيله حتى يكبر ويستقل.", "urgent_title": "حالات عاجلة تحتاج دعمكم", "urgent_text": "أمراض مزمنة وعمليات وعلاج طويل يفوق طاقة الكفالة الشهرية. تُعرض الحالات بلا أسماء حفاظاً على خصوصية الأطفال وأسرهم، ويتابع المتبرع ما يُصرف منها في حسابه.", "urgent_note": "حالات ومبالغ توضيحية، تُستبدل بالحالات الفعلية بعد اعتمادها من لجنة المنظمة.", "projects_title": "المشاريع المفتوحة", "projects_text": "مشاريع موسمية ودائمة يمكنك أن تسهم فيها بأي مبلغ، أو أن تتكفل بوحدة كاملة منها.", "projects_note": "أسعار الوحدات والمبالغ توضيحية، تُحدَّث في كل موسم.", "pharmacy_title": "صيدلية اليتيم", "pharmacy_text": "صيدلية تابعة للمنظمة يصرف منها الأيتام المسجلون دواءهم مجاناً، أو بمبلغ رمزي في بعض الأصناف، حتى لا يتوقف علاج طفل لأن أسرته لا تملك ثمنه.", "pharmacy_steps": [{"t": "يحضر ولي الأمر بطاقة اليتيم الصادرة من المنظمة مع الوصفة الطبية."}, {"t": "تراجع الصيدلية الوصفة وتصرف المتوفر مجاناً أو بالمبلغ الرمزي المحدد."}, {"t": "الأدوية غير المتوفرة تُحال إلى لجنة الحالات العلاجية للنظر في دعمها."}], "pharmacy_box_title": "كيف يدعم تبرعك الصيدلية", "pharmacy_note": "أسعار توضيحية.", "waqf_title": "الوقف: صدقة لا تنقطع", "waqf_p1": "للمنظمة وقف بسيط يدرّ دخلاً ثابتاً. تطويره يعني دخلاً دائماً لا يرتبط بالمواسم، وكفالات مضمونة لسنوات قادمة.", "waqf_p2": "يمكنك المساهمة بسهم في مشروع تطوير الوقف، ويبقى أجره جارياً ما دام الوقف قائماً، وتتابع مراحل التنفيذ من حسابك.", "waqf_box_title": "ماذا يعني تطوير الوقف؟", "waqf_box_sub": "عدد الأيتام الذين يكفلهم ريع الوقف شهرياً (تقديري)", "waqf_note": "أرقام تقديرية للتوضيح، تُحدَّث بعد دراسة الجدوى.", "partners_title": "شركاؤنا في الخير", "partners_text": "اتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري، وجهات داعمة تشاركنا رعاية الأيتام.", "families_title": "للأسر والأيتام: كيف تستفيدون من المنظمة؟", "families_text": "إذا كان في أسرتك يتيم دون سن الثامنة عشرة في ولاية نهر النيل، يمكنك التقديم للتسجيل. بعد القبول تحصل الأسرة على حساب في بوابة الأسر لمتابعة الكفالة ومواعيد التوزيع.", "reg_steps": [{"t": "تعبئة طلب التسجيل المبدئي هنا أو في مقر المنظمة."}, {"t": "إحضار المستندات المطلوبة إلى المقر."}, {"t": "زيارة باحث اجتماعي من المنظمة للأسرة."}, {"t": "اعتماد الطلب من اللجنة وإصدار بطاقة اليتيم ورقم دخول البوابة."}], "docs": [{"t": "شهادة وفاة الأب"}, {"t": "شهادة ميلاد كل يتيم"}, {"t": "إثبات شخصية ولي الأمر أو الوصي"}, {"t": "إفادة من المدرسة للأيتام في سن الدراسة"}, {"t": "تقرير طبي إن وُجد مرض مزمن"}], "reg_note": "يمكن أيضاً تقديم الطلب في مقر المنظمة، وتُستكمل أصول المستندات عند زيارة الباحث الاجتماعي.", "portal_title": "حسابي", "portal_text": "للمتبرع: تابع كل جنيه تبرعت به وأين صُرف. وللأسرة المكفولة: تابع الكفالة ومواعيد الصرف والتوزيع وخدمات الصيدلية.", "contact_title": "تواصل معنا", "contact_text": "نسعد بتواصلكم للتبرع أو الاستفسار أو الشراكة أو التطوع.", "website": "https://ashariyeen.com", "social": [{"k": "facebook", "u": "https://www.facebook.com/ashariyeen/"}], "footer_copy": "© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ 1994م / 1414هـ", "footer_quote": "«أنا وكافل اليتيم كهاتين في الجنة»", "reg_cta_title": "سجّل أسرتك لدى المنظمة", "reg_cta_text": "املأ بيانات الأب المتوفى والأسرة والأبناء، وارفع صور المستندات من هاتفك. يصل الطلب إلى المنظمة ويتصل بكم الباحث الاجتماعي.", "news_title": "أخبارنا وأنشطتنا", "news_text": "من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.", "phone_login": ""};
 
 
 
@@ -731,9 +766,9 @@ const renderAbout=()=>{
 
 /* الحالات العاجلة */
 let urgent=[
- {id:'c027',code:'حالة ٠٢٧',t:'غسيل كلى منتظم لطفل في التاسعة',d:'يحتاج ثلاث جلسات أسبوعياً مع أدوية ومواصلات إلى المستشفى لمدة ستة أشهر.',goal:4800000,got:2950000},
- {id:'c031',code:'حالة ٠٣١',t:'عملية قلب لطفلة في السادسة',d:'ثقب في القلب، والعملية مقررة خلال شهرين بعد اكتمال تكلفتها.',goal:9500000,got:3100000},
- {id:'c034',code:'حالة ٠٣٤',t:'علاج سكري لأخوين يتيمين',d:'إنسولين وأشرطة قياس وفحوص دورية لمدة عام كامل.',goal:2400000,got:1720000}
+ {id:'c027',code:'حالة 027',t:'غسيل كلى منتظم لطفل في التاسعة',d:'يحتاج ثلاث جلسات أسبوعياً مع أدوية ومواصلات إلى المستشفى لمدة ستة أشهر.',goal:4800000,got:2950000},
+ {id:'c031',code:'حالة 031',t:'عملية قلب لطفلة في السادسة',d:'ثقب في القلب، والعملية مقررة خلال شهرين بعد اكتمال تكلفتها.',goal:9500000,got:3100000},
+ {id:'c034',code:'حالة 034',t:'علاج سكري لأخوين يتيمين',d:'إنسولين وأشرطة قياس وفحوص دورية لمدة عام كامل.',goal:2400000,got:1720000}
 ];
 const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
 /* مشاركة على واتساب */
@@ -745,7 +780,7 @@ const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_bla
 let showAllU=false,showAllP=false;
 const lim=all=>all?99:3;
 const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
-const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}٪ مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · ${ar(p)}٪</span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
+const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}% مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · ${ar(p)}%</span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
 renderUrgent();
 
 /* المشاريع المفتوحة */
@@ -757,7 +792,7 @@ let projects=[
  {id:'kafala',chip:'دائم',t:'اكفل يتيماً',d:'كفالة شهرية لطفل ينتظر كافلاً في قائمة الانتظار.',unit:'كفالة شهر',price:30000,goal:21600000,got:12000000},
  {id:'waqf',chip:'صدقة جارية',t:'تطوير الوقف',d:'تطوير وقف المنظمة ليصبح دخلاً دائماً للكفالات.',unit:'السهم',price:100000,goal:150000000,got:27000000}
 ];
-const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · ${ar(r)}٪</span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
+const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · ${ar(r)}%</span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
 renderProjects();
 $('urgentMore').onclick=()=>{showAllU=!showAllU;renderUrgent()};$('projMore').onclick=()=>{showAllP=!showAllP;renderProjects();if(!showAllP)$('projects').scrollIntoView()};
 
@@ -804,6 +839,7 @@ const SOC={facebook:['فيسبوك','<path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10
 const OLD={about_title:['أكثر من ثلاثين عاماً بجوار الأيتام','من فكرة صغيرة في عطبرة إلى منظمة في أربع ولايات'],hero_title:['معاً نكفل اليتيم'],hero_highlight:['حتى يقف على قدميه']};
 const DEF={...C};
 const applyContent=()=>{try{phoneMode()}catch(_){}
+ {const h=C.urgent_hidden==='on';$('urgent').hidden=h;$('navUrgent').hidden=h}
  for(const k in OLD)if(OLD[k].includes(C[k]))C[k]=DEF[k];
  document.querySelectorAll('[data-c]').forEach(el=>{const v=C[el.dataset.c];if(typeof v==='string'){el.textContent=v;el.hidden=!v.trim()}});
  const li=x=>(C[x]||[]).map(o=>`<li><span>${esc(o.t)}</span></li>`).join('');
@@ -854,10 +890,10 @@ const fdlg=$('famDlg');
 $('fCount').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${ar(i+1)}</option>`).join('');
 const kidRow=i=>`<div class="kid"><b>${ar(i+1)}</b>
  <div><label for="kN${i}">اسم الابن / الابنة</label><input id="kN${i}" required autocomplete="off"></div>
- <div><label for="kI${i}">الرقم الوطني</label><input id="kI${i}" inputmode="numeric" dir="ltr" autocomplete="off"></div>
+ <div><label for="kI${i}">الرقم الوطني</label><input id="kI${i}" inputmode="numeric" dir="ltr" autocomplete="off" required></div>
  <div><label for="kD${i}">تاريخ الميلاد</label><input id="kD${i}" type="date" required></div>
  <div><label for="kG${i}">النوع</label><select id="kG${i}" required><option value="">—</option><option>ذكر</option><option>أنثى</option></select></div>
- <div><label for="kF${i}">صورة الرقم الوطني</label><input id="kF${i}" type="file" accept="image/*,application/pdf"></div></div>`;
+ <div><label for="kF${i}">صورة الرقم الوطني</label><div class="fup"><input id="kF${i}" type="file" accept="image/*,application/pdf" data-doc><button class="fsave" type="button" data-save="kF${i}" title="احفظ المستند الآن" aria-label="حفظ صورة الرقم الوطني"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button></div><small class="fst" id="st_kF${i}"></small></div></div>`;
 const drawKids=()=>{const n=+$('fCount').value,box=$('kids'),cur=box.children.length;
  if(n>cur)box.insertAdjacentHTML('beforeend',Array.from({length:n-cur},(_,j)=>kidRow(cur+j)).join(''));
  else while(box.children.length>n)box.lastElementChild.remove()};
@@ -865,25 +901,71 @@ $('fCount').addEventListener('change',drawKids);drawKids();
 $('famOpen').addEventListener('click',()=>{$('fOk').style.display='none';try{fdlg.showModal()}catch(_){fdlg.setAttribute('open','')}});
 $('fClose').addEventListener('click',()=>fdlg.close());
 const MAXF=5*1024*1024;
+/* مسودة الطلب: تُحفظ البيانات على الجهاز، والمستندات في المخزن فور الضغط على زر الحفظ */
+const DK='famDraft';
+const rid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16));
+let draft;try{draft=JSON.parse(localStorage.getItem(DK)||'null')}catch(_){draft=null}
+if(!draft||!draft.id)draft={id:rid(),v:{},f:{}};
+const saveDraft=()=>{try{localStorage.setItem(DK,JSON.stringify(draft))}catch(_){}};
+const famFields=()=>[...$('famForm').querySelectorAll('input:not([type=file]):not([type=checkbox]):not(.hp),select')].filter(x=>x.id);
+const docName=fid=>fid==='fCert'?'death-certificate':`child-${+fid.slice(2)+1}-id`;
+const showDoc=fid=>{const st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`);if(!st)return;const d=draft.f[fid];
+ st.classList.remove('bad');st.textContent=d?`✓ محفوظ: ${d.name}`:'';b?.classList.toggle('saved',!!d)};
+const restoreDraft=()=>{if(draft.v.fCount){$('fCount').value=draft.v.fCount;drawKids()}
+ famFields().forEach(x=>{if(draft.v[x.id]!=null&&x.id!=='fCount')x.value=draft.v[x.id]});document.querySelectorAll('#famForm [data-doc]').forEach(x=>showDoc(x.id))};
+$('famForm').addEventListener('input',e=>{const x=e.target;if(!x.id||x.type==='file'||x.type==='checkbox'||x.classList.contains('hp'))return;draft.v[x.id]=x.value;saveDraft()});
+$('famForm').addEventListener('change',e=>{const x=e.target;if(x.id==='fCount'){draft.v.fCount=x.value;saveDraft();restoreDraft()}
+ if(x.matches('[data-doc]')){const st=$('st_'+x.id),f=x.files[0];if(f&&!draft.f[x.id]){st.classList.remove('bad');st.textContent='اضغط زر الحفظ بجانبه لحفظ المستند'}}});
 const upFile=async(file,path)=>{const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
  const {error}=await sb.storage.from('family-docs').upload(`${path}.${ext}`,file,{contentType:file.type||'application/octet-stream',upsert:false});if(error)throw error;return `${path}.${ext}`};
+const saveDoc=async fid=>{const inp=$(fid),st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`),f=inp?.files[0];
+ const bad=t=>{st.textContent=t;st.classList.add('bad')};
+ if(!f){if(draft.f[fid]){showDoc(fid);return true}bad('اختر المستند أولاً');return false}
+ if(f.size>MAXF){bad('الملف أكبر من 5 ميغابايت. صوّر المستند بدقة أقل.');return false}
+ if(!sb){draft.f[fid]={path:'demo',name:f.name};saveDraft();showDoc(fid);return true}
+ b.disabled=true;st.classList.remove('bad');st.textContent='جارٍ الحفظ…';
+ try{const path=await upFile(f,`${draft.id}/${docName(fid)}-${Date.now().toString(36)}`);draft.f[fid]={path,name:f.name};saveDraft();inp.value='';showDoc(fid);return true}
+ catch(err){console.warn(err);bad('تعذر الحفظ. تأكد من الاتصال وحاول مرة أخرى.');return false}finally{b.disabled=false}};
+$('famForm').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b)saveDoc(b.dataset.save)});
+$('fReset').addEventListener('click',()=>{if(!confirm('سيُمسح كل ما أدخلته في هذا النموذج. هل تريد المتابعة؟'))return;draft={id:rid(),v:{},f:{}};saveDraft();$('famForm').reset();drawKids();restoreDraft();$('fOk').style.display='none'});
+restoreDraft();
 const bot=f=>f.querySelector('.hp')?.value;
+const codeBox=(code,phone)=>`<div class="fcode"><span>رقم ملف أسرتكم</span><b dir="ltr">${esc(code)}</b>
+ <p>احتفظوا بهذا الرقم: به تتابعون طلبكم وملفكم، وتستلمون به الكفالة وسلة رمضان والكسوة. صوّروا هذه الرسالة أو أرسلوها لأنفسكم.</p>
+ <a class="btn" href="https://wa.me/?text=${encodeURIComponent('رقم ملف أسرتي لدى منظمة الأشعريين: '+code+'\nللمتابعة: '+siteUrl()+'/#track')}" target="_blank" rel="noopener">احفظ الرقم في واتساب</a></div>`;
 $('famForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('fOk'),msg=t=>{ok.style.display='block';ok.textContent=t};if(bot(e.target))return msg('تم استلام طلبكم.');
- const n=+$('fCount').value,files=[$('fCert').files[0],...Array.from({length:n},(_,i)=>$('kF'+i).files[0])].filter(Boolean);
- if(files.some(f=>f.size>MAXF))return msg('حجم أحد الملفات أكبر من ٥ ميغابايت. صوّر المستند بدقة أقل ثم حاول مرة أخرى.');
- if(!sb)return msg('نسخة تجريبية: لم يُرسل الطلب.');
+ const n=+$('fCount').value,docs=['fCert',...Array.from({length:n},(_,i)=>'kF'+i)];
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
- const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
  try{
-  let cert=null;if($('fCert').files[0]){msg('جارٍ رفع شهادة الوفاة…');cert=await upFile($('fCert').files[0],`${id}/death-certificate`)}
-  const kids=[];for(let i=0;i<n;i++){let doc=null;const f=$('kF'+i).files[0];if(f){msg(`جارٍ رفع مستند الابن ${ar(i+1)} من ${ar(n)}…`);doc=await upFile(f,`${id}/child-${i+1}-id`)}
-   kids.push({name:$('kN'+i).value.trim(),nid:$('kI'+i).value.trim(),dob:$('kD'+i).value,gender:$('kG'+i).value,doc})}
+  for(const fid of docs){if(!draft.f[fid]&&!$(fid).files[0]){$(fid).scrollIntoView({block:'center'});const st=$('st_'+fid);st.textContent=fid==='fCert'?'شهادة الوفاة إلزامية':'صورة الرقم الوطني إلزامية';st.classList.add('bad');return msg('أكمل المستندات المطلوبة المعلَّمة بالأحمر.')}}
+  if(!sb)return msg('نسخة تجريبية: لم يُرسل الطلب.');
+  for(const fid of docs)if(!draft.f[fid]){msg('جارٍ حفظ المستندات…');if(!await saveDoc(fid))return msg('تعذر حفظ أحد المستندات. حاول مرة أخرى.')}
+  const kids=Array.from({length:n},(_,i)=>({name:$('kN'+i).value.trim(),nid:$('kI'+i).value.trim(),dob:$('kD'+i).value,gender:$('kG'+i).value,doc:draft.f['kF'+i].path}));
   msg('جارٍ إرسال الطلب…');
-  const row={id,guardian_name:$('fWid').value.trim(),phone:$('fPhone').value.trim(),area:$('fArea').value.trim(),orphan_count:n,need:$('fNeed').value,notes:$('fNotes').value.trim()||null,
-   deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:cert,children:kids};
+  const row={id:draft.id,guardian_name:$('fWid').value.trim(),phone:$('fPhone').value.trim(),area:$('fArea').value.trim(),orphan_count:n,need:$('fNeed').value,notes:$('fNotes').value.trim()||null,
+   deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:draft.f.fCert.path,children:kids};
   const {error}=await sb.from('registration_requests').insert(row);if(error)throw error;
-  msg(`تم استلام طلبكم. سيتصل بكم الباحث الاجتماعي على الرقم ${row.phone}، فاحتفظوا بأصول المستندات لإحضارها إلى المقر.`);e.target.reset();drawKids();
- }catch(err){console.warn(err);msg(/limit/i.test(err?.message||'')?'وصلنا عدد كافٍ من الطلبات بهذا الرقم اليوم. سنتواصل معكم، أو راجعوا مقر المنظمة.':'تعذر إرسال الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو قدّم الطلب في مقر المنظمة.')}finally{btn.disabled=false}});
+  const {data:code}=await sb.rpc('my_reg_code',{p_id:row.id,p_phone:row.phone});
+  ok.style.display='block';ok.innerHTML=`تم استلام طلبكم. سيتصل بكم الباحث الاجتماعي على الرقم <bdi dir="ltr">${esc(row.phone)}</bdi>، فاحتفظوا بأصول المستندات لإحضارها إلى المقر.${code?codeBox(code,row.phone):''}`;
+  try{localStorage.setItem('famLast',JSON.stringify({code,phone:row.phone}))}catch(_){}if(code){$('tkCode').value=code;$('tkPhone').value=row.phone}
+  draft={id:rid(),v:{},f:{}};saveDraft();e.target.reset();drawKids();restoreDraft();
+ }catch(err){console.warn(err);msg(/limit/i.test(err?.message||'')?'وصلنا عدد كافٍ من الطلبات بهذا الرقم اليوم. سنتواصل معكم، أو راجعوا مقر المنظمة.':/duplicate|unique/i.test(err?.message||'')?'هذا الطلب أُرسل من قبل. لبدء طلب جديد اضغط «مسح البيانات والبدء من جديد».':'تعذر إرسال الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو قدّم الطلب في مقر المنظمة.')}finally{btn.disabled=false}});
+
+/* متابعة الطلب أو الملف برقم الملف والهاتف */
+const RQS={new:'وصل الطلب، وينتظر زيارة الباحث الاجتماعي',visited:'تمت زيارة الباحث، والطلب قيد الدراسة',accepted:'قُبل الطلب',rejected:'لم يُقبل الطلب. تواصلوا مع المنظمة للاستفسار'},FMS={active:'ملف نشط',paused:'الملف موقوف مؤقتاً',closed:'الملف مغلق'};
+const EVK={payment:'كفالة',distribution:'توزيع',appointment:'موعد',pharmacy:'صيدلية'};
+try{const l=JSON.parse(localStorage.getItem('famLast')||'null');if(l?.code){$('tkCode').value=l.code;$('tkPhone').value=l.phone||''}}catch(_){}
+$('trackForm').addEventListener('submit',async e=>{e.preventDefault();const out=$('tkRes');out.hidden=false;
+ if(!sb){out.innerHTML='<p class="note">المتابعة غير متاحة في هذه النسخة.</p>';return}
+ out.innerHTML='<p class="note">جارٍ البحث…</p>';
+ const {data,error}=await sb.rpc('track_family',{p_code:$('tkCode').value,p_phone:$('tkPhone').value});
+ if(error){console.warn(error);out.innerHTML='<p class="note">تعذر البحث الآن. حاول مرة أخرى.</p>';return}
+ if(!data){out.innerHTML='<p class="note">لم نجد ملفاً بهذا الرقم ورقم الهاتف. تأكد منهما، أو تواصل مع المنظمة.</p>';return}
+ const f=data.family,today=new Date().toISOString().slice(0,10),ev=(f?.events||[]);
+ out.innerHTML=`<p style="margin:0 0 8px">رقم الملف <b dir="ltr">${esc(data.code)}</b> · <span class="st">${esc(f?FMS[f.status]||f.status:RQS[data.request_status]||data.request_status||'')}</span></p>
+ ${f?`<p class="note" style="margin:0 0 8px">عدد الأيتام: ${ar(f.orphans)}${+f.monthly?` · الكفالة الشهرية: ${sdg(f.monthly)}`:''}</p>
+  ${ev.length?`<div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>النوع</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${ev.map(x=>`<tr><td>${esc(x.title)}</td><td>${EVK[x.kind]||''}</td><td>${fmtD(x.date)}</td><td>${x.done?'تم الاستلام':x.date>=today?'موعد قادم':'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">ستظهر هنا مواعيد الكفالة والتوزيع عند تحديدها.</p>'}`
+ :'<p class="note" style="margin:0">بعد قبول الطلب يصبح هذا الرقم رقم ملف أسرتكم، وتظهر هنا مواعيد الصرف والتوزيع.</p>'}`});
 
 /* التبويبات */
 const show=tab=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
@@ -893,41 +975,41 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 
 /* لوحة المتبرع (بيانات تجريبية) */
 const donor={name:'متبرع تجريبي',gifts:[
- {date:'٢ ديسمبر ٢٠٢٦',to:'اكفل يتيماً — كفالة طفلين',a:60000,st:'مصروف',use:'صُرفت كفالة ديسمبر لأسرتين في محلية الدامر؛ إيصالات الاستلام مرفقة.'},
- {date:'١٥ نوفمبر ٢٠٢٦',to:'حالة ٠٢٧ — غسيل كلى',a:150000,st:'مصروف',use:'سُدّدت تكلفة ٦ جلسات غسيل وأدوية أسبوعين؛ فاتورة المستشفى مرفقة.'},
- {date:'٣ أكتوبر ٢٠٢٦',to:'العام الدراسي',a:120000,st:'مصروف',use:'حقيبتان كاملتان بالزي والأدوات لطالبين في الصف الرابع والسادس.'},
- {date:'١٠ ديسمبر ٢٠٢٦',to:'سلة رمضان',a:85000,st:'محجوز للموسم',use:'محفوظ لشراء سلة رمضان، ويُصرف قبل بداية الشهر.'},
+ {date:'2 ديسمبر 2026',to:'اكفل يتيماً — كفالة طفلين',a:60000,st:'مصروف',use:'صُرفت كفالة ديسمبر لأسرتين في محلية الدامر؛ إيصالات الاستلام مرفقة.'},
+ {date:'15 نوفمبر 2026',to:'حالة 027 — غسيل كلى',a:150000,st:'مصروف',use:'سُدّدت تكلفة 6 جلسات غسيل وأدوية أسبوعين؛ فاتورة المستشفى مرفقة.'},
+ {date:'3 أكتوبر 2026',to:'العام الدراسي',a:120000,st:'مصروف',use:'حقيبتان كاملتان بالزي والأدوات لطالبين في الصف الرابع والسادس.'},
+ {date:'10 ديسمبر 2026',to:'سلة رمضان',a:85000,st:'محجوز للموسم',use:'محفوظ لشراء سلة رمضان، ويُصرف قبل بداية الشهر.'},
  {date:'استقطاع شهري',to:'برنامج الاستقطاع',a:15000,st:'مصروف',use:'يدخل ضمن صندوق الكفالات الشهرية العامة.'}
 ]};
 const renderDonor=()=>{const tot=donor.gifts.reduce((s,g)=>s+g.a,0),spent=donor.gifts.filter(g=>g.st==='مصروف').reduce((s,g)=>s+g.a,0);
  const by={};donor.gifts.forEach(g=>{const k=g.to.split(' — ')[0];by[k]=(by[k]||0)+g.a});
  $('donorDash').innerHTML=`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.user}</svg></span><div class="who"><b>مرحباً، ${esc(donor.name)}</b><small>حساب تجريبي ببيانات توضيحية</small></div><button class="btn ghost" id="donorOut">تسجيل الخروج</button></div>
  <div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(spent)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-spent)}</strong><span>محجوز لمشاريع قادمة</span></div><div class="card"><strong>${ar(7)}</strong><span>أيتام وصلهم أثر تبرعك</span></div></div>
- <div class="dcols"><div class="card"><h3>أين ذهبت أموالك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=Math.round(v/tot*100);return `<div class="r"><span>${esc(k)}</span><b>${ar(p)}٪</b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
+ <div class="dcols"><div class="card"><h3>أين ذهبت أموالك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=Math.round(v/tot*100);return `<div class="r"><span>${esc(k)}</span><b>${ar(p)}%</b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل الصرف</h3><div class="feed">${donor.gifts.map(g=>`<div class="it"><span class="badge ${g.st==='مصروف'?'':'wait'}">${esc(g.st)}</span><b>${esc(g.to)} · ${sdg(g.a)}</b><span>${esc(g.use)}</span><span>${esc(g.date)}</span></div>`).join('')}</div></div></div>
  <div class="card" style="margin-top:20px"><h3>تقارير دورية</h3><div class="scroll"><table class="stack"><thead><tr><th>التقرير</th><th>الفترة</th><th>المحتوى</th></tr></thead><tbody>
- <tr><td>تقرير الربع الرابع</td><td>أكتوبر – ديسمبر ٢٠٢٦</td><td>الكفالات المصروفة وحالات العلاج وأرقام الصيدلية</td></tr>
- <tr><td>تقرير الأضاحي</td><td>عيد الأضحى ١٤٤٧هـ</td><td>عدد الأضاحي والأسر المستفيدة وصور التوزيع</td></tr>
- <tr><td>تقرير العام الدراسي</td><td>٢٠٢٦ – ٢٠٢٧</td><td>عدد الطلاب المدعومين ونتائجهم</td></tr></tbody></table></div></div>`;
+ <tr><td>تقرير الربع الرابع</td><td>أكتوبر – ديسمبر 2026</td><td>الكفالات المصروفة وحالات العلاج وأرقام الصيدلية</td></tr>
+ <tr><td>تقرير الأضاحي</td><td>عيد الأضحى 1447هـ</td><td>عدد الأضاحي والأسر المستفيدة وصور التوزيع</td></tr>
+ <tr><td>تقرير العام الدراسي</td><td>2026 – 2027</td><td>عدد الطلاب المدعومين ونتائجهم</td></tr></tbody></table></div></div>`;
  $('donorOut').addEventListener('click',()=>{state.donor=false;show('donor')})};
 const loginDonor=()=>{state.donor=true;renderDonor();show('donor')};
 $('donorDemo').addEventListener('click',loginDonor);
 $('donorForm').addEventListener('submit',e=>{e.preventDefault();doLogin('dn')});
 
 /* بوابة الأسرة (بيانات تجريبية) */
-const renderFamily=()=>{$('familyDash').innerHTML=`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.home}</svg></span><div class="who"><b>أسرة مكفولة</b><small>بطاقة رقم ٠٤٥٢ · حساب تجريبي</small></div><button class="btn ghost" id="famOut">تسجيل الخروج</button></div>
- <div class="kpis"><div class="card"><strong>٣</strong><span>أيتام مسجلون في الأسرة</span></div><div class="card"><strong>${sdg(90000)}</strong><span>الكفالة الشهرية</span></div><div class="card"><strong>٥ يناير</strong><span>موعد صرف الكفالة القادمة</span></div><div class="card"><strong>مجاني</strong><span>صرف الدواء من صيدلية اليتيم</span></div></div>
+const renderFamily=()=>{$('familyDash').innerHTML=`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.home}</svg></span><div class="who"><b>أسرة مكفولة</b><small>بطاقة رقم 0452 · حساب تجريبي</small></div><button class="btn ghost" id="famOut">تسجيل الخروج</button></div>
+ <div class="kpis"><div class="card"><strong>3</strong><span>أيتام مسجلون في الأسرة</span></div><div class="card"><strong>${sdg(90000)}</strong><span>الكفالة الشهرية</span></div><div class="card"><strong>5 يناير</strong><span>موعد صرف الكفالة القادمة</span></div><div class="card"><strong>مجاني</strong><span>صرف الدواء من صيدلية اليتيم</span></div></div>
  <div class="dcols"><div class="card"><h3>المواعيد القادمة</h3><div class="feed">
-  <div class="it"><span class="badge">كفالة</span><b>صرف كفالة يناير</b><span>٥ يناير ٢٠٢٧ — مقر المنظمة، أحضروا بطاقة اليتيم</span></div>
-  <div class="it"><span class="badge wait">موسم</span><b>استلام سلة رمضان</b><span>الأسبوع الأول من فبراير ٢٠٢٧ — سيصلكم موعد محدد برسالة</span></div>
+  <div class="it"><span class="badge">كفالة</span><b>صرف كفالة يناير</b><span>5 يناير 2027 — مقر المنظمة، أحضروا بطاقة اليتيم</span></div>
+  <div class="it"><span class="badge wait">موسم</span><b>استلام سلة رمضان</b><span>الأسبوع الأول من فبراير 2027 — سيصلكم موعد محدد برسالة</span></div>
   <div class="it"><span class="badge wait">موسم</span><b>قياسات كسوة العيد</b><span>منتصف رمضان — تُسجَّل مقاسات الأطفال في المقر</span></div>
  </div></div>
  <div class="card"><h3>ما حصلت عليه الأسرة هذا العام</h3><div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>
-  <tr><td>كفالة شهرية (١٢ شهراً)</td><td>يناير – ديسمبر ٢٠٢٦</td><td>منتظمة</td></tr>
-  <tr><td>حقائب مدرسية × ٢</td><td>أكتوبر ٢٠٢٦</td><td>تم الاستلام</td></tr>
-  <tr><td>كسوة عيد الأضحى × ٣</td><td>مايو ٢٠٢٦</td><td>تم الاستلام</td></tr>
-  <tr><td>لحم أضحية</td><td>مايو ٢٠٢٦</td><td>تم الاستلام</td></tr>
-  <tr><td>أدوية من صيدلية اليتيم</td><td>٤ مرات</td><td>مجاناً</td></tr></tbody></table></div>
+  <tr><td>كفالة شهرية (12 شهراً)</td><td>يناير – ديسمبر 2026</td><td>منتظمة</td></tr>
+  <tr><td>حقائب مدرسية × 2</td><td>أكتوبر 2026</td><td>تم الاستلام</td></tr>
+  <tr><td>كسوة عيد الأضحى × 3</td><td>مايو 2026</td><td>تم الاستلام</td></tr>
+  <tr><td>لحم أضحية</td><td>مايو 2026</td><td>تم الاستلام</td></tr>
+  <tr><td>أدوية من صيدلية اليتيم</td><td>4 مرات</td><td>مجاناً</td></tr></tbody></table></div>
   <p style="margin-bottom:0"><button class="btn ghost" type="button" id="famReq">طلب مساعدة علاجية</button></p><div class="ok" id="famOk"></div></div></div>`;
  $('famOut').addEventListener('click',()=>{state.family=false;show('family')});
  $('famReq').addEventListener('click',()=>{$('famOk').style.display='block';$('famOk').textContent='نسخة تجريبية: في الموقع الفعلي يُرفع الطلب للجنة الحالات العلاجية ويُطلب منكم التقرير الطبي.'})};
@@ -976,8 +1058,8 @@ const phoneLogin=async p=>{const out=$(p+'Ok'),btn=$(FM[p]).querySelector('[data
    const {error}=await sb.auth.signInWithOtp({phone});
    if(error){out.textContent=error.status===429?'طلبات كثيرة خلال وقت قصير. انتظر دقيقة ثم حاول مرة أخرى.':'تعذر إرسال الرمز إلى هذا الرقم. تأكد منه، أو ادخل بالبريد الإلكتروني.';return}
    $(p+'CodeRow').hidden=false;$(p+'Code').required=true;$(p+'Code').value='';$(p+'Code').focus();btn.textContent='تأكيد الدخول';
-   out.innerHTML=`أرسلنا رمزاً من ٦ أرقام في رسالة نصية إلى <span dir="ltr">${phone}</span>. اكتبه في الخانة أعلاه خلال دقائق.`}
-  else{const token=$(p+'Code').value.replace(/\D/g,'');if(token.length!==6){out.textContent='اكتب الرمز المكوّن من ٦ أرقام.';return}
+   out.innerHTML=`أرسلنا رمزاً من 6 أرقام في رسالة نصية إلى <span dir="ltr">${phone}</span>. اكتبه في الخانة أعلاه خلال دقائق.`}
+  else{const token=$(p+'Code').value.replace(/\D/g,'');if(token.length!==6){out.textContent='اكتب الرمز المكوّن من 6 أرقام.';return}
    out.textContent='جارٍ التحقق…';const {error}=await sb.auth.verifyOtp({phone,token,type:'sms'});
    out.textContent=error?'الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً بتعديل الرقم أو بالضغط مرة أخرى بعد دقيقة.':'تم الدخول بنجاح.';
    if(error){$(p+'CodeRow').hidden=true;btn.textContent='أرسل رمزاً جديداً'}}}
@@ -999,7 +1081,7 @@ function rcptForm(box,ref,phone,onDone){
  q('send').onclick=async()=>{const txn=q('txn').value.trim(),f=q('file').files[0];
   if(!txn)return say('اكتب رقم العملية كما يظهر في الإشعار.',1);
   if(!f)return say('ارفع صورة إشعار الدفع (لقطة شاشة من التطبيق).',1);
-  if(f.size>5*1024*1024)return say('حجم الملف أكبر من ٥ ميغابايت. خذ لقطة شاشة للإشعار وارفعها.',1);
+  if(f.size>5*1024*1024)return say('حجم الملف أكبر من 5 ميغابايت. خذ لقطة شاشة للإشعار وارفعها.',1);
   if(!sb)return say('نسخة تجريبية: لم يُرسل الإشعار.');
   const b=q('send');b.disabled=true;say('جارٍ رفع الإشعار…');
   try{const body=await shrinkImg(f),ext=body!==f?'jpg':((f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg');
@@ -1022,12 +1104,12 @@ function sendLink(email,out){out.style.display='block';
   out.textContent=error?(error.status===429?'طلبات كثيرة خلال وقت قصير. انتظر دقائق ثم حاول مرة أخرى.':'تعذر إرسال الرابط. تأكد من البريد وحاول مرة أخرى.')
    :`أرسلنا رابط الدخول إلى ${email}. افتح بريدك واضغط الرابط، وتفقد مجلد الرسائل غير المرغوب فيها إن لم تجده.`})}
 
-const fmtD=s=>{const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T00:00':s);return isNaN(d)?'':d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})};
+const fmtD=s=>{const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T00:00':s);return isNaN(d)?'':d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})};
 const stLabel={pledged:['بانتظار الاستلام','wait'],confirmed:['استُلم','wait'],spent:['صُرف','',],cancelled:['ملغى','wait']};
 
 const loadLive=async()=>{if(!sb)return;try{
  const [c,t,st,sc]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_stats').select('key,value'),sb.from('site_content').select('key,value')]);
- if(!sc.error&&sc.data?.length){sc.data.forEach(r=>{C[r.key]=r.value});applyContent()}
+ if(!sc.error&&sc.data?.length){sc.data.forEach(r=>{C[r.key]=lat(r.value)});applyContent()}
  if(c.error||t.error)throw c.error||t.error;if(!c.data.length)return;
  const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
  urgent=c.data.filter(x=>x.kind==='urgent'&&+x.goal).map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal,got:tot[x.id]||0}));
@@ -1043,7 +1125,7 @@ const renderDonorLive=(user,gifts)=>{const g=gifts.filter(x=>x.status!=='cancell
  const by={};g.forEach(x=>{const k=names[x.campaign_id]||x.campaign_id;by[k]=(by[k]||0)+ +x.amount});
  $('donorDash').innerHTML=`${ubar('مرحباً بك',esc(uLabel(user)),'user')}
  ${g.length?`<div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(got)}</strong><span>استلمته المنظمة</span></div><div class="card"><strong>${sdg(used)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-got)}</strong><span>بانتظار الاستلام</span></div></div>
- <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b>${ar(p)}٪</b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
+ <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b>${ar(p)}%</b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل تبرعاتك وصرفها</h3><div class="feed">${gifts.map(x=>{const [l,c]=x.status==='pledged'&&x.receipt_at?['إشعارك قيد المراجعة','wait']:stLabel[x.status]||[x.status,'wait'];return `<div class="it"><span class="badge ${c}">${esc(l)}</span><b>${esc(names[x.campaign_id]||x.campaign_id)} · ${sdg(x.amount)}</b>${(x.donation_uses||[]).map(u=>`<span>${esc(u.note)} (${sdg(u.amount)} · ${fmtD(u.spent_on)})</span>`).join('')}<span>${fmtD(x.created_at)} · الرقم المرجعي ${esc(x.ref||'')}${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</span>${x.status==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" style="justify-self:start;margin-top:4px" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">أرسل إشعار الدفع</button>`:''}</div>`}).join('')}</div></div></div>`
  :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>لا توجد تبرعات مرتبطة بحسابك بعد</h3><p>عند تبرعك القادم اكتب البريد أو رقم الهاتف نفسه في نافذة التبرع ليظهر هنا مع تفاصيل صرفه. ولربط تبرعات سابقة، تواصل مع المنظمة.</p></div><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></div>`}`};
 
