@@ -494,14 +494,6 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
    <p class="note" data-c="reg_note">يمكن أيضاً تقديم الطلب في مقر المنظمة، وتُستكمل أصول المستندات عند زيارة الباحث الاجتماعي.</p>
   </div>
  </div>
- <div class="card track" id="track">
-  <h3><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>تابع طلب أسرتك أو ملفها</h3>
-  <p class="note" style="margin:0 0 10px">اكتب رقم الملف الذي وصلكم عند التسجيل (مثل <bdi dir="ltr">ASH-1001</bdi>) ورقم الهاتف المسجّل.</p>
-  <form id="trackForm"><div><label for="tkCode">رقم الملف</label><input id="tkCode" dir="ltr" autocomplete="off" required placeholder="ASH-1001"></div>
-  <div><label for="tkPhone">رقم الهاتف</label><input id="tkPhone" type="tel" inputmode="tel" dir="ltr" required placeholder="09xxxxxxxx"></div>
-  <button class="btn" type="submit">تابع</button></form>
-  <div class="res" id="tkRes" role="status" hidden></div>
- </div>
 </div></section>
 
 <style>
@@ -1024,7 +1016,7 @@ restoreDraft();
 const bot=f=>f.querySelector('.hp')?.value;
 const codeBox=(code,phone)=>`<div class="fcode"><span>رقم ملف أسرتكم</span><b dir="ltr">${esc(code)}</b>
  <p>احتفظوا بهذا الرقم: به تتابعون طلبكم وملفكم، وتستلمون به الكفالة وسلة رمضان والكسوة. صوّروا هذه الرسالة أو أرسلوها لأنفسكم.</p>
- <a class="btn" href="https://wa.me/?text=${encodeURIComponent('رقم ملف أسرتي لدى منظمة الأشعريين: '+code+'\nللمتابعة: '+siteUrl()+'/#track')}" target="_blank" rel="noopener">احفظ الرقم في واتساب</a></div>`;
+ <a class="btn" href="https://wa.me/?text=${encodeURIComponent('رقم ملف أسرتي لدى منظمة الأشعريين: '+code+'\nللمتابعة: '+siteUrl()+'/family.html#track')}" target="_blank" rel="noopener">احفظ الرقم في واتساب</a></div>`;
 $('famForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('fOk'),msg=t=>{ok.style.display='block';ok.textContent=t};if(bot(e.target))return msg('تم استلام طلبكم.');
  const n=+$('fCount').value,docs=['fCert',...Array.from({length:n},(_,i)=>'kF'+i)];
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
@@ -1039,25 +1031,9 @@ $('famForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('
   const {error}=await sb.from('registration_requests').insert(row);if(error)throw error;
   const {data:code}=await sb.rpc('my_reg_code',{p_id:row.id,p_phone:row.phone});
   ok.style.display='block';ok.innerHTML=`تم استلام طلبكم. سيتصل بكم الباحث الاجتماعي على الرقم <bdi dir="ltr">${esc(row.phone)}</bdi>، فاحتفظوا بأصول المستندات لإحضارها إلى المقر.${code?codeBox(code,row.phone):''}`;
-  try{localStorage.setItem('famLast',JSON.stringify({code,phone:row.phone}))}catch(_){}if(code){$('tkCode').value=code;$('tkPhone').value=row.phone}
+  try{localStorage.setItem('famLast',JSON.stringify({code,phone:row.phone}))}catch(_){}
   draft={id:rid(),v:{},f:{}};saveDraft();e.target.reset();drawKids();restoreDraft();
  }catch(err){console.warn(err);msg(/limit/i.test(err?.message||'')?'وصلنا عدد كافٍ من الطلبات بهذا الرقم اليوم. سنتواصل معكم، أو راجعوا مقر المنظمة.':/duplicate|unique/i.test(err?.message||'')?'هذا الطلب أُرسل من قبل. لبدء طلب جديد اضغط «مسح البيانات والبدء من جديد».':'تعذر إرسال الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو قدّم الطلب في مقر المنظمة.')}finally{btn.disabled=false}});
-
-/* متابعة الطلب أو الملف برقم الملف والهاتف */
-const RQS={new:'وصل الطلب، وينتظر زيارة الباحث الاجتماعي',visited:'تمت زيارة الباحث، والطلب قيد الدراسة',accepted:'قُبل الطلب',rejected:'لم يُقبل الطلب. تواصلوا مع المنظمة للاستفسار'},FMS={active:'ملف نشط',paused:'الملف موقوف مؤقتاً',closed:'الملف مغلق'};
-const EVK={payment:'كفالة',distribution:'توزيع',appointment:'موعد',pharmacy:'صيدلية'};
-try{const l=JSON.parse(localStorage.getItem('famLast')||'null');if(l?.code){$('tkCode').value=l.code;$('tkPhone').value=l.phone||''}}catch(_){}
-$('trackForm').addEventListener('submit',async e=>{e.preventDefault();const out=$('tkRes');out.hidden=false;
- if(!sb){out.innerHTML='<p class="note">المتابعة غير متاحة في هذه النسخة.</p>';return}
- out.innerHTML='<p class="note">جارٍ البحث…</p>';
- const {data,error}=await sb.rpc('track_family',{p_code:$('tkCode').value,p_phone:$('tkPhone').value});
- if(error){console.warn(error);out.innerHTML='<p class="note">تعذر البحث الآن. حاول مرة أخرى.</p>';return}
- if(!data){out.innerHTML='<p class="note">لم نجد ملفاً بهذا الرقم ورقم الهاتف. تأكد منهما، أو تواصل مع المنظمة.</p>';return}
- const f=data.family,today=new Date().toISOString().slice(0,10),ev=(f?.events||[]);
- out.innerHTML=`<p style="margin:0 0 8px">رقم الملف <b dir="ltr">${esc(data.code)}</b> · <span class="st">${esc(f?FMS[f.status]||f.status:RQS[data.request_status]||data.request_status||'')}</span></p>
- ${f?`<p class="note" style="margin:0 0 8px">عدد الأيتام: ${ar(f.orphans)}${+f.monthly?` · الكفالة الشهرية: ${sdg(f.monthly)}`:''}</p>
-  ${ev.length?`<div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>النوع</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>${ev.map(x=>`<tr><td>${esc(x.title)}</td><td>${EVK[x.kind]||''}</td><td>${fmtD(x.date)}</td><td>${x.done?'تم الاستلام':x.date>=today?'موعد قادم':'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">ستظهر هنا مواعيد الكفالة والتوزيع عند تحديدها.</p>'}`
- :'<p class="note" style="margin:0">بعد قبول الطلب يصبح هذا الرقم رقم ملف أسرتكم، وتظهر هنا مواعيد الصرف والتوزيع.</p>'}`});
 
 /* التبويبات */
 const show=()=>{$('donorLogin').hidden=state.donor;$('donorIn').hidden=!state.donor;$('donorDash').style.display=state.donor?'block':'none'};
