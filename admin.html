@@ -532,7 +532,7 @@ const LISTS={
  means:{t:'الوسائل',f:[['t','الوسيلة']]},
  branches:{t:'الفروع (الأول هو المقر)',f:[['t','الولاية']]},
  seasons:{t:'المواسم والعد التنازلي',help:'يظهر في الشريط الذهبي أقرب موسم لم يحن تاريخه بعد.',f:[['t','العنوان'],['x','النص'],['d','التاريخ','date'],['p','وجهة التبرع','camp']]},
- programs:{t:'البرامج',f:[['i','الأيقونة','icon'],['t','العنوان'],['d','الوصف']]},
+ programs:{t:'البرامج',help:'اختر «الحملة المرتبطة» ليظهر تحت البرنامج رابط «التفاصيل والمخططات».',f:[['i','الأيقونة','icon'],['t','العنوان'],['d','الوصف'],['p','الحملة المرتبطة','camp']]},
  pharmacy_steps:{t:'خطوات صرف الدواء',f:[['t','الخطوة']]},
  waqf:{t:'مراحل تطوير الوقف',f:[['t','المرحلة'],['n','عدد الأيتام المكفولين','number']]},
  reg_steps:{t:'خطوات تسجيل الأسر',f:[['t','الخطوة']]},
@@ -544,7 +544,7 @@ V.content=async()=>{
  const C={...DEF,...Object.fromEntries((ok(c)||[]).map(r=>[r.key,r.value]))};for(const k in OLD)if(OLD[k].includes(C[k]))C[k]=DEF[k];
  const campOpts=Object.fromEntries(camps.map(x=>[x.id,x.title]));
  const cell=(f,v,i)=>{const [k,l,t]=f,n=`${k}`;const val=v?.[k]??'';
-  const ctl=t==='camp'?`<select data-k="${n}">${opts(campOpts,val)}</select>`:t==='icon'?`<select data-k="${n}">${opts(ICONS,val)}</select>`:t==='social'?`<select data-k="${n}">${opts(SOCIAL,val)}</select>`
+  const ctl=t==='camp'?`<select data-k="${n}">${k==='p'&&f[1]==='الحملة المرتبطة'?`<option value=""${val?'':' selected'}>— بدون —</option>`:''}${opts(campOpts,val)}</select>`:t==='icon'?`<select data-k="${n}">${opts(ICONS,val)}</select>`:t==='social'?`<select data-k="${n}">${opts(SOCIAL,val)}</select>`
    :`<input data-k="${n}" type="${t||'text'}" value="${esc(val)}"${t==='number'?' inputmode="numeric"':''}>`;
   return `<div><label>${esc(l)}</label>${ctl}</div>`};
  const listHtml=(key,L,arr)=>`<details class="card fold" data-list="${key}"><summary>${esc(L.t)}</summary>${L.help?`<p class="note">${esc(L.help)}</p>`:''}<div data-rows>${(arr||[]).map((v,i)=>`<div class="lrow">${L.f.map(f=>cell(f,v,i)).join('')}<button class="btn red sm" type="button" data-rm>حذف</button></div>`).join('')}</div>

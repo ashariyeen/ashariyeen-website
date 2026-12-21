@@ -119,6 +119,15 @@ main section{padding:26px 0 34px}
 .shr{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.shr a,.shr button{flex:1;min-width:90px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:9px;font:700 14px Tajawal,sans-serif;color:inherit;text-decoration:none;cursor:pointer}
 .others{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}.others a{text-decoration:none;color:inherit}.others .card{padding:12px 14px;display:grid;gap:6px}.others b{font-size:15px}.others small{color:var(--mute);font-size:12.5px}
 @media(max-width:860px){.cwrap{grid-template-columns:1fr}}
+.det{margin-top:22px}.det>h2{font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px}.det>h2 .ico{width:38px;height:38px;border-radius:10px}
+.k5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}.k5 .card{padding:12px 14px}.k5 strong{display:block;font:700 19px "Noto Kufi Arabic",sans-serif;color:var(--g);white-space:nowrap}.k5 span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.k5 .card:last-child{grid-column:1/-1}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}.dgrid h3{font-size:17px;margin:0 0 10px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}}
+.chart{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
+.donut{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}.donut svg{width:120px;height:120px}.donut ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.donut li{display:flex;justify-content:space-between;gap:8px}.donut li span{color:var(--mute);white-space:nowrap}.donut li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.uses{display:grid}.uses .u{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;border-bottom:1px solid var(--line);padding:9px 0}.uses .u:last-child{border:0}.uses .u b{font-size:14.5px;font-weight:500;text-align:start}.uses .u strong{color:var(--g);font-size:14.5px;white-space:nowrap}.uses .u small{color:var(--mute);font-size:12.5px;grid-column:1/-1}
+@media(max-width:480px){.donut{grid-template-columns:1fr;justify-items:center}.donut ul{width:100%}.uses .u{grid-template-columns:minmax(0,1fr) auto}}
 </style>
 </head>
 <body>
@@ -162,11 +171,20 @@ const I={
  inbox:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/>'
 };
 const ar=n=>Number(n||0).toLocaleString('en-US'),sdg=n=>ar(n)+' ج.س',pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const short=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+' م':n>=1e3?Math.round(n/1e3)+' ألف':String(Math.round(n));
+const chart=m=>{const nr=innerWidth<600;if(nr)m=m.slice(-6);const fs=nr?22:10,W=640,H=nr?400:220,P=nr?110:52,max=Math.max(1,...m.flatMap(x=>[+x.in,+x.out])),bw=(W-P-6)/m.length,y=v=>H-fs*2.4-(v/max)*(H-fs*4.8);
+ const grid=[0,.5,1].map(f=>`<line x1="${P}" x2="${W-6}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="var(--line)"/><text x="4" y="${y(max*f)+fs*.4}" font-size="${fs}" text-anchor="end" fill="var(--mute)" direction="rtl" unicode-bidi="plaintext">${short(max*f)}</text>`).join('');
+ const bars=m.map((x,i)=>{const cx=W-6-(i+.5)*bw,w=Math.min(nr?30:14,bw/3),n=MN[+x.m.slice(5)-1];return `<rect x="${cx-w-1}" y="${y(+x.in)}" width="${w}" height="${H-fs*2.4-y(+x.in)}" rx="3" fill="#557a2a"><title>${n}: وصل ${sdg(x.in)}</title></rect><rect x="${cx+1}" y="${y(+x.out)}" width="${w}" height="${H-fs*2.4-y(+x.out)}" rx="3" fill="#e2a227"><title>${n}: صُرف ${sdg(x.out)}</title></rect><text x="${cx}" y="${H-6}" font-size="${fs}" text-anchor="middle" fill="var(--mute)">${n.slice(0,3)}</text>`}).join('');
+ return `<svg class="chart" direction="ltr" viewBox="0 0 ${W} ${H}" role="img" aria-label="ما وصل وما صُرف شهرياً">${grid}${bars}</svg>`};
+const donut=parts=>{const t=parts.reduce((a,x)=>a+x[1],0);if(!t)return '';let a0=-Math.PI/2;const R=50,C=60;
+ const segs=parts.filter(x=>x[1]>0).map(([l,v,c])=>{const a1=a0+v/t*Math.PI*2,big=a1-a0>Math.PI?1:0;const d=v>=t?`M${C} ${C-R}A${R} ${R} 0 1 1 ${C-.01} ${C-R}`:`M${C+R*Math.cos(a0)} ${C+R*Math.sin(a0)}A${R} ${R} 0 ${big} 1 ${C+R*Math.cos(a1)} ${C+R*Math.sin(a1)}`;a0=a1;return `<path d="${d}" fill="none" stroke="${c}" stroke-width="18"/>`}).join('');
+ return `<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="توزيع المبالغ">${segs}<text x="60" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${short(t)}</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="var(--mute)">ج.س</text></svg><ul>${parts.map(([l,v,c])=>`<li><b style="font-weight:500"><i style="background:${c}"></i>${l}</b><span>${sdg(v)}</span></li>`).join('')}</ul></div>`};
 const id=new URLSearchParams(location.search).get('c')||(location.pathname.match(/\/c\/([\w-]+)/)||[])[1];
 const site='https://ashariyeen.com';
-(async()=>{let c,tot={},seasons=[],all=[];
- try{const sb=window.supabase?.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});if(!sb)throw new Error('no client');
-  const [a,t,s]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_content').select('key,value').eq('key','seasons')]);
+(async()=>{let c,tot={},seasons=[],all=[],imp=null,sb;
+ try{sb=window.supabase?.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});if(!sb)throw new Error('no client');
+  const [a,t,s,im]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_content').select('key,value').eq('key','seasons'),sb.rpc('campaign_impact',{p_id:id}).then(r=>r,()=>({}))]);if(im&&!im.error)imp=im.data;
   if(a.error)throw a.error;all=(a.data||[]).filter(x=>!['deduct','general'].includes(x.kind));c=all.find(x=>x.id===id);(t.data||[]).forEach(r=>tot[r.campaign_id]=+r.raised);seasons=(s.data||[]).find(r=>r.key==='seasons')?.value||[];if(!Array.isArray(seasons))seasons=[]}
  catch(err){console.warn(err);$('view').innerHTML='<div class="card"><p class="note">تعذر التحميل الآن. حاول مرة أخرى.</p></div>';return}
  if(!c){$('view').innerHTML='<div class="card"><p>هذه الحملة غير متاحة الآن.</p><p><a class="btn" href="index.html#projects">تصفّح المشاريع المفتوحة</a></p></div>';return}
@@ -174,6 +192,14 @@ const site='https://ashariyeen.com';
  const got=tot[c.id]||0,g=+c.goal||0,p=pct(got,g),link=`${site}/c/${c.id}`,donate=a=>`index.html?c=${encodeURIComponent(c.id)}${a?'&a='+a:''}`;
  const sea=seasons.filter(x=>x.p===c.id&&x.d&&new Date(x.d+'T00:00')>new Date()).sort((a,b)=>a.d<b.d?-1:1)[0];
  const up=+c.unit_price||0,am=up?[1,3,5].map(k=>[up*k,k===1?'1 '+(c.unit||''):k+' × '+(c.unit||'')]):[[10000,''],[50000,''],[100000,'']];
+ const detail=(d,got,g)=>{const on=+d.online||0,off=+d.offline||0,sp=+d.spent||0,rcv=on+off,rem=g?Math.max(0,g-got):0,m=d.monthly||[],any=m.some(x=>+x.in||+x.out);
+  return `<div class="det" id="details"><h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>التفاصيل والأرقام</h2>
+  <div class="k5"><div class="card"><strong>${sdg(rcv)}</strong><span>وصل فعلاً</span></div><div class="card"><strong>${sdg(sp)}</strong><span>صُرف ووُثّق</span></div><div class="card"><strong>${sdg(Math.max(0,rcv-sp))}</strong><span>بانتظار الصرف</span></div><div class="card"><strong>${ar(d.donors)}</strong><span>متبرعاً · ${ar(d.donations)} تبرعاً</span></div><div class="card"><strong>${g?sdg(rem):sdg(d.this_month)}</strong><span>${g?'المتبقي لبلوغ الهدف':'وصل هذا الشهر'}</span></div></div>
+  <div class="dgrid"><div class="card"><h3>${innerWidth<600?'آخر 6 أشهر':'آخر 12 شهراً'}</h3>${any?chart(m)+'<div class="legend"><span><i style="background:#557a2a"></i>ما وصل</span><span><i style="background:#e2a227"></i>ما صُرف</span></div>':'<p class="note" style="margin:0">لم تُسجَّل حركة على هذه الحملة خلال الأشهر الماضية بعد.</p>'}</div>
+  <div class="card"><h3>أين المبلغ الآن؟</h3>${rcv?donut([['صُرف على المستفيدين',Math.min(sp,rcv),'#e2a227'],['بانتظار الصرف',Math.max(0,rcv-sp),'#557a2a'],...(g&&g>rcv?[['المتبقي للهدف',g-rcv,'var(--line)']]:[])]):'<p class="note">لم يصل مبلغ مؤكد بعد.</p>'}
+  <p class="note" style="margin:0;text-align:start">منه ${sdg(on)} عبر الموقع، و${sdg(off)} جُمعت مباشرة.</p></div></div>
+  <div class="card" style="margin-top:14px"><h3 style="font-size:17px;margin:0 0 4px">سجل الصرف</h3>${(d.uses||[]).length?`<div class="uses">${d.uses.map(u=>`<div class="u"><b>${esc(u.n)}</b><strong>${sdg(u.a)}</strong><small>${fmtD(u.d)}</small></div>`).join('')}</div>`:'<p class="note" style="margin:0">سيظهر هنا كل صرف من هذه الحملة فور تسجيله: المبلغ والتاريخ وأين صُرف.</p>'}</div>
+  <p class="note" style="margin:10px 0 0">آخر تحديث: ${fmtD(d.updated)}. الأرقام مجمّعة ولا تتضمن أي بيانات شخصية. <a href="transparency.html" style="color:var(--g)">تقرير الشفافية العام ←</a></p></div>`};
  const txt=encodeURIComponent(`${lat(c.title)}\n${lat(c.description||'')}\nساهم معنا: ${link}`);
  $('view').innerHTML=`<p class="crumb"><a href="index.html">الرئيسية</a> ← <a href="index.html#projects">المشاريع والحالات</a> ← ${esc(c.title)}</p>
  <div class="cwrap"><div class="ch">${c.chip||c.code?`<span class="chip">${esc(c.kind==='urgent'?'عاجل'+(c.code?' · '+c.code:''):c.chip)}</span>`:''}<h1>${esc(c.title)}</h1><p>${esc(c.description||'')}</p>
@@ -183,7 +209,9 @@ const site='https://ashariyeen.com';
   <a class="btn gold" style="width:100%" href="${donate()}">تبرّع بمبلغ آخر</a>
   <p class="note" style="margin:10px 0 0">يُسجَّل تبرعك برقم مرجعي، وتتابع أين صُرف من حسابك في الموقع.</p>
   <div class="shr"><a href="https://wa.me/?text=${txt}" target="_blank" rel="noopener" style="color:#1f9d55">واتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}" target="_blank" rel="noopener" style="color:#1877f2">فيسبوك</a><a href="https://x.com/intent/post?text=${txt}" target="_blank" rel="noopener">إكس</a><button type="button" id="cpy">نسخ الرابط</button></div></div></div>
+ ${imp?detail(imp,got,g):''}
  ${all.length>1?`<h2 style="font-size:20px;margin:22px 0 0">حملات أخرى</h2><div class="others">${all.filter(x=>x.id!==c.id).slice(0,6).map(x=>{const r=pct(tot[x.id]||0,+x.goal||0);return `<a href="campaign.html?c=${encodeURIComponent(x.id)}"><div class="card"><b>${esc(x.title)}</b>${+x.goal?`<div class="bar" style="height:6px"><i style="width:${r}%"></i></div><small>${sdg(tot[x.id]||0)} من ${sdg(x.goal)}</small>`:`<small>${esc(x.chip||'')}</small>`}</div></a>`}).join('')}</div>`:''}`;
+ if(location.hash==='#details')setTimeout(()=>$('details')?.scrollIntoView(),50);
  $('cpy').onclick=async e=>{try{await navigator.clipboard.writeText(link)}catch(_){}e.target.textContent='✓ نُسخ'};
  const cd=$('cd');if(cd){const tick=()=>{const ms=new Date(cd.dataset.d+'T00:00')-new Date();if(ms<0){cd.remove();return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
   cd.innerHTML=`<span style="font-size:14px">يبدأ تقريباً خلال</span><b>${ar(d)}<small>يوم</small></b><b>${ar(h)}<small>ساعة</small></b><b>${ar(m)}<small>دقيقة</small></b>`};tick();setInterval(tick,30000)}})();

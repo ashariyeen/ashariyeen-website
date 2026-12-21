@@ -123,7 +123,7 @@ nav .mOnly{display:none}
 <div id="season" role="region" aria-label="الموسم القادم"><div class="wrap">
  <b id="seasonTitle">حملة رمضان 1448هـ</b><span id="seasonText">سلة رمضان وإفطار الأسر الكافلة — يبدأ الشهر خلال</span>
  <div class="cd" id="cd"></div>
- <button data-donate="ramadan">ساهم في الحملة</button>
+ <button data-donate="ramadan">ساهم في الحملة</button><a class="sdet" id="seasonDet" href="#" hidden>التفاصيل ←</a>
 </div></div>
 
 <style>
@@ -302,7 +302,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 
 <style>
 #programs{background:var(--gl)}
-#programs .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}#programs .card .ico{grid-row:span 2}#programs .card h3{margin:2px 0 0}#programs .card p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
+#programs .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;align-content:start}#programs .pdet{justify-self:start}#programs .card .ico{grid-row:span 2}#programs .card h3{margin:2px 0 0}#programs .card p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
 </style>
 <section id="programs"><div class="wrap">
  <h2 data-c="programs_title">برامجنا</h2>
@@ -418,6 +418,10 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 .ncard time{font-size:13px;color:var(--mute)}.ncard h3{margin:0;font-size:18px;line-height:1.5}
 .ncard p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cact{display:flex;gap:8px;margin-top:auto;align-items:stretch}.cact .btn{flex:1;margin:0!important}
+.detb{flex:none;display:inline-flex;align-items:center;gap:5px;padding:0 11px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 14px Tajawal,sans-serif;text-decoration:none;white-space:nowrap}.detb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}.detb:hover{border-color:var(--g)}
+#projects .detb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.pdet{display:inline-flex;align-items:center;gap:5px;margin-top:8px;color:var(--g);font-weight:700;font-size:14px;text-decoration:none;grid-column:2}.pdet:hover{text-decoration:underline}
+#season .sdet{color:#1d2614;font-weight:800;font-size:14.5px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .share{flex:none;width:42px;min-height:42px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:#1f9d55;background:var(--card)}
 .share svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #projects .share{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#9fe3b9}
@@ -840,7 +844,7 @@ const I={
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  inbox:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/>'
 };
-const renderPrograms=()=>{$('progGrid').innerHTML=(C.programs||[]).map(x=>`<div class="card"><span class="ico"><svg viewBox="0 0 24 24">${I[x.i]||I.hand}</svg></span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('')};
+const renderPrograms=()=>{$('progGrid').innerHTML=(C.programs||[]).map(x=>`<div class="card"><span class="ico"><svg viewBox="0 0 24 24">${I[x.i]||I.hand}</svg></span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.p&&campIds?.has(x.p)?`<a class="pdet" href="campaign.html?c=${encodeURIComponent(x.p)}#details">${DET_IC.replace('svg ','svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" ')}التفاصيل والمخططات ←</a>`:''}</div>`).join('')};
 const unitOf=id=>{const p=projects.find(x=>x.id===id);return p&&p.price?`${esc(p.unit)}: ${sdg(p.price)}`:'ساهم بأي مبلغ'};
 const renderAbout=()=>{
  $('needGrid').innerHTML=(C.needs||[]).map(x=>`<button class="need" type="button" data-donate="${esc(x.p||'general')}"><span class="ico"><svg viewBox="0 0 24 24">${I[x.i]||I.hand}</svg></span><b>${esc(x.t)}</b><span>${esc(x.d)}</span><em>${unitOf(x.p)} ←</em></button>`).join('');
@@ -861,12 +865,15 @@ const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
 const WA_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.6.8"/></svg>';
 const siteUrl=()=>(C.website||location.origin).replace(/\/$/,'');
 const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.slice(0,180)+(d.length>180?'…':'')+'\n':''}${q.startsWith('n=')?'اقرأ الخبر':'ساهم معنا'}: ${siteUrl()}/${q.startsWith('n=')?'news.html?id='+q.slice(2):q.startsWith('c=')?'c/'+q.slice(2):'?'+q}`);
+const DET_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+let campIds=null;
+const detA=id=>`<a class="detb" href="campaign.html?c=${encodeURIComponent(id)}#details" title="التفاصيل والمخططات">${DET_IC}التفاصيل</a>`;
 const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_blank" rel="noopener" aria-label="شارك على واتساب" title="شارك على واتساب">${WA_IC}</a>`;
 
 let showAllU=false,showAllP=false;
 const lim=all=>all?99:3;
 const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
-const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}% مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
+const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}% مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${detA(c.id)}${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
 renderUrgent();
 
 /* المشاريع المفتوحة */
@@ -878,7 +885,7 @@ let projects=[
  {id:'kafala',chip:'دائم',t:'اكفل يتيماً',d:'كفالة شهرية لطفل ينتظر كافلاً في قائمة الانتظار.',unit:'كفالة شهر',price:30000,goal:21600000,got:12000000},
  {id:'waqf',chip:'صدقة جارية',t:'تطوير الوقف',d:'تطوير وقف المنظمة ليصبح دخلاً دائماً للكفالات.',unit:'السهم',price:100000,goal:150000000,got:27000000}
 ];
-const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · <bdi dir="ltr">${ar(r)}%</bdi></span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
+const renderProjects=()=>{moreBtn('projMore',projects.length,showAllP,'من المشاريع');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>من ${sdg(p.goal)} · <bdi dir="ltr">${ar(r)}%</bdi></span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">ساهم الآن</button>${detA(p.id)}${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
 renderProjects();
 $('urgentMore').onclick=()=>{showAllU=!showAllU;renderUrgent()};$('projMore').onclick=()=>{showAllP=!showAllP;renderProjects();if(!showAllP)$('projects').scrollIntoView()};
 
@@ -886,7 +893,7 @@ $('urgentMore').onclick=()=>{showAllU=!showAllU;renderUrgent()};$('projMore').on
 let season=null;
 const renderSeason=()=>{const now=new Date();const list=(C.seasons||[]).map(x=>({...x,date:new Date(x.d+'T00:00')})).filter(x=>!isNaN(x.date)).sort((a,b)=>a.date-b.date);
  season=list.find(x=>x.date>now)||null;$('season').hidden=!season;if(!season)return;
- $('seasonTitle').textContent=season.t;$('seasonText').textContent=season.x;$('season').querySelector('button').dataset.donate=season.p||'general';tick()};
+ $('seasonTitle').textContent=season.t;$('seasonText').textContent=season.x;$('season').querySelector('button').dataset.donate=season.p||'general';const sd=$('seasonDet');sd.hidden=!(season.p&&campIds?.has(season.p));if(!sd.hidden)sd.href='campaign.html?c='+encodeURIComponent(season.p)+'#details';tick()};
 const tick=()=>{if(!season)return;const ms=Math.max(0,season.date-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;$('cd').innerHTML=`<span>${ar(d)} يوم</span><span>${ar(h)} ساعة</span><span>${ar(m)} دقيقة</span>`};
 setInterval(tick,30000);
 
@@ -1237,6 +1244,7 @@ const loadLive=async()=>{if(!sb)return;try{
  const [c,t,st,sc]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_stats').select('key,value'),sb.from('site_content').select('key,value')]);
  if(!sc.error&&sc.data?.length){sc.data.forEach(r=>{C[r.key]=lat(r.value)});applyContent();setWa()}
  if(c.error||t.error)throw c.error||t.error;if(!c.data.length)return;
+ campIds=new Set(c.data.map(x=>x.id));renderPrograms();renderSeason();
  const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
  urgent=c.data.filter(x=>x.kind==='urgent'&&+x.goal).map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal,got:tot[x.id]||0}));
  projects=c.data.filter(x=>['project','waqf'].includes(x.kind)&&+x.goal).map(x=>({id:x.id,chip:x.chip||'',t:x.title,d:x.description||'',unit:x.unit||'',price:+x.unit_price||0,goal:+x.goal,got:tot[x.id]||0}));
