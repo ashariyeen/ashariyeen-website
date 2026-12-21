@@ -195,40 +195,42 @@ nav .mOnly{display:none}
 @media(max-width:520px){.needs{grid-template-columns:1fr}}
 </style>
 <style>
-/* ===== الجوال: القوائم المتكررة أفقية قابلة للسحب ===== */
-.cdots{display:none}
+/* ===== الجوال: كل شيء داخل عرض الشاشة، بشبكات مضغوطة ومحاذاة موحّدة ===== */
 @media(max-width:640px){
- section{padding-block:40px}
+ section{padding-block:38px}
  h2{font-size:24px}.lead{font-size:16px}
- [data-car]{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
- [data-car]::-webkit-scrollbar{display:none}
- [data-car]>*{scroll-snap-align:start;min-width:0}
- #needGrid{grid-auto-columns:72%}.need{height:100%}
- #journey{grid-auto-columns:62%;margin-top:24px}
- #journey .step{padding-inline-end:12px}
- #journey .step:not(:last-child)::after{content:"";position:absolute;top:22px;inset-inline-start:52px;inset-inline-end:-6px;height:2px;background:var(--line)}
- .more{display:none!important}
- .cdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
- .cdots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}
- .cdots i.on{width:20px;background:var(--g)}
- #projects .cdots i{background:rgba(255,255,255,.25)}#projects .cdots i.on{background:var(--gold)}
+ section h2,section h3,section p,section li,section span,.lead{text-align:start!important}
+ .ico,.ico.lg{width:40px!important;height:40px!important;border-radius:11px!important}
+ .ico svg,.ico.lg svg{width:22px!important;height:22px!important}
+ .grid{gap:12px}
+ /* احتياجات اليتيم: عمودان */
+ .needs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .need{grid-template-columns:1fr;gap:6px;padding:12px;align-content:start}
+ .need .ico{grid-row:auto}.need b{font-size:15.5px}.need span{font-size:13.5px}.need em{font-size:13px}
+ /* البرامج: عمودان */
+ #progGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #programs .card{grid-template-columns:1fr!important;padding:14px 12px!important;gap:6px!important;align-content:start}#programs .card .ico{grid-row:auto!important}
+ #programs .card h3{font-size:15.5px!important;margin:0!important}#programs .card p{font-size:13.5px!important;line-height:1.55!important}
+ /* المسيرة: شبكة ٢×٢ */
+ .journey{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 12px!important;margin-top:24px}
+ .step{padding:0!important}.step .ji{width:40px!important;height:40px!important;margin-bottom:6px!important}.step .ji svg{width:20px!important;height:20px!important}
+ .step b{font-size:16px!important}.step span{font-size:13.5px!important}
+ /* الشركاء */
+ .pcard{grid-template-columns:40px minmax(0,1fr);gap:12px}
  ol.num li{font-size:15px}.lists{gap:10px}
  #families .cols{gap:14px}
- [data-car]:has(>:only-child){grid-auto-columns:100%}
- .lists[data-car]{grid-auto-columns:86%;align-items:start}
  .qd .seg button{white-space:nowrap;font-size:14px;padding-inline:6px}
  ol.steps,#regSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- ol.steps li,#regSteps li{grid-template-columns:1fr!important;gap:6px!important;font-size:14px!important;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;align-content:start}
+ ol.steps li,#regSteps li{grid-template-columns:1fr!important;gap:6px!important;font-size:14px!important;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.5;align-content:start}
  ol.steps li::before,#regSteps li::before{width:26px;height:26px;font-size:13px}
  #regSteps li{background:var(--gl);border:0}
  ol.steps li:last-child:nth-child(odd),#regSteps li:last-child:nth-child(odd){grid-column:1/-1}
- ol.steps li,#regSteps li,[data-car] p,[data-car] span{text-align:start!important}
  #docList li{font-size:13.5px!important}
 }
 </style>
 <section id="needs"><div class="wrap">
  <div class="shead"><div><h2 data-c="needs_title">ماذا يحتاج اليتيم؟</h2><p class="lead" data-c="needs_text"></p></div></div>
- <div class="needs" id="needGrid" data-car></div>
+ <div class="needs" id="needGrid"></div>
 </div></section>
 
 <style>
@@ -265,12 +267,12 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
    </div>
    <p class="sig">الأمين العام: <b data-c="secretary"></b></p>
   </div>
-  <div class="lists" data-car>
+  <div class="lists">
    <div class="card"><h3>أهدافنا</h3><ol class="num" id="goalList"></ol></div>
    <div class="card"><h3>وسائلنا</h3><ol class="num" id="meansList"></ol></div>
   </div>
  </div>
- <div class="journey" data-car id="journey" aria-label="مسيرة المنظمة"></div>
+ <div class="journey" id="journey" aria-label="مسيرة المنظمة"></div>
 </div></section>
 
 <style>
@@ -280,7 +282,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 <section id="programs"><div class="wrap">
  <h2 data-c="programs_title">برامجنا</h2>
  <p data-c="programs_text" class="lead">برامج تغطي حاجات اليتيم من يوم تسجيله حتى يكبر ويستقل.</p>
- <div class="grid" id="progGrid" data-car></div>
+ <div class="grid" id="progGrid"></div>
 </div></section>
 
 <style>
@@ -295,7 +297,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 </style>
 <section id="urgent"><div class="wrap">
  <div class="shead"><div><h2 data-c="urgent_title">حالات عاجلة تحتاج دعمكم</h2><p data-c="urgent_text" class="lead">أمراض مزمنة وعمليات وعلاج طويل يفوق طاقة الكفالة الشهرية. تُعرض الحالات بلا أسماء حفاظاً على خصوصية الأطفال وأسرهم، ويتابع المتبرع ما يُصرف منها في حسابه.</p></div></div>
- <div class="grid" id="urgentGrid" data-car></div>
+ <div class="grid" id="urgentGrid"></div>
  <button class="btn ghost more" type="button" id="urgentMore" hidden></button>
  <p data-c="urgent_note" class="note">حالات ومبالغ توضيحية، تُستبدل بالحالات الفعلية بعد اعتمادها من لجنة المنظمة.</p>
 </div></section>
@@ -315,7 +317,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 <section id="projects"><div class="wrap">
  <h2 data-c="projects_title">المشاريع المفتوحة</h2>
  <p data-c="projects_text" class="lead">مشاريع موسمية ودائمة يمكنك أن تسهم فيها بأي مبلغ، أو أن تتكفل بوحدة كاملة منها.</p>
- <div class="grid" id="projGrid" data-car></div>
+ <div class="grid" id="projGrid"></div>
  <button class="btn ghost more" type="button" id="projMore" hidden></button>
  <p data-c="projects_note" class="note" style="color:#a9b79a">أسعار الوحدات والمبالغ توضيحية، تُحدَّث في كل موسم.</p>
 </div></section>
@@ -379,7 +381,7 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 <section id="partners"><div class="wrap">
  <div class="shead"><div><h2 data-c="partners_title">شركاؤنا في الخير</h2><p data-c="partners_text" class="lead">جهات خيرية داخل السودان وخارجه، واتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري.</p></div>
   <button class="btn ghost" type="button" data-msg="شراكة">كن شريكاً للمنظمة</button></div>
- <div class="grid" id="partnerGrid" data-car></div>
+ <div class="grid" id="partnerGrid"></div>
  <div class="branches"><b>فروعنا:</b><span id="branchList"></span></div>
 </div></section>
 
@@ -404,7 +406,7 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 <section id="news" hidden><div class="wrap">
  <h2 data-c="news_title">أخبارنا وأنشطتنا</h2>
  <p data-c="news_text" class="lead">من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.</p>
- <div class="grid" id="newsGrid" data-car></div>
+ <div class="grid" id="newsGrid"></div>
  <button class="btn ghost more" type="button" id="newsMore" hidden></button>
 </div></section>
 
@@ -445,7 +447,16 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 .tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
 .tabs button{min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Tajawal;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
-.login{max-width:460px}
+.login{max-width:860px;padding:18px 22px}.login h3{margin:0 0 10px;font-size:19px}
+.login form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end}
+.login form>.lseg,.login form>.ok,.login form>.note{grid-column:1/-1}
+.login form label{margin-top:0}.login form input{margin:0}
+.login{position:relative}.login .lseg{justify-self:start;margin-bottom:10px}
+@media(min-width:641px){.login .lseg{position:absolute;top:14px;inset-inline-end:22px;margin:0}.login .lseg button{padding:6px 14px;font-size:14px}}
+.lacts{display:flex;gap:8px;margin:0;flex-wrap:nowrap}.lacts .btn{min-height:46px;padding-inline:18px;white-space:nowrap}
+.login .note{margin:10px 0 0;font-size:13.5px}.login .ok{margin-top:10px}
+#dnCodeRow,#fmCodeRow{margin-top:8px}
+@media(max-width:640px){.login{padding:16px}.login form{grid-template-columns:1fr}.lacts{margin-top:10px}.lacts .btn:first-child{flex:1}.lacts .btn{padding-inline:12px;font-size:15px}}
 .dash{display:none}
 .ubar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
 .ubar .av{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
@@ -483,7 +494,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
    <div data-mode="email"><label for="dnEmail">بريدك الإلكتروني</label><input id="dnEmail" type="email" autocomplete="email" required></div>
    <div data-mode="phone" hidden><label for="dnPhone">رقم الهاتف</label><input id="dnPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
     <div id="dnCodeRow" hidden><label for="dnCode">رمز التأكيد (٦ أرقام)</label><input id="dnCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
-   <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="donorDemo">شاهد مثالاً توضيحياً</button></p>
+   <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="donorDemo">شاهد مثالاً توضيحياً</button></p>
    <div class="ok" id="dnOk" role="status"></div>
    <p class="note">تدخل دون كلمة مرور: برابط يصل بريدك، أو برمز يصل هاتفك. تظهر في حسابك التبرعات التي سجّلتها بنفس البريد أو رقم الهاتف.</p>
   </form>
@@ -497,7 +508,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
    <div data-mode="email"><label for="fmEmail">البريد الإلكتروني المسجّل لدى المنظمة</label><input id="fmEmail" type="email" autocomplete="email" required></div>
    <div data-mode="phone" hidden><label for="fmPhone">رقم الهاتف</label><input id="fmPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx">
     <div id="fmCodeRow" hidden><label for="fmCode">رمز التأكيد (٦ أرقام)</label><input id="fmCode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"></div></div>
-   <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="familyDemo">شاهد مثالاً توضيحياً</button></p>
+   <p class="lacts"><button class="btn" type="submit" data-go>أرسل لي رابط الدخول</button><button class="btn ghost" type="button" id="familyDemo">شاهد مثالاً توضيحياً</button></p>
    <div class="ok" id="fmOk" role="status"></div>
    <p class="note">يُربط بريد الأسرة أو رقم هاتفها بملفها عند اعتماد التسجيل في المقر.</p>
   </form>
@@ -717,8 +728,8 @@ const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.sli
 const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_blank" rel="noopener" aria-label="شارك على واتساب" title="شارك على واتساب">${WA_IC}</a>`;
 
 let showAllU=false,showAllP=false;
-const MQ=matchMedia('(max-width:640px)'),lim=all=>all||MQ.matches?99:3;
-const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3||MQ.matches;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
+const lim=all=>all?99:3;
+const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'عرض أقل':`عرض المزيد (${ar(n-3)}) ${lbl}`};
 const renderUrgent=()=>{moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'من الحالات');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">عاجل${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}٪ مكتمل"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>من ${sdg(c.goal)} · ${ar(p)}٪</span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">ساهم في العلاج</button>${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">لا توجد حالات عاجلة مفتوحة الآن. الحمد لله.</p>'};
 renderUrgent();
 
@@ -958,13 +969,6 @@ const phoneLogin=async p=>{const out=$(p+'Ok'),btn=$(FM[p]).querySelector('[data
 const doLogin=p=>{($(FM[p]).dataset.m==='phone')?phoneLogin(p):sendLink($(p+'Email').value.trim(),$(p+'Ok'))};
 
 
-/* مؤشر النقاط تحت القوائم الأفقية في الجوال */
-const dots=()=>document.querySelectorAll('[data-car]').forEach(g=>{let d=g.nextElementSibling;if(!d||!d.classList.contains('cdots')){d=document.createElement('div');d.className='cdots';d.setAttribute('aria-hidden','true');g.after(d)}
- const n=g.children.length;if(d.childElementCount!==n)d.innerHTML='<i></i>'.repeat(n>1?n:0);
- const upd=()=>{const w=g.firstElementChild?.offsetWidth||1,i=Math.min(n-1,Math.round(Math.abs(g.scrollLeft)/(w+12)));d.querySelectorAll('i').forEach((x,k)=>x.classList.toggle('on',k===i))};
- if(!g._dots){g._dots=1;g.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true})}upd()});
-let dq=0;new MutationObserver(()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;dots()})}).observe(document.body,{childList:true,subtree:true});dots();
-MQ.addEventListener('change',()=>{renderUrgent();renderProjects();try{renderNews()}catch(_){}});
 /* ===== البيانات الحية من Supabase ===== */
 function sendLink(email,out){out.style.display='block';
  if(!sb){out.textContent='الدخول غير متاح في هذه النسخة.';return}
