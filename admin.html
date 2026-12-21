@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
+.nacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .rolenote{background:var(--gl);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 6px;line-height:1.7}
 .bk{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--g);font:800 20px/1 Tajawal;cursor:pointer;display:inline-grid;place-items:center}.bk:hover{border-color:var(--g)}.phead .bk{margin-inline-end:4px}.dh{display:flex;align-items:center;gap:10px}
 .rbadge{display:inline-block;background:var(--gold);color:#1d2614;font-weight:800;font-size:12px;border-radius:20px;padding:2px 10px;margin-inline-start:6px}
@@ -426,12 +427,12 @@ const shrink=f=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{co
  img.onerror=()=>rej(new Error('تعذر قراءة الصورة. اختر صورة JPG أو PNG.'));img.src=URL.createObjectURL(f)});
 V.news=async()=>{
  const rows=ok(await sb.from('news').select('*').order('news_date',{ascending:false}).order('created_at',{ascending:false}));
- M(`<div class="phead"><h2>الأخبار والأنشطة</h2><button class="btn gold" id="nAdd">+ إضافة خبر</button></div>
+ M(`<div class="phead"><h2>الأخبار والأنشطة</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="news.html" target="_blank" rel="noopener">معاينة صفحة الأخبار</a><button class="btn gold" id="nAdd">+ إضافة خبر أو فعالية</button></div></div>
  <p class="note" style="margin-top:-8px">تظهر في قسم «أخبارنا وأنشطتنا»، وآخر 6 منها في شريط «آخر الأخبار» المتبدّل أعلى الموقع، الأحدث أولاً. لا يظهر القسم إلا إذا وُجد خبر منشور واحد على الأقل.</p>
- <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>الصورة</th><th>التاريخ</th><th>الخبر</th><th>الحالة</th><th></th></tr></thead><tbody>
+ <div class="card scroll">${rows.length?`<table class="stack"><thead><tr><th>الصورة</th><th>التاريخ</th><th>الخبر أو الفعالية</th><th>الظهور</th><th>الإجراءات</th></tr></thead><tbody>
  ${rows.map(x=>`<tr><td>${x.image_path?`<img src="${nImg(x.image_path)}" alt="" style="width:88px;height:56px;object-fit:cover;border-radius:8px;display:block">`:'—'}</td><td>${fmtD(x.news_date)}</td>
-  <td><b>${esc(x.title)}</b>${x.link?`<span class="sub" dir="ltr" style="text-align:end">${esc(x.link.slice(0,60))}</span>`:''}<span class="sub">${esc((x.body||'').slice(0,90))}${(x.body||'').length>90?'…':''}</span></td><td>${x.published?'منشور':'مسودة'}</td>
-  <td><button class="btn ghost sm" data-ne="${x.id}">تعديل</button> <button class="btn red sm" data-nd="${x.id}">حذف</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد أخبار بعد. أضف أول خبر: توزيع كفالة، أو كسوة عيد، أو زيارة لأسرة.</div>'}</div>
+  <td><b>${esc(x.title)}</b>${x.link?`<span class="sub" dir="ltr" style="text-align:end">${esc(x.link.slice(0,60))}</span>`:''}<span class="sub">${esc((x.body||'').slice(0,90))}${(x.body||'').length>90?'…':''}</span></td><td>${x.published?'<span class="badge">ظاهر</span>':'<span class="badge off">مخفي</span>'}</td>
+  <td><div class="nacts"><button class="btn ghost sm" data-ne="${x.id}">تعديل</button><button class="btn ghost sm" data-ni="${x.id}">تبديل الصورة</button><button class="btn ghost sm" data-nh="${x.id}">${x.published?'إخفاء':'إظهار'}</button><button class="btn red sm" data-nd="${x.id}">حذف</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد أخبار بعد. أضف أول خبر: توزيع كفالة، أو كسوة عيد، أو زيارة لأسرة.</div>'}</div>
  <p class="note">نصيحة: صورة واحدة واضحة لكل خبر تكفي، ويُفضّل ألا تظهر فيها وجوه الأطفال إلا بإذن أسرهم. تُصغَّر الصورة تلقائياً قبل الرفع لتفتح بسرعة على الجوال.</p>`);
  const F=[{k:'title',l:'عنوان الخبر',req:1,wide:1},{k:'news_date',l:'تاريخ النشاط',type:'date',req:1,def:today()},{k:'published',l:'منشور في الموقع',type:'checkbox',def:true},{k:'link',l:'رابط خارجي (اختياري): منشور فيسبوك أو إكس أو يوتيوب',type:'url',ltr:1,wide:1,help:'إن كتبت رابطاً دون تفاصيل أو صورة، يفتح الخبر المنشور الأصلي مباشرة من شريط «آخر الأخبار».'},{k:'body',l:'التفاصيل',type:'textarea',help:'اكتب كل فقرة في سطر مستقل.'}];
  const edit=x=>form(x?'تعديل الخبر':'خبر جديد',F,x||{},async o=>{
@@ -446,7 +447,15 @@ V.news=async()=>{
   `<div class="wide" style="margin-top:10px">${x?.image_path?`<img src="${nImg(x.image_path)}" alt="" style="max-width:220px;border-radius:10px;display:block;margin-bottom:6px"><label class="chk"><input type="checkbox" id="nRm"> حذف الصورة الحالية</label>`:''}
   <label for="nFile">${x?.image_path?'استبدال الصورة':'صورة الخبر (اختيارية)'}</label><input id="nFile" type="file" accept="image/*"></div>`);
  $('nAdd').onclick=async()=>{if(await edit(null))V.news()};
+ $('main').insertAdjacentHTML('beforeend','<input type="file" id="nPick" accept="image/*" hidden>');let pickFor=null;
+ $('nPick').onchange=async()=>{const f=$('nPick').files[0],x=rows.find(r=>r.id===pickFor);$('nPick').value='';if(!f||!x)return;
+  try{toast('جارٍ رفع الصورة…');const blob=await shrink(f),path=`${new Date().toISOString().slice(0,7)}/${crypto.randomUUID()}.jpg`;
+   ok(await sb.storage.from('news-images').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'}));
+   ok(await sb.from('news').update({image_path:path}).eq('id',x.id));if(x.image_path)await sb.storage.from('news-images').remove([x.image_path]);
+   toast('تم تبديل الصورة');V.news()}catch(err){fail(err,'تبديل الصورة')}};
  $('main').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ni){pickFor=b.dataset.ni;$('nPick').click();return}
+  if(b.dataset.nh){const x=rows.find(r=>r.id===b.dataset.nh);try{ok(await sb.from('news').update({published:!x.published}).eq('id',x.id));toast(x.published?'أُخفي الخبر من الموقع':'ظهر الخبر في الموقع');V.news()}catch(err){fail(err,'التحديث')}return}
   try{if(b.dataset.ne){if(await edit(rows.find(r=>r.id===b.dataset.ne)))V.news()}
   else if(b.dataset.nd){const x=rows.find(r=>r.id===b.dataset.nd);if(await confirmDel(`الخبر «${x.title}»`)){ok(await sb.from('news').delete().eq('id',x.id));if(x.image_path)await sb.storage.from('news-images').remove([x.image_path]);toast('حُذف الخبر');V.news()}}}
   catch(err){fail(err,'الحفظ')}};

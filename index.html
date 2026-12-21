@@ -428,10 +428,35 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 .lseg button[aria-pressed=true]{background:var(--g);color:#fff;font-weight:700}
 .codein{letter-spacing:.5em;text-align:center;font-size:22px}
 </style>
+<style>
+#news{padding:26px 0 28px}
+#news .nhead{display:flex;align-items:end;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-bottom:12px}
+#news .nhead h2{margin:0;font-size:clamp(22px,2.6vw,28px)}#news .nhead p{margin:2px 0 0;font-size:14.5px;color:var(--mute);text-align:start!important}
+#news .nall{font-weight:700;color:var(--g);text-decoration:none;white-space:nowrap}#news .nall:hover{text-decoration:underline}
+.film{position:relative;background:#1c1c1c;border-radius:8px;padding:20px 44px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.film::before,.film::after{content:"";position:absolute;inset-inline:10px;height:8px;border-radius:2px;
+ background:repeating-linear-gradient(to left,#f3f1ea 0 10px,transparent 10px 22px)}
+.film::before{top:6px}.film::after{bottom:6px}
+.frames{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px)/4);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.frames::-webkit-scrollbar{display:none}
+.frame{scroll-snap-align:start;background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#1d2614;min-width:0}
+.frame .fi{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#557a2a,#2e4714);display:grid;place-items:center;overflow:hidden}
+.frame .fi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.frame:hover .fi img{transform:scale(1.05)}
+.frame .fi svg{width:46px;height:46px;fill:none;stroke:#e2a227;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.frame .fi .tag{position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px}
+.frame .cap{padding:7px 10px 9px;display:grid;gap:2px}
+.frame .cap b{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.frame .cap small{font-size:11.5px;color:#6b7360}
+.frame:hover .cap b{color:#557a2a}
+.fnav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:#e2a227;color:#1d2614;font:800 16px/1 Tajawal;cursor:pointer;display:grid;place-items:center;z-index:2}
+.fnav.p{inset-inline-start:8px}.fnav.n{inset-inline-end:8px}.fnav:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.frames{grid-auto-columns:calc((100% - 20px)/3)}}
+@media(max-width:600px){.film{padding:18px 36px}.frames{grid-auto-columns:calc((100% - 10px)/2)}.fnav{width:26px;height:26px;font-size:14px}.fnav.p{inset-inline-start:5px}.fnav.n{inset-inline-end:5px}.frame .cap b{font-size:13px}}
+</style>
 <section id="news" hidden><div class="wrap">
- <h2 data-c="news_title">أخبارنا وأنشطتنا</h2>
- <p data-c="news_text" class="lead">من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.</p>
- <div class="grid" id="newsGrid"></div>
+ <div class="nhead"><div><h2 data-c="news_title">أخبارنا وأنشطتنا</h2><p data-c="news_text">من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.</p></div><a class="nall" href="news.html">كل الأخبار والأنشطة ←</a></div>
+ <div class="film"><button class="fnav p" type="button" id="fPrev" aria-label="السابق">→</button><div class="frames" id="newsGrid"></div><button class="fnav n" type="button" id="fNext" aria-label="التالي">←</button></div>
  <button class="btn ghost more" type="button" id="newsMore" hidden></button>
 </div></section>
 
@@ -831,7 +856,7 @@ const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
 /* مشاركة على واتساب */
 const WA_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.6.8"/></svg>';
 const siteUrl=()=>(C.website||location.origin).replace(/\/$/,'');
-const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.slice(0,180)+(d.length>180?'…':'')+'\n':''}${q.startsWith('n=')?'اقرأ الخبر':'ساهم معنا'}: ${siteUrl()}/?${q}`);
+const waLink=(t,d,q)=>'https://wa.me/?text='+encodeURIComponent(`${t}\n${d?d.slice(0,180)+(d.length>180?'…':'')+'\n':''}${q.startsWith('n=')?'اقرأ الخبر':'ساهم معنا'}: ${siteUrl()}/${q.startsWith('n=')?'news.html?id='+q.slice(2):'?'+q}`);
 const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_blank" rel="noopener" aria-label="شارك على واتساب" title="شارك على واتساب">${WA_IC}</a>`;
 
 let showAllU=false,showAllP=false;
@@ -1059,13 +1084,18 @@ $('donorForm').addEventListener('submit',e=>{e.preventDefault();doLogin('dn')});
 /* الأخبار والأنشطة */
 let news=[],showAllN=false;
 const nImg=p=>p?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:'';
+const NIC=t=>{t=String(t||'');const k=/كسو/.test(t)?'shirt':/أضاح|اضاح|رمضان|عيد/.test(t)?'moon':/مدرس|دراس|تعليم/.test(t)?'book':/صيدل|دواء|علاج/.test(t)?'pill':/كفال/.test(t)?'hand':'heart';return I[k]||I.heart};
+const newsUrl=n=>'news.html?id='+encodeURIComponent(n.id);
 const renderNews=()=>{const on=news.length>0;$('news').hidden=!on;$('navNews').hidden=!on;if(!on)return;
- moreBtn('newsMore',news.length,showAllN,'من الأخبار');
- $('newsGrid').innerHTML=news.slice(0,lim(showAllN)).map(n=>`<article class="card ncard">${n.image_path?`<img src="${nImg(n.image_path)}" alt="" loading="lazy">`:''}<div class="nb"><time datetime="${esc(n.news_date)}">${fmtD(n.news_date)}</time><h3>${esc(n.title)}</h3>${n.body?`<p>${esc(n.body)}</p>`:''}
-  <div class="cact"><button class="btn ghost" type="button" data-news="${esc(n.id)}">اقرأ المزيد</button>${shareA(n.title,n.body||'','n='+n.id)}</div></div></article>`).join('')};
+ $('newsGrid').innerHTML=news.slice(0,12).map(n=>`<a class="frame" href="${newsUrl(n)}"><span class="fi">${n.image_path?`<img src="${nImg(n.image_path)}" alt="" loading="lazy">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC(n.title)}</svg>`}${n.link&&srcOf(n.link)?`<span class="tag">${srcOf(n.link)}</span>`:''}</span>
+  <span class="cap"><b>${esc(n.title)}</b><small>${fmtD(n.news_date)}</small></span></a>`).join('');
+ const g=$('newsGrid'),upd=()=>{const max=g.scrollWidth-g.clientWidth,x=Math.abs(g.scrollLeft);$('fPrev').disabled=x<4;$('fNext').disabled=x>=max-4;$('fPrev').hidden=$('fNext').hidden=max<4};
+ g.onscroll=()=>requestAnimationFrame(upd);setTimeout(upd,50)};
+const fStep=d=>{const g=$('newsGrid'),w=(g.firstElementChild?.offsetWidth||200)+10;g.scrollBy({left:d*w,behavior:'smooth'})};
+$('fPrev').onclick=()=>fStep(1);$('fNext').onclick=()=>fStep(-1);
 $('newsMore').onclick=()=>{showAllN=!showAllN;renderNews();if(!showAllN)$('news').scrollIntoView()};
 const nd=$('newsDlg');
-const openNews=id=>{const n=news.find(x=>x.id===id);if(!n)return;$('nT').textContent=n.title;
+const openNews=id=>{location.href='news.html?id='+encodeURIComponent(id);return;const n=news.find(x=>x.id===id);if(!n)return;$('nT').textContent=n.title;
  $('nBody').innerHTML=`${n.image_path?`<img src="${nImg(n.image_path)}" alt="">`:''}<p class="note" style="margin:0 0 8px">${fmtD(n.news_date)}</p><div class="nbody">${(n.body||'').split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0">${n.link?`<a class="btn ghost" href="${esc(n.link)}" target="_blank" rel="noopener">عرض المنشور كاملاً</a>`:''}<a class="btn" href="${waLink(n.title,n.body||'','n='+n.id)}" target="_blank" rel="noopener">شارك الخبر على واتساب</a><a class="btn gold" href="#donate" data-donate="">تبرّع الآن</a></p>`;
  try{nd.showModal()}catch(_){nd.setAttribute('open','')}};
@@ -1078,7 +1108,7 @@ const tkShow=i=>{const it=$('tkView').children;if(!it.length)return;tkI=(i+it.le
 const tkPlay=()=>{clearInterval(tkT);if(tkList.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)tkT=setInterval(()=>tkShow(tkI+1),5000)};
 const renderTicker=()=>{tkList=news.slice(0,6);$('ticker').hidden=!tkList.length;if(!tkList.length)return;
  $('tkView').innerHTML=tkList.map(n=>{const direct=n.link&&!n.body&&!n.image_path,inner=`${srcOf(n.link)?`<span class="src">${srcOf(n.link)}</span>`:''}<b>${esc(n.title)}</b><small>${fmtD(n.news_date)}</small>`;
-  return direct?`<a class="tk-i" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>`:`<button class="tk-i" type="button" data-news="${esc(n.id)}">${inner}</button>`}).join('');
+  return `<a class="tk-i" href="${newsUrl(n)}">${inner}</a>`}).join('');
  document.querySelector('.tk-n').hidden=tkList.length<2;tkShow(0);tkPlay()};
 $('tkPrev').onclick=()=>{tkShow(tkI-1);tkPlay()};$('tkNext').onclick=()=>{tkShow(tkI+1);tkPlay()};
 $('ticker').addEventListener('mouseenter',()=>clearInterval(tkT));$('ticker').addEventListener('mouseleave',tkPlay);
@@ -1087,7 +1117,7 @@ const loadNews=async()=>{if(!sb)return;const r=await sb.from('news').select('id,
  if(r.error){console.warn('الأخبار:',r.error.message);return}news=r.data||[];renderNews();renderTicker()};
 /* روابط المشاركة: ?c=معرّف الحالة يفتح نافذة التبرع، و?n=معرّف الخبر يفتح الخبر */
 const deepLink=()=>{const q=new URLSearchParams(location.search);const c=q.get('c'),n=q.get('n');
- if(n&&news.some(x=>x.id===n)){$('news').scrollIntoView();openNews(n)}
+ if(n){location.replace('news.html?id='+encodeURIComponent(n));return}
  else if(c&&names[c]){const a=document.createElement('a');a.dataset.donate=c;document.body.append(a);a.click();a.remove()}};
 
 /* الدخول بالبريد أو برقم الهاتف */
