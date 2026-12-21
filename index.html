@@ -474,6 +474,12 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 .ubar .av svg,.uempty .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ubar .who{display:grid;line-height:1.35;min-width:0}.ubar .who b{font:700 17px "Noto Kufi Arabic",sans-serif}.ubar .who small{color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ubar .btn{margin-inline-start:auto;min-height:38px;padding:0 14px;font-size:14px}
+.ubar{flex-wrap:wrap}.ubar .who small{font-size:14px;color:var(--ink);direction:ltr;text-align:end}
+.ust{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:18px}
+.ust span{background:var(--gl);border-radius:10px;padding:5px 12px;font-size:13px;color:var(--mute);display:grid;line-height:1.3}.ust b{font-size:16px;color:var(--g)}
+.demo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#fdf4e1;border:1.5px solid var(--gold);border-radius:14px;padding:10px 16px;margin-bottom:12px;font-size:14.5px}
+.demo b{color:#8a5d00}.demo .btn{min-height:38px;font-size:14px}
+@media(max-width:640px){.ust{margin:4px 0 0;width:100%;order:3;gap:6px}.ust span{flex:1;padding:5px 8px;font-size:12px}.ust b{font-size:14px;white-space:nowrap}.ubar .btn{margin-inline-start:auto}}
 .uempty{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center}
 .uempty h3{margin:0 0 4px;font-size:17px}.uempty p{margin:0;font-size:15px;color:var(--mute)}
 @media(max-width:600px){.uempty{grid-template-columns:44px minmax(0,1fr)}.uempty .btn{grid-column:1/-1}}
@@ -992,7 +998,8 @@ const donor={name:'متبرع تجريبي',gifts:[
 ]};
 const renderDonor=()=>{const tot=donor.gifts.reduce((s,g)=>s+g.a,0),spent=donor.gifts.filter(g=>g.st==='مصروف').reduce((s,g)=>s+g.a,0);
  const by={};donor.gifts.forEach(g=>{const k=g.to.split(' — ')[0];by[k]=(by[k]||0)+g.a});
- $('donorDash').innerHTML=`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.user}</svg></span><div class="who"><b>مرحباً، ${esc(donor.name)}</b><small>حساب تجريبي ببيانات توضيحية</small></div><button class="btn ghost" id="donorOut">تسجيل الخروج</button></div>
+ $('donorDash').innerHTML=`<div class="demo"><span><b>هذا مثال توضيحي</b> ببيانات غير حقيقية، يوضح كيف يبدو حساب المتبرع. حسابك الفعلي يظهر فيه بريدك وتبرعاتك أنت.</span><button class="btn" type="button" data-demo-out>ادخل إلى حسابك</button></div>
+ <div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.user}</svg></span><div class="who"><b>حسابي</b><small>donor@example.com</small></div><div class="ust"><span><b>${ar(donor.gifts.length)}</b>تبرعات</span><span><b>${sdg(tot)}</b>إجمالي تبرعاتك</span><span><b>${sdg(spent)}</b>صُرف منها</span></div><button class="btn ghost" id="donorOut">خروج من المثال</button></div>
  <div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(spent)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-spent)}</strong><span>محجوز لمشاريع قادمة</span></div><div class="card"><strong>${ar(7)}</strong><span>أيتام وصلهم أثر تبرعك</span></div></div>
  <div class="dcols"><div class="card"><h3>أين ذهبت أموالك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=Math.round(v/tot*100);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل الصرف</h3><div class="feed">${donor.gifts.map(g=>`<div class="it"><span class="badge ${g.st==='مصروف'?'':'wait'}">${esc(g.st)}</span><b>${esc(g.to)} · ${sdg(g.a)}</b><span>${esc(g.use)}</span><span>${esc(g.date)}</span></div>`).join('')}</div></div></div>
@@ -1006,7 +1013,7 @@ $('donorDemo').addEventListener('click',loginDonor);
 $('donorForm').addEventListener('submit',e=>{e.preventDefault();doLogin('dn')});
 
 /* بوابة الأسرة (بيانات تجريبية) */
-const renderFamily=()=>{$('familyDash').innerHTML=`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.home}</svg></span><div class="who"><b>أسرة مكفولة</b><small>بطاقة رقم 0452 · حساب تجريبي</small></div><button class="btn ghost" id="famOut">تسجيل الخروج</button></div>
+const renderFamily=()=>{$('familyDash').innerHTML=`<div class="demo"><span><b>هذا مثال توضيحي</b> ببيانات غير حقيقية، يوضح كيف تبدو بوابة الأسرة.</span><button class="btn" type="button" data-demo-out>ادخل إلى حساب أسرتك</button></div><div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I.home}</svg></span><div class="who"><b>أسرة مكفولة</b><small>بطاقة رقم 0452 · حساب تجريبي</small></div><button class="btn ghost" id="famOut">تسجيل الخروج</button></div>
  <div class="kpis"><div class="card"><strong>3</strong><span>أيتام مسجلون في الأسرة</span></div><div class="card"><strong>${sdg(90000)}</strong><span>الكفالة الشهرية</span></div><div class="card"><strong>5 يناير</strong><span>موعد صرف الكفالة القادمة</span></div><div class="card"><strong>مجاني</strong><span>صرف الدواء من صيدلية اليتيم</span></div></div>
  <div class="dcols"><div class="card"><h3>المواعيد القادمة</h3><div class="feed">
   <div class="it"><span class="badge">كفالة</span><b>صرف كفالة يناير</b><span>5 يناير 2027 — مقر المنظمة، أحضروا بطاقة اليتيم</span></div>
@@ -1136,12 +1143,12 @@ const renderDnCamps=()=>{const box=$('dnCamps');if(!box)return;
   <button class="btn ${x.k==='u'?'':'gold'}" type="button" data-donate="${esc(x.id)}">تبرّع</button></div>`}).join('')}
   <div class="ci"><div class="t"><b>حيث الحاجة أشد</b><span class="k">عام</span></div><small>تضعه المنظمة في أكثر الأبواب حاجة وقت التبرع.</small><button class="btn ghost" type="button" data-donate="general">تبرّع</button></div></div></div>`};
 const uLabel=u=>u.email||(u.phone?'+'+String(u.phone).replace(/^\+/,''):'');
-const ubar=(t,sub,ic)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div><button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>`;
+const ubar=(t,sub,ic,st)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div>${st?`<div class="ust">${st.map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div>`:''}<button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>`;
 const renderDonorLive=(user,gifts)=>{const g=gifts.filter(x=>x.status!=='cancelled');
  const tot=g.reduce((s,x)=>s+ +x.amount,0),got=g.filter(x=>x.status!=='pledged').reduce((s,x)=>s+ +x.amount,0);
  const used=g.reduce((s,x)=>s+(x.donation_uses||[]).reduce((a,u)=>a+ +u.amount,0),0);
  const by={};g.forEach(x=>{const k=names[x.campaign_id]||x.campaign_id;by[k]=(by[k]||0)+ +x.amount});
- $('donorDash').innerHTML=`${ubar('مرحباً بك',esc(uLabel(user)),'user')}
+ $('donorDash').innerHTML=`${ubar('حسابي',esc(uLabel(user)),'user',[[ar(g.length),'تبرعاً'],[sdg(tot),'إجمالي تبرعاتك'],[sdg(used),'صُرف منها']])}
  ${g.length?`<div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>إجمالي تبرعاتك</span></div><div class="card"><strong>${sdg(got)}</strong><span>استلمته المنظمة</span></div><div class="card"><strong>${sdg(used)}</strong><span>صُرف فعلاً وموثّق</span></div><div class="card"><strong>${sdg(tot-got)}</strong><span>بانتظار الاستلام</span></div></div>
  <div class="dcols"><div class="card"><h3>أين ذهبت تبرعاتك</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
  <div class="card"><h3>سجل تبرعاتك وصرفها</h3><div class="feed">${gifts.map(x=>{const [l,c]=x.status==='pledged'&&x.receipt_at?['إشعارك قيد المراجعة','wait']:stLabel[x.status]||[x.status,'wait'];return `<div class="it"><span class="badge ${c}">${esc(l)}</span><b>${esc(names[x.campaign_id]||x.campaign_id)} · ${sdg(x.amount)}</b>${(x.donation_uses||[]).map(u=>`<span>${esc(u.note)} (${sdg(u.amount)} · ${fmtD(u.spent_on)})</span>`).join('')}<span>${fmtD(x.created_at)} · الرقم المرجعي ${esc(x.ref||'')}${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</span>${x.status==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" style="justify-self:start;margin-top:4px" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">أرسل إشعار الدفع</button>`:''}</div>`}).join('')}</div></div></div>`
@@ -1172,6 +1179,7 @@ const loadAccount=async user=>{
  state.family=true;
  show(f.data&&!(d.data||[]).length?'family':state.tab)};
 
+document.addEventListener('click',e=>{if(!e.target.closest('[data-demo-out]'))return;state.donor=false;state.family=false;show(state.tab);$(state.tab==='donor'?'dnEmail':'fmEmail').focus()});
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-out]'))return;state.donor=state.family=false;if(sb)await sb.auth.signOut();show(state.tab)});
 
 if(sb){
