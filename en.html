@@ -225,7 +225,7 @@ html[dir=ltr] .hmedia img{object-position:right bottom}
 @media(max-width:420px){.topbar ul{display:none}.topbar .wrap{justify-content:center}}
 </style>
 <section id="top">
- <div class="hmedia" id="hMedia" aria-hidden="true"><img class="on" src="hero-1.webp" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="hmedia" id="hMedia" aria-hidden="true"><img class="on" src="hero-1.webp?v=3" alt="" fetchpriority="high" decoding="async"></div>
  <button class="harr prev" id="hPrev" type="button" aria-label="Previous image" hidden>←</button>
  <button class="harr next" id="hNext" type="button" aria-label="Next image" hidden>→</button>
  <div class="wrap hero"><div class="htext">
@@ -478,7 +478,7 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 @media(max-width:520px){.waqfviz .row{grid-template-columns:minmax(0,1fr) auto}.waqfviz .row .bar{grid-column:1/-1;order:3}}
 </style>
 <section id="waqf"><div class="wrap">
- <div class="wpic"><img class="wimg" id="waqfImg" src="waqf.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src='prog-waqf.webp'"></div>
+ <div class="wpic"><img class="wimg" id="waqfImg" src="waqf.webp?v=2" alt="" loading="lazy" onerror="this.onerror=null;this.src='prog-waqf.webp'"></div>
  <div class="wtxt">
   <h2 data-c="waqf_title">The endowment: charity that never stops</h2>
   <p data-c="waqf_p1">The organization has a small endowment (waqf) that brings in a steady income. Developing it means permanent income that does not depend on the seasons, and guaranteed sponsorships for years to come.</p>
@@ -989,7 +989,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDD(false);if($('
 let renderQD=()=>{};
 const renderHero=()=>{const box=$('hMedia');if(!box)return;
  const imgs=['hero_img1','hero_img2','hero_img3'].map(k=>String(C[k]||'').trim()).filter(Boolean).map(p=>/^https?:/.test(p)?p:`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`);
- const list=imgs.length?imgs:['hero-1.webp'];
+ const list=imgs.length?imgs:['hero-1.webp?v=3'];
  if(box.dataset.list===list.join('|'))return;box.dataset.list=list.join('|');
  box.innerHTML=list.map((u,i)=>`<img src="${esc(u)}" alt=""${i?' loading="lazy"':''} class="${i?'':'on'}">`).join('');
  const many=list.length>1;$('hNav').hidden=!many;$('hPrev').hidden=!many;$('hNext').hidden=!many;
