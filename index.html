@@ -144,10 +144,11 @@ nav .mOnly{display:none}
 <style>
 #top{background:var(--gd);color:#f3f6ec;padding:0;position:relative;overflow:hidden;isolation:isolate}
 #top{z-index:1;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 69px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1220 6 1000 22 760 48C520 74 240 72 0 42Z'/%3E%3C/svg%3E") bottom/100% 70px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 69px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1220 6 1000 22 760 48C520 74 240 72 0 42Z'/%3E%3C/svg%3E") bottom/100% 70px no-repeat}
-#top::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--zx) 0 0/88px,radial-gradient(90% 120% at 100% 0%,#3e6020 0%,transparent 55%),linear-gradient(90deg,transparent 40%,rgba(0,0,0,.18))}
-.hmedia{position:absolute;inset-block:auto 0;inset-inline-end:0;height:calc(100% - 50px);width:auto;max-width:52%;aspect-ratio:1504/1136;z-index:-1;-webkit-mask-image:linear-gradient(to right,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%);mask-composite:intersect}
-html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to left,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%)}
-.hmedia img{filter:brightness(.86) saturate(.88)}
+#top::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--zx) 0 0/88px,radial-gradient(90% 120% at 100% 0%,#3e6020 0%,transparent 55%),linear-gradient(to right,rgba(122,168,66,.30) 0%,rgba(122,168,66,.10) 45%,rgba(0,0,0,.14) 100%)}
+html[dir=ltr] #top::before{background:var(--zx) 0 0/88px,radial-gradient(90% 120% at 0% 0%,#3e6020 0%,transparent 55%),linear-gradient(to left,rgba(122,168,66,.30) 0%,rgba(122,168,66,.10) 45%,rgba(0,0,0,.14) 100%)}
+.hmedia{position:absolute;inset-block:auto 0;inset-inline-end:0;height:calc(100% - 24px);width:auto;max-width:54%;aspect-ratio:1504/1126;z-index:-1;-webkit-mask-image:linear-gradient(to right,#000 80%,transparent 100%);mask-image:linear-gradient(to right,#000 80%,transparent 100%);mask-composite:add}
+html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent 100%);mask-image:linear-gradient(to left,#000 80%,transparent 100%)}
+.hmedia img{filter:brightness(.95) saturate(.95)}
 .hmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity 1s ease}
 .hmedia img.on{opacity:1}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(560px,72vh);padding-block:56px 92px}
@@ -173,7 +174,7 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 80%,transp
 .harr.prev{inset-inline-start:14px}.harr.next{inset-inline-end:14px}
 .harr[hidden]{display:none}
 @media(max-width:900px){
- .hmedia,html[dir=ltr] .hmedia{position:relative;inset:auto;width:100%;height:calc(75vw + 6px);max-height:380px;max-width:none;aspect-ratio:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 28px,#000 80px,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 28px,#000 80px,#000 66%,transparent 100%)}
+ .hmedia,html[dir=ltr] .hmedia{position:relative;inset:auto;width:100%;height:calc(75vw + 6px);max-height:380px;max-width:none;aspect-ratio:auto;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 100%)}
  .hmedia img{object-fit:contain;object-position:center bottom}
  .hero{grid-template-columns:1fr;min-height:0;padding-block:0 84px;margin-top:-40px}
  .htext{max-width:none;text-align:center}.htext p{text-align:center!important;text-align-last:center!important}.heroTxt{margin-inline:auto}#top .acts{justify-content:center}
@@ -244,20 +245,23 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 80%,transp
 .tk-l{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1d2614;font-weight:800;font-size:13.5px;border-radius:20px;padding:4px 12px}
 .tk-l i{width:8px;height:8px;border-radius:50%;background:#c2412d;animation:tkpulse 1.6s infinite}
 @keyframes tkpulse{0%,100%{opacity:1}50%{opacity:.25}}
-.tk-v{flex:1;min-width:0;position:relative;height:30px;overflow:hidden}
-.tk-i{position:absolute;inset:0;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s;pointer-events:none;color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;text-align:start;width:100%;padding:0}
-.tk-i.on{opacity:1;transform:none;pointer-events:auto}
-.tk-i b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tk-i small{flex:none;color:var(--mute);font-size:13px}
+.tk-v{flex:1;min-width:0;position:relative;height:32px;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.tk-track{display:flex;width:max-content;height:100%;align-items:center;animation:tkrun var(--tkd,40s) linear infinite;will-change:transform}
+@keyframes tkrun{from{transform:translateX(0)}to{transform:translateX(50%)}}
+html[dir=ltr] .tk-track{animation-name:tkrunl}
+@keyframes tkrunl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+.tk-i{flex:none;display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;padding-inline-end:22px;margin-inline-end:22px;position:relative;white-space:nowrap}
+.tk-i::after{content:"";position:absolute;inset-inline-end:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold)}
+.tk-i b{font-size:15.5px}.tk-i small{color:var(--mute);font-size:13px}
 .tk-i:hover b{color:var(--g);text-decoration:underline}
 .tk-i .src{flex:none;font-size:12px;font-weight:700;color:#1877f2;background:color-mix(in srgb,#1877f2 12%,transparent);border-radius:12px;padding:1px 8px}
-.tk-n{flex:none;display:flex;gap:4px}.tk-n button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--g);cursor:pointer;font:700 16px/1 Tajawal}
-@media(max-width:640px){.ticker .wrap{gap:8px;min-height:48px}.tk-l{font-size:12px;padding:3px 9px}.tk-i b{font-size:14.5px}.tk-i small{display:none}.tk-n button{width:28px;height:28px}}
-@media(prefers-reduced-motion:reduce){.tk-i{transition:none}.tk-l i{animation:none}}
+@media(max-width:640px){.ticker .wrap{gap:8px;min-height:48px}.tk-l{font-size:12px;padding:3px 9px}.tk-i b{font-size:14.5px}.tk-i small{display:none}}
+@media(prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-v{overflow-x:auto}.tk-l i{animation:none}}
 </style>
 <div class="ticker" id="ticker" hidden aria-label="آخر الأخبار"><div class="wrap">
  <span class="tk-l"><i></i>آخر الأخبار</span>
- <div class="tk-v" id="tkView" aria-live="polite"></div>
- <div class="tk-n"><button type="button" id="tkPrev" aria-label="الخبر السابق">→</button><button type="button" id="tkNext" aria-label="الخبر التالي">←</button></div>
+ <div class="tk-v" id="tkView"></div>
 </div></div>
 
 <style>
@@ -1362,18 +1366,15 @@ const openNews=id=>{location.href='news.html?id='+encodeURIComponent(id);return;
  try{nd.showModal()}catch(_){nd.setAttribute('open','')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-news]');if(b)openNews(b.dataset.news);if(e.target.closest('#newsDlg [data-donate]'))nd.close()});
 $('nClose').onclick=()=>nd.close();
-/* شريط آخر الأخبار: يتبدّل كل 5 ثوانٍ، ويتوقف عند الوقوف عليه */
-let tkI=0,tkT=null,tkList=[];
+/* news ticker: continuous scroll, pauses on hover */
+let tkList=[];
 const srcOf=u=>/facebook\.com|fb\.watch/i.test(u||'')?'فيسبوك':/x\.com|twitter\.com/i.test(u||'')?'إكس':/youtu/i.test(u||'')?'يوتيوب':u?'رابط':'';
-const tkShow=i=>{const it=$('tkView').children;if(!it.length)return;tkI=(i+it.length)%it.length;[...it].forEach((x,k)=>{x.classList.toggle('on',k===tkI);x.tabIndex=k===tkI?0:-1})};
-const tkPlay=()=>{clearInterval(tkT);if(tkList.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)tkT=setInterval(()=>tkShow(tkI+1),5000)};
-const renderTicker=()=>{tkList=news.slice(0,6);$('ticker').hidden=!tkList.length;if(!tkList.length)return;
- $('tkView').innerHTML=tkList.map(n=>{const direct=n.link&&!n.body&&!n.image_path,inner=`${srcOf(n.link)?`<span class="src">${srcOf(n.link)}</span>`:''}<b>${esc(n.title)}</b><small>${fmtD(n.news_date)}</small>`;
-  return `<a class="tk-i" href="${newsUrl(n)}">${inner}</a>`}).join('');
- document.querySelector('.tk-n').hidden=tkList.length<2;tkShow(0);tkPlay()};
-$('tkPrev').onclick=()=>{tkShow(tkI-1);tkPlay()};$('tkNext').onclick=()=>{tkShow(tkI+1);tkPlay()};
-$('ticker').addEventListener('mouseenter',()=>clearInterval(tkT));$('ticker').addEventListener('mouseleave',tkPlay);
-$('ticker').addEventListener('focusin',()=>clearInterval(tkT));$('ticker').addEventListener('focusout',tkPlay);
+const tkItems=dup=>tkList.map(n=>`<a class="tk-i" href="${newsUrl(n)}"${dup?' tabindex="-1" aria-hidden="true"':''}>${srcOf(n.link)?`<span class="src">${srcOf(n.link)}</span>`:''}<b>${esc(n.title)}</b><small>${fmtD(n.news_date)}</small></a>`).join('');
+const renderTicker=()=>{tkList=news.slice(0,8);$('ticker').hidden=!tkList.length;if(!tkList.length)return;
+ const v=$('tkView');v.innerHTML=`<div class="tk-track" id="tkTrack">${tkItems(false)}</div>`;const t=$('tkTrack');
+ let reps=1;while(t.scrollWidth<v.clientWidth&&reps<6){t.insertAdjacentHTML('beforeend',tkItems(true));reps++}
+ t.insertAdjacentHTML('beforeend',t.innerHTML.replace(/<a class="tk-i" href="([^"]*)"(?! tabindex)/g,'<a class="tk-i" href="$1" tabindex="-1" aria-hidden="true"'));
+ t.style.setProperty('--tkd',Math.max(18,t.scrollWidth/2/55)+'s')};
 const loadNews=async()=>{if(!sb)return;const r=await sb.from('news').select('id,title,body,image_path,news_date,link').eq('published',true).order('news_date',{ascending:false}).order('created_at',{ascending:false}).limit(60);
  if(r.error){console.warn('الأخبار:',r.error.message);return}news=r.data||[];renderNews();renderTicker()};
 /* روابط المشاركة: ?c=معرّف الحالة يفتح نافذة التبرع، و?n=معرّف الخبر يفتح الخبر */
