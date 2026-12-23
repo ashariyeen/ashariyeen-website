@@ -172,14 +172,16 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 60%,transp
 @media(max-width:520px){.hmedia{height:240px}.hnav{top:206px}.harr{display:none}.btn.pill{width:100%;justify-content:center}#top .btn.ghost{display:none}}
 /* مزايا تحت الواجهة */
 #feat{background:var(--bg);padding:0}
-.feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:22px 26px}
-.feat>div{display:grid;justify-items:center;text-align:center;gap:8px;padding:6px 12px;border-inline-start:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:14px 16px}
+.feat>div{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;border-inline-start:1px solid var(--line)}
 .feat>div:first-child{border:0}
-.feat .fi{width:58px;height:58px;color:var(--g);display:grid;place-items:center}
-.feat .fi svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.feat b{font-size:16px;line-height:1.45;font-weight:700;max-width:150px}
-@media(max-width:900px){.feat{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.feat>div:nth-child(4){border:0}}
-@media(max-width:520px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat>div{border:0!important}.feat>div:last-child{grid-column:1/-1}.feat .fi svg{width:38px;height:38px}.feat b{font-size:14.5px}}
+.feat .fi{flex:none;width:56px;height:56px;border-radius:50%;color:var(--g);background:radial-gradient(circle at 35% 30%,#fff,#e9f0dc);border:1.5px solid #d6e2c1;box-shadow:0 4px 12px rgba(85,122,42,.12);display:grid;place-items:center;transition:transform .25s,background .25s,color .25s}
+.feat>div:hover .fi{transform:translateY(-3px);background:var(--g);color:#fff;border-color:var(--g)}
+.feat .fi svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feat b{font-size:15.5px;line-height:1.45;font-weight:700;max-width:130px}
+@media(max-width:1099px){.feat .fi{width:50px;height:50px}.feat .fi svg{width:27px;height:27px}.feat b{font-size:14.5px}.feat>div{gap:9px;padding:6px 8px}}
+@media(max-width:900px){.feat{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}.feat>div:nth-child(4){border:0}}
+@media(max-width:520px){.feat{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:12px}.feat>div{border:0!important;justify-content:flex-start;padding:4px 6px}.feat>div:last-child{grid-column:1/-1;justify-content:center}.feat .fi{width:46px;height:46px}.feat .fi svg{width:25px;height:25px}.feat b{font-size:13.5px;max-width:none}}
 /* شريط الأرقام */
 #statsBand{background:var(--gd);color:#f3f6ec;padding:34px 0 18px;position:relative;overflow:hidden}
 #statsBand::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 0% 100%,#3e6020,transparent 60%);pointer-events:none}
@@ -890,7 +892,8 @@ const renderHero=()=>{const box=$('hMedia');if(!box)return;
  $('hDots').onclick=e=>{const d=e.target.closest('[data-h]');if(d){show(+d.dataset.h);play()}};
  $('hPrev').onclick=()=>{show(cur-1);play()};$('hNext').onclick=()=>{show(cur+1);play()};
  show(0);play()};
-const renderFeat=()=>{const el=$('featList');if(!el)return;el.innerHTML=(C.features||[]).map(o=>`<div><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${I[o.i]||I.heart}</svg></span><b>${esc(o.t)}</b></div>`).join('');el.parentElement.hidden=!(C.features||[]).length};
+const FI={"health": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/><path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "book": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "family": "<path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\"/><path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 15 6 6\"/><path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/><path d=\"m21 3 1 11h-2\"/><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/><path d=\"M3 4h8\"/>"};
+const renderFeat=()=>{const el=$('featList');if(!el)return;el.innerHTML=(C.features||[]).map(o=>`<div><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${FI[o.i]||I[o.i]||I.heart}</svg></span><b>${esc(o.t)}</b></div>`).join('');el.parentElement.hidden=!(C.features||[]).length};
 const renderTop=()=>{const el=$('topInfo');if(!el)return;const ph=String(C.contact_phone||'').trim(),dg=ph.replace(/\D/g,'');
  const it=(ic,h)=>`<li><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[ic]}</svg>${h}</li>`;
  el.innerHTML=[ph&&it('phone',`<a href="tel:+${dg}" dir="ltr">${esc(ph)}</a>`),C.contact_hours&&it('clock',esc(C.contact_hours)),C.contact_address&&it('map',esc(C.contact_address))].filter(Boolean).join('')};
