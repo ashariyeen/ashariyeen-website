@@ -2,7 +2,6 @@
 # ملاحظة: Cloudflare يعرض الصفحات دون ‎.html‎ تلقائياً، لذلك لا نضيف قواعد للصفحات نفسها
 /c/:id      /campaign?c=:id   302
 /ramadan    /campaign?c=ramadan 302
-/kafala     /campaign?c=kafala  302
 /eid        /campaign?c=eid     302
 /adha       /campaign?c=adha    302
 /school     /campaign?c=school  302

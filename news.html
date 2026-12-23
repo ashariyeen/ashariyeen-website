@@ -169,7 +169,7 @@ const I={
  inbox:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/>'
 };
 const NIC=t=>{t=String(t||'');const k=/كسو/.test(t)?'shirt':/أضاح|اضاح|رمضان|عيد/.test(t)?'moon':/مدرس|دراس|تعليم/.test(t)?'book':/صيدل|دواء|علاج/.test(t)?'pill':/كفال/.test(t)?'hand':'heart';return I[k]||I.heart};
-const img=p=>/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p;
+const img=p=>/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p.replace(/^(hero-1|prog-[a-z]+)\.jpg$/,'$1.webp');
 const pic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${NIC(n.title)}</svg>${n.image_path?`<img src="${esc(img(n.image_path))}" alt="" loading="lazy" onerror="this.remove()">`:''}`;
 const srcOf=u=>/facebook\.com|fb\.watch/i.test(u||'')?'فيسبوك':/x\.com|twitter\.com/i.test(u||'')?'إكس':/youtu/i.test(u||'')?'يوتيوب':u?'رابط':'';
 const url=n=>'news.html?id='+encodeURIComponent(n.id);

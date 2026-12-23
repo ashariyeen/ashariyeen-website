@@ -106,6 +106,7 @@ nav .mOnly{display:none}
   <div class="dd" id="dd">
    <button class="ddBtn" id="ddBtn" aria-expanded="false" aria-controls="ddMenu">ساهم معنا<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
    <div class="ddMenu" id="ddMenu">
+    <a href="kafala.html"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6H6l2-6h8l2 6h-2v6M12 13v8"/></svg></span><b>اكفل يتيماً</b><small>اختر طفلاً ينتظر كافلاً</small></a>
     <a class="urg" href="#urgent" id="navUrgent"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><b>الحالات العاجلة</b><small>علاج وعمليات تنتظر من يسندها</small></a>
     <a href="#projects"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l2-5h14l2 5M12 9v12"/></svg></span><b>المشاريع المفتوحة</b><small>المواسم والكفالة والعام الدراسي</small></a>
 
@@ -220,7 +221,7 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 60%,transp
 @media(max-width:420px){.topbar ul{display:none}.topbar .wrap{justify-content:center}}
 </style>
 <section id="top">
- <div class="hmedia" id="hMedia" aria-hidden="true"><img class="on" src="hero-1.jpg" alt=""></div>
+ <div class="hmedia" id="hMedia" aria-hidden="true"><img class="on" src="hero-1.webp" alt="" fetchpriority="high" decoding="async"></div>
  <button class="harr prev" id="hPrev" type="button" aria-label="الصورة السابقة" hidden>→</button>
  <button class="harr next" id="hNext" type="button" aria-label="الصورة التالية" hidden>←</button>
  <div class="wrap hero"><div class="htext">
@@ -435,6 +436,61 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 </div></section>
 
 <style>
+#impact{padding-block:56px}
+.imp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px 48px;align-items:center}
+.impL h2{margin:0 0 6px}.impL .lead{margin:0 0 18px}
+.impAmt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.impAmt output{font:800 clamp(34px,4.6vw,48px)/1.1 "Noto Kufi Arabic",sans-serif;color:var(--g);font-variant-numeric:tabular-nums}
+.impAmt span{color:var(--mute);font-weight:700}
+#impRange{-webkit-appearance:none;appearance:none;width:100%;height:10px;min-height:0;padding:0;border:0;border-radius:9px;margin:16px 0 8px;background:linear-gradient(to left,var(--g) var(--p,28%),var(--line) 0);cursor:pointer}
+[dir=ltr] #impRange{background:linear-gradient(to right,var(--g) var(--p,28%),var(--line) 0)}
+#impRange::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 10px rgba(46,71,20,.35)}
+#impRange::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);border:4px solid #fff;box-shadow:0 2px 10px rgba(46,71,20,.35)}
+.impScale{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mute)}
+.impR{display:grid;gap:8px;padding:22px 24px;border-top:4px solid var(--gold);text-align:center;justify-items:center}
+.impR .ico{width:58px!important;height:58px!important;border-radius:50%!important;background:var(--gl);color:var(--g);display:grid;place-items:center}
+.impR .ico svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.impR small{color:var(--mute);font-weight:700;font-size:14px}
+#impTxt{margin:0;font:700 clamp(19px,2.1vw,23px)/1.5 "Noto Kufi Arabic",sans-serif;text-align:center!important;text-align-last:center!important}
+#impTxt b{color:var(--gold)}
+#impAlt{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#impAlt:empty{display:none}
+#impAlt li{background:var(--gl);border-radius:20px;padding:4px 12px;font-size:14px}
+#impAlt li b{color:var(--g)}
+#impAlt::before{content:attr(data-or);width:100%;font-size:13px;color:var(--mute)}
+.impR .btn{min-width:min(100%,260px)}
+#kcta{padding:0 0 56px}
+.kcta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 22px;align-items:center;background:var(--zx) 0 0/88px,var(--gd);color:#eef2e6;border-radius:18px;padding:22px 26px;position:relative;overflow:hidden}
+.kcta .kico{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--gold)}
+.kcta .kico svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kcta h2{margin:0 0 4px;font-size:clamp(22px,2.6vw,28px);color:#fff}.kcta p{margin:0;color:#cfdabe}
+.kcta .btn{min-height:50px}
+@media(max-width:820px){.imp{grid-template-columns:1fr}.kcta{grid-template-columns:1fr;text-align:center;justify-items:center}.kcta p{text-align:center!important;text-align-last:center!important}}
+@media(max-width:640px){#impact{padding-block:34px}#kcta{padding-bottom:34px}.impR{padding:18px}}
+</style>
+<section id="impact" aria-labelledby="impT"><div class="wrap imp">
+ <div class="impL">
+  <h2 id="impT" data-c="impact_title">ماذا يصنع تبرعك؟</h2>
+  <p class="lead" data-c="impact_text">حرّك المؤشر واختر مبلغاً، لترى ماذا يصنع تبرعك في حياة يتيم وأسرته.</p>
+  <div class="impAmt"><output id="impVal" for="impRange">45,000</output><span>جنيه سوداني</span></div>
+  <input type="range" id="impRange" min="0" max="14" step="1" value="4" aria-label="مبلغ التبرع">
+  <div class="impScale"><span id="impMin">10,000</span><span id="impMax">1,000,000</span></div>
+ </div>
+ <div class="card impR" aria-live="polite">
+  <span class="ico" id="impIco"></span>
+  <small>يكفي لـ</small>
+  <p id="impTxt"></p>
+  <ul id="impAlt" data-or="أو يكفي لـ"></ul>
+  <a class="btn gold" id="impBtn" href="#donate" data-donate="general" data-amt="45000">تبرّع الآن</a>
+ </div>
+</div></section>
+<section id="kcta" aria-labelledby="kctaT"><div class="wrap"><div class="kcta">
+ <span class="kico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg></span>
+ <div><h2 id="kctaT" data-c="kafala_cta_title">يتيم ينتظر كافلاً</h2><p data-c="kafala_cta_text">اختر عمر الطفل والولاية، ونعرض لك أطفالاً ينتظرون من يكفلهم، بلا أسماء ولا صور حفاظاً على خصوصيتهم. اكفل أحدهم بضغطة واحدة، وتابع كفالته من حسابك.</p></div>
+ <a class="btn gold" href="kafala.html">اكفل يتيماً الآن</a>
+</div></div></section>
+
+<style>
 #waqf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .htl{display:flex;align-items:center;gap:12px;margin-bottom:10px}.htl h2{margin:0}.ico.lg{width:52px;height:52px;border-radius:14px}#pharmacy .htl .ico{background:var(--card);border:1px solid var(--line)}.ico.lg svg{width:28px;height:28px}
 .rx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:10px}
@@ -468,7 +524,7 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 </style>
 <section id="waqf"><div class="wrap">
  <div class="card waqfviz">
-  <img class="wimg" id="waqfImg" src="https://images.unsplash.com/photo-1571417800906-5a5058dbd45d?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="" loading="lazy" onerror="this.onerror=null;this.src='prog-waqf.jpg'">
+  <img class="wimg" id="waqfImg" src="https://images.unsplash.com/photo-1571417800906-5a5058dbd45d?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="" loading="lazy" onerror="this.onerror=null;this.src='prog-waqf.webp'">
   <h3 data-c="waqf_box_title" style="margin:0">ماذا يعني تطوير الوقف؟</h3>
   <p data-c="waqf_box_sub" class="note" style="margin:0">عدد الأيتام الذين يكفلهم ريع الوقف شهرياً (تقديري)</p>
   <div id="waqfRows" style="display:grid;gap:16px"></div>
@@ -894,6 +950,51 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 
 dialog h3:has(.dlgbk){justify-content:flex-start!important;gap:8px}dialog h3:has(.dlgbk) .x{margin-inline-start:auto}dialog h3 .dlgbk{margin:0}
 </style>
+<style>
+.vmini{position:fixed;inset-inline-start:16px;bottom:18px;z-index:31;width:250px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(20,30,10,.25);overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
+.vmini.on{opacity:1;transform:none}
+.vplay{display:block;width:100%;border:0;padding:0;background:var(--gd);cursor:pointer;position:relative;aspect-ratio:16/9}
+.vth,.vth img,.vth video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vth{background:var(--zx) 0 0/66px,var(--gd)}
+.vpb{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(226,162,39,.6);animation:vpulse 2s infinite}
+.vpb svg{width:22px;height:22px;fill:#1d2614;margin-inline-start:3px}
+@keyframes vpulse{70%{box-shadow:0 0 0 14px rgba(226,162,39,0)}100%{box-shadow:0 0 0 0 rgba(226,162,39,0)}}
+.vtx{display:flex;flex-direction:column;padding:9px 12px 10px;line-height:1.35}.vtx b{font-size:14.5px}.vtx small{color:var(--mute);font-size:12.5px}
+.vx{position:absolute;top:6px;inset-inline-end:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;cursor:pointer;z-index:2}
+.vdlg{border:0;padding:48px 0 0;background:transparent;width:min(960px,94vw);max-width:none;overflow:visible}
+.vdlg::backdrop{background:rgba(10,15,5,.82)}
+.vbox{position:relative}
+.vbox .x{position:absolute;top:-44px;inset-inline-end:0;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#1d2614;font-size:22px;cursor:pointer}
+.vfr{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vfr iframe,.vfr video{width:100%;height:100%;border:0;display:block}
+.gtoast{position:fixed;inset-inline-start:16px;bottom:18px;z-index:32;display:flex;align-items:center;gap:10px;max-width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--g);border-radius:12px;padding:10px 12px;box-shadow:0 10px 28px rgba(20,30,10,.2);opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s,bottom .3s}
+.gtoast.on{opacity:1;transform:none}
+body.vm .gtoast{bottom:238px}
+.gti{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center}
+.gti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gtoast p{margin:0;font-size:14px;line-height:1.5;text-align:start!important}.gtoast p small{display:block;color:var(--mute);font-size:12.5px}
+.gtx{flex:none;align-self:flex-start;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:0 2px;line-height:1}
+@media(max-width:640px){
+ .vmini{width:auto;max-width:calc(100vw - 24px);inset-inline-start:12px;bottom:calc(78px + env(safe-area-inset-bottom));display:flex;align-items:center;border-radius:40px}
+ .vplay{width:64px;flex:none;aspect-ratio:auto;height:46px;border-radius:0;border-start-start-radius:40px;border-end-start-radius:40px;overflow:hidden}
+ .vpb{width:30px;height:30px;animation:none}.vpb svg{width:14px;height:14px}
+ .vtx{padding-block:4px;padding-inline:10px 36px}.vtx b{font-size:13.5px}.vtx small{font-size:11.5px}
+ .vx{top:50%;transform:translateY(-50%);width:24px;height:24px;font-size:15px;background:var(--gl);color:var(--ink)}
+ .gtoast{inset-inline-start:12px;bottom:calc(78px + env(safe-area-inset-bottom))}
+ body.vm .gtoast{bottom:calc(136px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.vpb{animation:none}}
+@media print{.vmini,.gtoast{display:none!important}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}}
+</style>
+<div class="vmini" id="vmini" hidden>
+ <button type="button" class="vplay" id="vOpen" aria-label="شاهد الفيديو التعريفي"><span class="vth" id="vThumb"></span><span class="vpb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+ <div class="vtx"><b data-c="intro_video_title">تعرّف على المنظمة في دقيقة</b><small>فيديو تعريفي قصير</small></div>
+ <button type="button" class="vx" id="vX" aria-label="إغلاق نافذة الفيديو" title="إغلاق">×</button>
+</div>
+<dialog class="vdlg" id="vdlg" aria-label="الفيديو التعريفي"><div class="vbox"><button class="x" type="button" id="vClose" aria-label="إغلاق">×</button><div class="vfr" id="vFrame"></div></div></dialog>
+<div class="gtoast" id="gToast" role="status" aria-live="polite" hidden><span class="gti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><p id="gTxt"></p><button type="button" class="gtx" id="gtX" aria-label="إخفاء الإشعارات">×</button></div>
 <div class="mbar" id="mbar" role="navigation" aria-label="إجراءات سريعة">
  <a href="#give"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v12H3zM3 9l2-5h14l2 5M12 9v12"/></svg><span>المشاريع</span></a>
  <a href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg><span>برامجنا</span></a>
@@ -933,7 +1034,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDD(false);if($('
 let renderQD=()=>{};
 const renderHero=()=>{const box=$('hMedia');if(!box)return;
  const imgs=['hero_img1','hero_img2','hero_img3'].map(k=>String(C[k]||'').trim()).filter(Boolean).map(p=>/^https?:/.test(p)?p:`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`);
- const list=imgs.length?imgs:['hero-1.jpg'];
+ const list=imgs.length?imgs:['hero-1.webp'];
  if(box.dataset.list===list.join('|'))return;box.dataset.list=list.join('|');
  box.innerHTML=list.map((u,i)=>`<img src="${esc(u)}" alt=""${i?' loading="lazy"':''} class="${i?'':'on'}">`).join('');
  const many=list.length>1;$('hNav').hidden=!many;$('hPrev').hidden=!many;$('hNext').hidden=!many;
@@ -951,7 +1052,7 @@ const renderTop=()=>{const el=$('topInfo');if(!el)return;const ph=String(C.conta
  el.innerHTML=[ph&&it('phone',`<a href="tel:+${dg}" dir="ltr">${esc(ph)}</a>`),C.contact_hours&&it('clock',esc(C.contact_hours)),C.contact_address&&it('map',esc(C.contact_address))].filter(Boolean).join('')};
 
 /* محتوى الموقع (يُستبدل بما في لوحة التحكم) */
-const C={"hero_title": "معاً", "hero_highlight": "لكفالة الأيتام", "hero_text": "منظمة خيرية غير ربحية بدأت في عطبرة عام 1994م، تكفل الأيتام وترعى أسرهم: كفالة شهرية، وتعليم، وكسوة، وأضاحي، وعلاج، ودواء. نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "about_title": "من فكرة صغيرة إلى منظمة", "about_p1": "بدأت الفكرة عام 1994م في مدينة عطبرة، حين اتفق العاملون في إدارة الكهرباء والمياه على كفالة ثلاثين يتيماً من رواتبهم. ثم كبرت الفكرة لتصبح منظمة للتكافل وكفالة الأيتام، لها مكاتب في عدد من الولايات، وتقوم على سُنّة الاستقطاع الشهري من العاملين، وعلى شراكات مع جهات خيرية داخل السودان وخارجه.", "about_p2": "اسمنا مستلهم من الأشعريين الذين أثنى عليهم النبي صلى الله عليه وسلم، لأنهم كانوا إذا قلّ طعامهم جمعوا ما عندهم واقتسموه بينهم بالسوية. وهذا ما نفعله: نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "join_title": "انضم لبرنامج الاستقطاع الشهري", "join_text": "على هذه السُّنّة قامت المنظمة: مبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاقات القائمة مع اتحادات ونقابات العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً.", "contact_address": "ولاية نهر النيل", "contact_phone": "+249924170090", "contact_hours": "", "bank_name": "", "bank_account": "9356787", "bank_holder": "منظمة الأشعريين لكفالة الأيتام", "seasons": [{"t": "حملة كسوة العيد 1448هـ", "x": "ثوب جديد لكل يتيم مكفول — عيد الفطر تقريباً خلال", "d": "2027-03-10", "p": "eid"}, {"t": "أضاحي 1448هـ", "x": "اكفل أضحية لأسرة يتيم — عيد الأضحى تقريباً خلال", "d": "2027-05-16", "p": "adha"}, {"t": "حملة رمضان 1449هـ", "x": "سلة رمضان للأسر المكفولة — يبدأ الشهر تقريباً خلال", "d": "2028-01-27", "p": "ramadan"}], "programs": [{"i": "hand", "t": "الكفالة الشهرية", "d": "مبلغ شهري ثابت للأسر المكفولة يعينها على المعيشة ويحفظ كرامتها.", "img": "prog-kafala.jpg"}, {"i": "book", "t": "دعم التعليم", "d": "رسوم دراسية وزي مدرسي وحقيبة وأدوات مع بداية كل عام دراسي.", "img": "prog-edu.jpg"}, {"i": "shirt", "t": "كسوة العيد", "d": "ثياب جديدة لكل يتيم مكفول في عيدي الفطر والأضحى.", "img": "https://images.unsplash.com/photo-1581112105372-894a39d04cc1?fm=jpg&q=70&w=800&auto=format&fit=crop"}, {"i": "moon", "t": "مشروع الأضاحي", "d": "لحوم الأضاحي تصل إلى بيوت الأيتام صبيحة يوم العيد.", "img": "https://images.unsplash.com/photo-1638668535504-73938505b432?fm=jpg&q=70&w=800&auto=format&fit=crop"}, {"i": "cross", "t": "المساعدات العلاجية", "d": "دعم العمليات وعلاج الأمراض المزمنة بعد دراسة كل حالة.", "img": "prog-health.jpg"}], "waqf": [{"t": "الوقف اليوم", "n": 15}, {"t": "بعد المرحلة الأولى", "n": 40}, {"t": "بعد اكتمال التطوير", "n": 85}], "org_name": "منظمة الأشعريين للتكافل وكفالة الأيتام", "secretary": "مصطفى العوض أحمد", "verse": "وَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", "hadith_ash": "إن الأشعريين إذا أرملوا في الغزو أو قلّ في أيديهم الطعام، جمعوا ما عندهم في ثوب واحد ثم اقتسموه بالسوية، فهم مني وأنا منهم.", "needs_title": "ماذا يحتاج اليتيم؟", "needs_text": "مع غلاء المعيشة يحتاج اليتيم وأسرته إلى سند ثابت لا ينقطع. هذه أكثر الاحتياجات التي تصلنا كل شهر، وتبرعك يذهب إلى واحدة منها مباشرة.", "needs": [{"i": "hand", "t": "لقمة العيش", "d": "كفالة شهرية تعين الأسرة على الطعام والسكن.", "p": "kafala"}, {"i": "book", "t": "مقعد في المدرسة", "d": "رسوم وزي وحقيبة وأدوات مع كل عام دراسي.", "p": "school"}, {"i": "cross", "t": "علاج ودواء", "d": "عمليات جراحية وعلاج الأمراض المزمنة."}, {"i": "shirt", "t": "فرحة العيد", "d": "كسوة جديدة ولحم أضحية في العيدين.", "p": "eid"}], "journey": [{"i": "sprout", "y": "1994م", "t": "البداية في مدينة عطبرة بكفالة 30 يتيماً من العاملين في إدارة الكهرباء والمياه."}, {"i": "shirt", "y": "2010م", "t": "مشروع كساء العيد العاشر للأيتام (1431هـ)."}, {"i": "handshake", "y": "2014م", "t": "مشروع كساء الأيتام (1435هـ)، واتساع الشراكات داخل السودان وخارجه."}, {"i": "map", "y": "اليوم", "t": "مكاتب في ولايات نهر النيل والخرطوم وشمال دارفور والنيل الأبيض."}], "goals": [{"t": "استنفار المجتمع المسلم أفراداً وجماعات وكيانات ومؤسسات ومصالح حكومية وقطاعاً خاصاً لتبنّي كفالة الأيتام ورعايتهم."}, {"t": "نشر فكرة الوقف لمصلحة الأيتام."}, {"t": "إشاعة روح التكافل والتراحم بين المسلمين."}], "means": [{"t": "تعظيم القليل من الصدقات لما يقابلها من عظيم الثواب، فقليل متصل خير من كثير منقطع."}, {"t": "العمل على كفالات شهرية ثابتة للأيتام القُصّر."}, {"t": "المساهمة في توفير العلاج والسكن لأسر الأيتام."}, {"t": "توفير الكساء للأيتام في مناسبات الأعياد."}, {"t": "السعي لإيجاد وظائف للأيتام الخريجين بالتنسيق مع لجنة الاختيار."}], "partners": [{"t": "اتحاد عمال ولاية نهر النيل", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة الهيئة القومية لعمال كهرباء السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة عمال هيئة سكك حديد السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}], "branches": [{"t": "نهر النيل"}, {"t": "الخرطوم"}, {"t": "شمال دارفور"}, {"t": "النيل الأبيض"}], "hero_kicker": "منذ 1994م في ولاية نهر النيل", "hero_hadith": "قال صلى الله عليه وسلم: «أنا وكافل اليتيم كهاتين في الجنة» وأشار بأصبعيه السبابة والوسطى.", "hero_hadith_src": "رواه البخاري", "stats": [{"v": "+32", "l": "عاماً من العطاء منذ 1994م", "i": "calendar"}, {"v": "+1,240", "l": "يتيماً مكفولاً", "i": "child"}, {"v": "+610", "l": "أسرة تتلقى كفالة شهرية", "i": "home"}, {"v": "4", "l": "ولايات فيها مكاتب للمنظمة", "i": "map"}], "stats_note": "أرقام توضيحية، تُحدَّث من لوحة التحكم.", "programs_title": "برامجنا", "programs_text": "برامج تغطي حاجات اليتيم من يوم تسجيله حتى يكبر ويستقل.", "urgent_title": "حالات عاجلة", "urgent_text": "أمراض مزمنة وعمليات وعلاج طويل يفوق طاقة الكفالة الشهرية. تُعرض الحالات بلا أسماء حفاظاً على خصوصية الأطفال وأسرهم، ويتابع المتبرع ما يُصرف منها في حسابه.", "urgent_note": "حالات ومبالغ توضيحية، تُستبدل بالحالات الفعلية بعد اعتمادها من لجنة المنظمة.", "projects_title": "مشاريع مفتوحة", "projects_text": "مشاريع موسمية ودائمة يمكنك أن تسهم فيها بأي مبلغ، أو أن تتكفل بوحدة كاملة منها.", "projects_note": "أسعار الوحدات والمبالغ توضيحية، تُحدَّث في كل موسم.", "waqf_title": "الوقف: صدقة لا تنقطع", "waqf_p1": "للمنظمة وقف بسيط يدرّ دخلاً ثابتاً. تطويره يعني دخلاً دائماً لا يرتبط بالمواسم، وكفالات مضمونة لسنوات قادمة.", "waqf_p2": "يمكنك المساهمة بسهم في مشروع تطوير الوقف، ويبقى أجره جارياً ما دام الوقف قائماً، وتتابع مراحل التنفيذ من حسابك.", "waqf_box_title": "ماذا يعني تطوير الوقف؟", "waqf_box_sub": "عدد الأيتام الذين يكفلهم ريع الوقف شهرياً (تقديري)", "waqf_note": "أرقام تقديرية للتوضيح، تُحدَّث بعد دراسة الجدوى.", "partners_title": "شركاؤنا في الخير", "partners_text": "اتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري، وجهات داعمة تشاركنا رعاية الأيتام.", "families_title": "للأسر والأيتام: كيف تستفيدون من المنظمة؟", "families_text": "إذا كان في أسرتك يتيم دون سن الثامنة عشرة في ولاية نهر النيل، يمكنك التقديم للتسجيل. بعد القبول تحصل الأسرة على حساب في بوابة الأسر لمتابعة الكفالة ومواعيد التوزيع.", "reg_steps": [{"t": "تعبئة طلب التسجيل المبدئي هنا أو في مقر المنظمة."}, {"t": "إحضار المستندات المطلوبة إلى المقر."}, {"t": "زيارة باحث اجتماعي من المنظمة للأسرة."}, {"t": "اعتماد الطلب من اللجنة وإصدار بطاقة اليتيم ورقم دخول البوابة."}], "docs": [{"t": "شهادة وفاة الأب"}, {"t": "شهادة ميلاد كل يتيم"}, {"t": "إثبات شخصية ولي الأمر أو الوصي"}, {"t": "إفادة من المدرسة للأيتام في سن الدراسة"}, {"t": "تقرير طبي إن وُجد مرض مزمن"}], "reg_note": "يمكن أيضاً تقديم الطلب في مقر المنظمة، وتُستكمل أصول المستندات عند زيارة الباحث الاجتماعي.", "portal_title": "حساب المتبرع", "portal_text": "تابع كل جنيه تبرعت به وأين صُرف، وتبرّع لأي حالة أو مشروع من داخل حسابك.", "contact_title": "تواصل معنا", "contact_text": "نسعد بتواصلكم للتبرع أو الاستفسار أو الشراكة أو التطوع.", "website": "https://ashariyeen.com", "social": [{"k": "facebook", "u": "https://www.facebook.com/ashariyeen/"}, {"k": "x", "u": "https://x.com/ashariyeen"}], "footer_copy": "© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ 1994م / 1414هـ", "footer_quote": "«أنا وكافل اليتيم كهاتين في الجنة»", "reg_cta_title": "سجّل أسرتك لدى المنظمة", "reg_cta_text": "املأ بيانات الأب المتوفى والأسرة والأبناء، وارفع صور المستندات من هاتفك. يصل الطلب إلى المنظمة ويتصل بكم الباحث الاجتماعي.", "news_title": "أخبارنا وأنشطتنا", "news_text": "من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.", "phone_login": "", "famportal_title": "بوابة الأسر والأيتام", "famportal_text": "للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع، واطلبوا المساعدة العلاجية.", "hero_sub": "نرعاهم .. لنصنع لهم مستقبلاً أفضل", "topbar_text": "معاً .. نصنع حياة أفضل", "stats_slogan": "بالعطاء .. نرسم ابتسامة في وجه يتيم", "hero_img1": "", "hero_img2": "", "hero_img3": "", "features": [{"i": "health", "t": "الرعاية الصحية والعلاج"}, {"i": "book", "t": "دعم التعليم والتأهيل"}, {"i": "family", "t": "رعاية الأيتام وكفالتهم"}, {"i": "shield", "t": "شفافية ومصداقية في العمل"}, {"i": "handshake", "t": "شراكة مجتمعية فاعلة"}], "give_title": "تبرّع هنا", "give_text": "اختر حالة عاجلة أو مشروعاً مفتوحاً، وساهم بأي مبلغ أو تكفّل بوحدة كاملة.", "waqf_img": ""};
+const C={"hero_title": "معاً", "hero_highlight": "لكفالة الأيتام", "hero_text": "منظمة خيرية غير ربحية بدأت في عطبرة عام 1994م، تكفل الأيتام وترعى أسرهم: كفالة شهرية، وتعليم، وكسوة، وأضاحي، وعلاج، ودواء. نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "about_title": "من فكرة صغيرة إلى منظمة", "about_p1": "بدأت الفكرة عام 1994م في مدينة عطبرة، حين اتفق العاملون في إدارة الكهرباء والمياه على كفالة ثلاثين يتيماً من رواتبهم. ثم كبرت الفكرة لتصبح منظمة للتكافل وكفالة الأيتام، لها مكاتب في عدد من الولايات، وتقوم على سُنّة الاستقطاع الشهري من العاملين، وعلى شراكات مع جهات خيرية داخل السودان وخارجه.", "about_p2": "اسمنا مستلهم من الأشعريين الذين أثنى عليهم النبي صلى الله عليه وسلم، لأنهم كانوا إذا قلّ طعامهم جمعوا ما عندهم واقتسموه بينهم بالسوية. وهذا ما نفعله: نجمع القليل من الكثيرين ليصل إلى من يحتاجه.", "join_title": "انضم لبرنامج الاستقطاع الشهري", "join_text": "على هذه السُّنّة قامت المنظمة: مبلغ بسيط يُستقطع من راتبك شهرياً عبر الاتفاقات القائمة مع اتحادات ونقابات العمال. مبلغ صغير منك، مع زملائك، يكفل يتيماً كاملاً.", "contact_address": "ولاية نهر النيل", "contact_phone": "+249924170090", "contact_hours": "", "bank_name": "", "bank_account": "9356787", "bank_holder": "منظمة الأشعريين لكفالة الأيتام", "seasons": [{"t": "حملة كسوة العيد 1448هـ", "x": "ثوب جديد لكل يتيم مكفول — عيد الفطر تقريباً خلال", "d": "2027-03-10", "p": "eid"}, {"t": "أضاحي 1448هـ", "x": "اكفل أضحية لأسرة يتيم — عيد الأضحى تقريباً خلال", "d": "2027-05-16", "p": "adha"}, {"t": "حملة رمضان 1449هـ", "x": "سلة رمضان للأسر المكفولة — يبدأ الشهر تقريباً خلال", "d": "2028-01-27", "p": "ramadan"}], "programs": [{"i": "hand", "t": "الكفالة الشهرية", "d": "مبلغ شهري ثابت للأسر المكفولة يعينها على المعيشة ويحفظ كرامتها.", "img": "prog-kafala.webp"}, {"i": "book", "t": "دعم التعليم", "d": "رسوم دراسية وزي مدرسي وحقيبة وأدوات مع بداية كل عام دراسي.", "img": "prog-edu.webp"}, {"i": "shirt", "t": "كسوة العيد", "d": "ثياب جديدة لكل يتيم مكفول في عيدي الفطر والأضحى.", "img": "https://images.unsplash.com/photo-1581112105372-894a39d04cc1?fm=jpg&q=70&w=800&auto=format&fit=crop"}, {"i": "moon", "t": "مشروع الأضاحي", "d": "لحوم الأضاحي تصل إلى بيوت الأيتام صبيحة يوم العيد.", "img": "https://images.unsplash.com/photo-1638668535504-73938505b432?fm=jpg&q=70&w=800&auto=format&fit=crop"}, {"i": "cross", "t": "المساعدات العلاجية", "d": "دعم العمليات وعلاج الأمراض المزمنة بعد دراسة كل حالة.", "img": "prog-health.webp"}], "waqf": [{"t": "الوقف اليوم", "n": 15}, {"t": "بعد المرحلة الأولى", "n": 40}, {"t": "بعد اكتمال التطوير", "n": 85}], "org_name": "منظمة الأشعريين للتكافل وكفالة الأيتام", "secretary": "مصطفى العوض أحمد", "verse": "وَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ", "hadith_ash": "إن الأشعريين إذا أرملوا في الغزو أو قلّ في أيديهم الطعام، جمعوا ما عندهم في ثوب واحد ثم اقتسموه بالسوية، فهم مني وأنا منهم.", "needs_title": "ماذا يحتاج اليتيم؟", "needs_text": "مع غلاء المعيشة يحتاج اليتيم وأسرته إلى سند ثابت لا ينقطع. هذه أكثر الاحتياجات التي تصلنا كل شهر، وتبرعك يذهب إلى واحدة منها مباشرة.", "needs": [{"i": "hand", "t": "لقمة العيش", "d": "كفالة شهرية تعين الأسرة على الطعام والسكن.", "p": "kafala"}, {"i": "book", "t": "مقعد في المدرسة", "d": "رسوم وزي وحقيبة وأدوات مع كل عام دراسي.", "p": "school"}, {"i": "cross", "t": "علاج ودواء", "d": "عمليات جراحية وعلاج الأمراض المزمنة."}, {"i": "shirt", "t": "فرحة العيد", "d": "كسوة جديدة ولحم أضحية في العيدين.", "p": "eid"}], "journey": [{"i": "sprout", "y": "1994م", "t": "البداية في مدينة عطبرة بكفالة 30 يتيماً من العاملين في إدارة الكهرباء والمياه."}, {"i": "shirt", "y": "2010م", "t": "مشروع كساء العيد العاشر للأيتام (1431هـ)."}, {"i": "handshake", "y": "2014م", "t": "مشروع كساء الأيتام (1435هـ)، واتساع الشراكات داخل السودان وخارجه."}, {"i": "map", "y": "اليوم", "t": "مكاتب في ولايات نهر النيل والخرطوم وشمال دارفور والنيل الأبيض."}], "goals": [{"t": "استنفار المجتمع المسلم أفراداً وجماعات وكيانات ومؤسسات ومصالح حكومية وقطاعاً خاصاً لتبنّي كفالة الأيتام ورعايتهم."}, {"t": "نشر فكرة الوقف لمصلحة الأيتام."}, {"t": "إشاعة روح التكافل والتراحم بين المسلمين."}], "means": [{"t": "تعظيم القليل من الصدقات لما يقابلها من عظيم الثواب، فقليل متصل خير من كثير منقطع."}, {"t": "العمل على كفالات شهرية ثابتة للأيتام القُصّر."}, {"t": "المساهمة في توفير العلاج والسكن لأسر الأيتام."}, {"t": "توفير الكساء للأيتام في مناسبات الأعياد."}, {"t": "السعي لإيجاد وظائف للأيتام الخريجين بالتنسيق مع لجنة الاختيار."}], "partners": [{"t": "اتحاد عمال ولاية نهر النيل", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة الهيئة القومية لعمال كهرباء السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}, {"t": "نقابة عمال هيئة سكك حديد السودان", "d": "استقطاع شهري من جميع العاملين لصالح المنظمة.", "u": ""}], "branches": [{"t": "نهر النيل"}, {"t": "الخرطوم"}, {"t": "شمال دارفور"}, {"t": "النيل الأبيض"}], "hero_kicker": "منذ 1994م في ولاية نهر النيل", "hero_hadith": "قال صلى الله عليه وسلم: «أنا وكافل اليتيم كهاتين في الجنة» وأشار بأصبعيه السبابة والوسطى.", "hero_hadith_src": "رواه البخاري", "stats": [{"v": "+32", "l": "عاماً من العطاء منذ 1994م", "i": "calendar"}, {"v": "+1,240", "l": "يتيماً مكفولاً", "i": "child"}, {"v": "+610", "l": "أسرة تتلقى كفالة شهرية", "i": "home"}, {"v": "4", "l": "ولايات فيها مكاتب للمنظمة", "i": "map"}], "stats_note": "أرقام توضيحية، تُحدَّث من لوحة التحكم.", "programs_title": "برامجنا", "programs_text": "برامج تغطي حاجات اليتيم من يوم تسجيله حتى يكبر ويستقل.", "urgent_title": "حالات عاجلة", "urgent_text": "أمراض مزمنة وعمليات وعلاج طويل يفوق طاقة الكفالة الشهرية. تُعرض الحالات بلا أسماء حفاظاً على خصوصية الأطفال وأسرهم، ويتابع المتبرع ما يُصرف منها في حسابه.", "urgent_note": "حالات ومبالغ توضيحية، تُستبدل بالحالات الفعلية بعد اعتمادها من لجنة المنظمة.", "projects_title": "مشاريع مفتوحة", "projects_text": "مشاريع موسمية ودائمة يمكنك أن تسهم فيها بأي مبلغ، أو أن تتكفل بوحدة كاملة منها.", "projects_note": "أسعار الوحدات والمبالغ توضيحية، تُحدَّث في كل موسم.", "waqf_title": "الوقف: صدقة لا تنقطع", "waqf_p1": "للمنظمة وقف بسيط يدرّ دخلاً ثابتاً. تطويره يعني دخلاً دائماً لا يرتبط بالمواسم، وكفالات مضمونة لسنوات قادمة.", "waqf_p2": "يمكنك المساهمة بسهم في مشروع تطوير الوقف، ويبقى أجره جارياً ما دام الوقف قائماً، وتتابع مراحل التنفيذ من حسابك.", "waqf_box_title": "ماذا يعني تطوير الوقف؟", "waqf_box_sub": "عدد الأيتام الذين يكفلهم ريع الوقف شهرياً (تقديري)", "waqf_note": "أرقام تقديرية للتوضيح، تُحدَّث بعد دراسة الجدوى.", "partners_title": "شركاؤنا في الخير", "partners_text": "اتحادات ونقابات عمالية تقوم على سُنّة الاستقطاع الشهري، وجهات داعمة تشاركنا رعاية الأيتام.", "families_title": "للأسر والأيتام: كيف تستفيدون من المنظمة؟", "families_text": "إذا كان في أسرتك يتيم دون سن الثامنة عشرة في ولاية نهر النيل، يمكنك التقديم للتسجيل. بعد القبول تحصل الأسرة على حساب في بوابة الأسر لمتابعة الكفالة ومواعيد التوزيع.", "reg_steps": [{"t": "تعبئة طلب التسجيل المبدئي هنا أو في مقر المنظمة."}, {"t": "إحضار المستندات المطلوبة إلى المقر."}, {"t": "زيارة باحث اجتماعي من المنظمة للأسرة."}, {"t": "اعتماد الطلب من اللجنة وإصدار بطاقة اليتيم ورقم دخول البوابة."}], "docs": [{"t": "شهادة وفاة الأب"}, {"t": "شهادة ميلاد كل يتيم"}, {"t": "إثبات شخصية ولي الأمر أو الوصي"}, {"t": "إفادة من المدرسة للأيتام في سن الدراسة"}, {"t": "تقرير طبي إن وُجد مرض مزمن"}], "reg_note": "يمكن أيضاً تقديم الطلب في مقر المنظمة، وتُستكمل أصول المستندات عند زيارة الباحث الاجتماعي.", "portal_title": "حساب المتبرع", "portal_text": "تابع كل جنيه تبرعت به وأين صُرف، وتبرّع لأي حالة أو مشروع من داخل حسابك.", "contact_title": "تواصل معنا", "contact_text": "نسعد بتواصلكم للتبرع أو الاستفسار أو الشراكة أو التطوع.", "website": "https://ashariyeen.com", "social": [{"k": "facebook", "u": "https://www.facebook.com/ashariyeen/"}, {"k": "x", "u": "https://x.com/ashariyeen"}], "footer_copy": "© منظمة الأشعريين للتكافل وكفالة الأيتام — منظمة غير ربحية منذ 1994م / 1414هـ", "footer_quote": "«أنا وكافل اليتيم كهاتين في الجنة»", "reg_cta_title": "سجّل أسرتك لدى المنظمة", "reg_cta_text": "املأ بيانات الأب المتوفى والأسرة والأبناء، وارفع صور المستندات من هاتفك. يصل الطلب إلى المنظمة ويتصل بكم الباحث الاجتماعي.", "news_title": "أخبارنا وأنشطتنا", "news_text": "من الميدان: توزيع الكفالات والكسوة والأضاحي، وزيارات الأسر، وما يصل إليه عطاؤكم.", "phone_login": "", "famportal_title": "بوابة الأسر والأيتام", "famportal_text": "للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع، واطلبوا المساعدة العلاجية.", "hero_sub": "نرعاهم .. لنصنع لهم مستقبلاً أفضل", "topbar_text": "معاً .. نصنع حياة أفضل", "stats_slogan": "بالعطاء .. نرسم ابتسامة في وجه يتيم", "hero_img1": "", "hero_img2": "", "hero_img3": "", "features": [{"i": "health", "t": "الرعاية الصحية والعلاج"}, {"i": "book", "t": "دعم التعليم والتأهيل"}, {"i": "family", "t": "رعاية الأيتام وكفالتهم"}, {"i": "shield", "t": "شفافية ومصداقية في العمل"}, {"i": "handshake", "t": "شراكة مجتمعية فاعلة"}], "give_title": "تبرّع هنا", "give_text": "اختر حالة عاجلة أو مشروعاً مفتوحاً، وساهم بأي مبلغ أو تكفّل بوحدة كاملة.", "waqf_img": "", "impact_title": "ماذا يصنع تبرعك؟", "impact_text": "حرّك المؤشر واختر مبلغاً، لترى ماذا يصنع تبرعك في حياة يتيم وأسرته.", "impact": [{"a": 10000, "i": "book", "t": "كراسات وأقلام لطالب يتيم لفصل دراسي", "p": "school"}, {"a": 30000, "i": "hand", "t": "كفالة يتيم شهراً كاملاً", "p": "kafala"}, {"a": 45000, "i": "shirt", "t": "كسوة عيد كاملة ليتيم", "p": "eid"}, {"a": 60000, "i": "book", "t": "حقيبة مدرسية كاملة مع الزي", "p": "school"}, {"a": 85000, "i": "moon", "t": "سلة رمضان تكفي أسرة يتيم الشهر", "p": "ramadan"}, {"a": 100000, "i": "sprout", "t": "سهم في تطوير الوقف، أجره جارٍ لا ينقطع", "p": "waqf"}, {"a": 360000, "i": "hand", "t": "كفالة يتيم سنة كاملة", "p": "kafala"}, {"a": 420000, "i": "moon", "t": "أضحية كاملة تُوزَّع على أسر الأيتام", "p": "adha"}], "kafala_cta_title": "يتيم ينتظر كافلاً", "kafala_cta_text": "اختر عمر الطفل والولاية، ونعرض لك أطفالاً ينتظرون من يكفلهم، بلا أسماء ولا صور حفاظاً على خصوصيتهم. اكفل أحدهم بضغطة واحدة، وتابع كفالته من حسابك.", "intro_video": "", "intro_video_title": "تعرّف على المنظمة في دقيقة", "intro_video_poster": "", "gift_toast": "on"};
 
 
 
@@ -987,8 +1088,8 @@ const I={
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  inbox:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/>'
 };
-const pImg=p=>{p=String(p||'').trim();return !p?'':/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p};
-const PIMG0={hand:'prog-kafala.jpg',book:'prog-edu.jpg',cross:'prog-health.jpg',shirt:'https://images.unsplash.com/photo-1581112105372-894a39d04cc1?fm=jpg&q=70&w=800&auto=format&fit=crop',moon:'https://images.unsplash.com/photo-1638668535504-73938505b432?fm=jpg&q=70&w=800&auto=format&fit=crop'};
+const pImg=p=>{p=String(p||'').trim();return !p?'':/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p.replace(/^(hero-1|prog-[a-z]+)\.jpg$/,'$1.webp')};
+const PIMG0={hand:'prog-kafala.webp',book:'prog-edu.webp',cross:'prog-health.webp',shirt:'https://images.unsplash.com/photo-1581112105372-894a39d04cc1?fm=jpg&q=70&w=800&auto=format&fit=crop',moon:'https://images.unsplash.com/photo-1638668535504-73938505b432?fm=jpg&q=70&w=800&auto=format&fit=crop'};
 const renderPrograms=()=>{$('progGrid').innerHTML=(C.programs||[]).map(x=>{const u=pImg(x.img===undefined?PIMG0[x.i]:x.img);return `<div class="card pg"><div class="pimg${u?'':' pnone'}"><span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true">${I[x.i]||I.hand}</svg></span>${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}<h3>${esc(x.t)}</h3></div><p>${esc(x.d)}</p>${x.p&&campIds?.has(x.p)?`<a class="pdet" href="campaign.html?c=${encodeURIComponent(x.p)}#details">${DET_IC.replace('svg ','svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" ')}التفاصيل والمخططات ←</a>`:''}</div>`}).join('')};
 const unitOf=id=>{const p=projects.find(x=>x.id===id);return p&&p.price?`${esc(p.unit)}: ${sdg(p.price)}`:'ساهم بأي مبلغ'};
 const renderAbout=()=>{
@@ -1093,11 +1194,73 @@ const applyContent=()=>{try{phoneMode()}catch(_){}
  $('fContact').innerHTML=[ph0&&row('phone',`<a href="tel:+${dg}" dir="ltr">${esc(ph0)}</a>`),ph0&&row('chat',`<a href="https://wa.me/${dg}" target="_blank" rel="noopener">راسلنا على واتساب</a>`),
   C.contact_address&&row('map',esc(C.contact_address)),C.contact_hours&&row('clock',esc(C.contact_hours)),web&&row('globe',`<a href="${esc(/^https?:/.test(web)?web:'https://'+web)}" dir="ltr">${esc(web.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`)].filter(Boolean).join('');
  $('socList').innerHTML=(C.social||[]).filter(o=>o.u&&/^https?:\/\//.test(o.u)).map(o=>{const [n,ic]=SOC[o.k]||[o.k,I.globe];return `<a href="${esc(o.u)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}"><svg viewBox="0 0 24 24">${ic}</svg></a>`}).join('');
- renderPrograms();renderAbout();renderSeason();setPay();renderHero();renderFeat();renderTop();{const w=pImg(C.waqf_img);if(w&&$('waqfImg'))$('waqfImg').src=w}
+ renderPrograms();renderAbout();renderSeason();setPay();renderHero();renderFeat();renderTop();try{renderImpact();setVideo();if(statsSeen)countUp()}catch(_){}{const w=pImg(C.waqf_img);if(w&&$('waqfImg'))$('waqfImg').src=w}
 
  const mx=Math.max(1,...(C.waqf||[]).map(x=>+x.n||0));
  $('waqfRows').innerHTML=(C.waqf||[]).map((x,i,a)=>`<div class="row"><span>${esc(x.t)}</span><div class="bar"><i style="width:${pct(+x.n,mx)}%${i===a.length-1?';background:var(--gold)':''}"></i></div><b>${ar(x.n)} يتيماً</b></div>`).join('')};
 applyContent();
+
+/* ===== حاسبة «ماذا يصنع تبرعك» ===== */
+const IMP_STEPS=[10000,15000,20000,30000,45000,60000,85000,100000,150000,200000,300000,360000,420000,600000,1000000];
+const renderImpact=()=>{const r=$('impRange');if(!r)return;const L=(C.impact||[]).filter(o=>+o.a>0&&String(o.t||'').trim()).map(o=>({...o,a:+o.a})).sort((x,y)=>x.a-y.a);
+ $('impact').hidden=!L.length;if(!L.length)return;r.max=IMP_STEPS.length-1;
+ const v=IMP_STEPS[+r.value]??45000;$('impVal').textContent=ar(v);r.setAttribute('aria-valuetext',sdg(v));r.style.setProperty('--p',(r.value/r.max*100)+'%');
+ $('impMin').textContent=ar(IMP_STEPS[0]);$('impMax').textContent=ar(IMP_STEPS[IMP_STEPS.length-1]);
+ const fit=L.filter(o=>o.a<=v),best=fit[fit.length-1]||L[0],n=Math.floor(v/best.a);
+ $('impIco').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[best.i]||I.heart}</svg>`;
+ $('impTxt').innerHTML=fit.length?(n>1?`<b>${ar(n)} ×</b> `:'')+esc(best.t):'جزء من '+esc(best.t);
+ const seen=new Set([best.t]);$('impAlt').innerHTML=fit.slice(0,-1).reverse().filter(o=>!seen.has(o.t)&&seen.add(o.t)).slice(0,3).map(o=>{const c=Math.floor(v/o.a);return `<li>${c>1?`<b>${ar(c)} ×</b> `:''}${esc(o.t)}</li>`}).join('');
+ const has=id=>id&&[...$('dProj').options].some(o=>o.value===id);
+ const b=$('impBtn');b.dataset.donate=has(best.p)?best.p:'general';b.dataset.amt=v;b.textContent=`تبرّع بـ ${sdg(v)}`};
+$('impRange').addEventListener('input',renderImpact);
+
+/* ===== الفيديو التعريفي ===== */
+const ytId=u=>(String(u).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1]||'';
+let vmTimer=0;
+const setVideo=()=>{const m=$('vmini');if(!m)return;const u=String(C.intro_video||'').trim(),y=ytId(u);
+ if(!(y||/^https:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u))){m.hidden=true;m.classList.remove('on');document.body.classList.remove('vm');return}
+ let off=0;try{off=+localStorage.getItem('vmOff')||0}catch(_){}if(Date.now()-off<3*864e5)return;
+ const th=pImg(C.intro_video_poster)||(y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:'');
+ $('vThumb').innerHTML=th?`<img src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">`:y?'':`<video src="${esc(u)}#t=1" muted preload="metadata" playsinline></video>`;
+ m.dataset.src=y?`https://www.youtube-nocookie.com/embed/${y}?autoplay=1&rel=0&playsinline=1&modestbranding=1`:u;m.dataset.yt=y?'1':'';
+ if(m.hidden&&!vmTimer)vmTimer=setTimeout(()=>{m.hidden=false;document.body.classList.add('vm');requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')))},2500)};
+$('vOpen').addEventListener('click',()=>{const m=$('vmini'),src=m.dataset.src;if(!src)return;
+ $('vFrame').innerHTML=m.dataset.yt?`<iframe src="${esc(src)}" title="${esc(C.intro_video_title||'')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(src)}" controls autoplay playsinline></video>`;
+ const d=$('vdlg');try{d.showModal()}catch(_){d.setAttribute('open','')}});
+$('vClose').addEventListener('click',()=>$('vdlg').close());
+$('vdlg').addEventListener('close',()=>{$('vFrame').innerHTML=''});
+$('vdlg').addEventListener('click',e=>{if(e.target===$('vdlg'))$('vdlg').close()});
+$('vX').addEventListener('click',()=>{const m=$('vmini');m.classList.remove('on');document.body.classList.remove('vm');setTimeout(()=>m.hidden=true,400);try{localStorage.setItem('vmOff',Date.now())}catch(_){}});
+
+/* ===== عدّاد الأرقام ===== */
+let statsSeen=false;
+const countUp=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ document.querySelectorAll('#statsBar strong').forEach(el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue));if(!tn)return;
+  const orig=tn.nodeValue,m=orig.match(/^(\D*)(\d[\d,]*(?:\.\d+)?)([\s\S]*)$/);if(!m)return;
+  const end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,cm=m[2].includes(',');if(!(end>0))return;
+  const fmt=x=>dec?x.toFixed(dec):cm?Math.round(x).toLocaleString('en-US'):String(Math.round(x));
+  const t0=performance.now(),D=1700;tn.nodeValue=m[1]+fmt(0)+m[3];
+  const f=t=>{if(!tn.isConnected)return;const k=Math.min(1,(t-t0)/D);if(k>=1){tn.nodeValue=orig;return}tn.nodeValue=m[1]+fmt(end*(1-Math.pow(1-k,3)))+m[3];requestAnimationFrame(f)};requestAnimationFrame(f)})};
+if('IntersectionObserver' in window){const sio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){statsSeen=true;countUp();sio.disconnect()}},{threshold:.35});sio.observe($('statsBand'))}
+
+/* ===== ظهور الأقسام تدريجياً ===== */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('body>section:not(#top):not(#feat)>.wrap').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');rio.observe(el)})}
+
+/* ===== recent gifts toast ===== */
+const pl=(n,f)=>n===1?f[0]:n===2?f[1]:n<=10?`${ar(n)} ${f[2]}`:`${ar(n)} ${f[3]}`;
+const agoAr=t=>{const m=Math.max(1,Math.round((Date.now()-new Date(t))/6e4));if(m<60)return 'قبل '+pl(m,['دقيقة','دقيقتين','دقائق','دقيقة']);const h=Math.round(m/60);if(h<24)return 'قبل '+pl(h,['ساعة','ساعتين','ساعات','ساعة']);return 'قبل '+pl(Math.round(h/24),['يوم','يومين','أيام','يوماً'])};
+const giftLine=g=>g.id==='kafala'?'كفل يتيماً':g.kind==='urgent'?`ساند حالة عاجلة: «${esc(g.c)}»`:g.kind==='waqf'?`ساهم في «${esc(g.c)}»`:g.kind==='deduct'?'انضم إلى الاستقطاع الشهري':`تبرّع لـ«${esc(g.c)}»`;
+let gL=[],gI=0,gN=0,gT=0,gStop=false;
+const gNext=ms=>{clearTimeout(gT);if(!gStop&&gN<6)gT=setTimeout(gShow,ms)};
+const gShow=()=>{const el=$('gToast');if(gStop||!gL.length)return;if(document.hidden||document.querySelector('dialog[open]'))return gNext(12000);
+ const g=gL[gI++%gL.length];gN++;$('gTxt').innerHTML=`<b>متبرع كريم</b> ${giftLine(g)}<small>${agoAr(g.at)} · جزاه الله خيراً</small>`;
+ el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+ setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},400)},7000);gNext(26000)};
+$('gtX').addEventListener('click',()=>{gStop=true;clearTimeout(gT);$('gToast').classList.remove('on');setTimeout(()=>$('gToast').hidden=true,400)});
+const giftStart=async()=>{if(!sb||C.gift_toast!=='on'||gL.length)return;try{const {data,error}=await sb.rpc('recent_gifts');if(error)throw error;gL=(data||[]).filter(g=>g&&g.at)}catch(_){return}if(gL.length)gNext(9000)};
+renderImpact();setVideo();
 const dlg=$('donate');
 document.addEventListener('click',e=>{const t=e.target.closest('[data-donate]');if(!t)return;e.preventDefault();const v=t.dataset.donate||'general';$('dProj').value=v;if(v==='deduct'){$('pmDeduct').checked=true;setPay()}const p=projects.find(x=>x.id===v);const am=+t.dataset.amt||(p&&p.price);if(am){$('dAmt').value=am;$('dAmt').dispatchEvent(new Event('input'))}$('donOk').style.display='none';$('rcptBox').innerHTML='';$('donForm').querySelector('[type=submit]').hidden=false;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
 $('dClose').addEventListener('click',()=>dlg.close());
@@ -1233,7 +1396,7 @@ $('donorForm').addEventListener('submit',e=>{e.preventDefault();doLogin('dn')});
 
 /* الأخبار والأنشطة */
 let news=[],showAllN=false;
-const nImg=p=>p?(/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p):'';
+const nImg=p=>p?(/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p.replace(/^(hero-1|prog-[a-z]+)\.jpg$/,'$1.webp')):'';
 const NIC=t=>{t=String(t||'');const k=/كسو/.test(t)?'shirt':/أضاح|اضاح|رمضان|عيد/.test(t)?'moon':/مدرس|دراس|تعليم/.test(t)?'book':/صيدل|دواء|علاج/.test(t)?'pill':/كفال/.test(t)?'hand':'heart';return I[k]||I.heart};
 const newsUrl=n=>'news.html?id='+encodeURIComponent(n.id);
 const frameHtml=(n,dup)=>`<a class="frame" href="${newsUrl(n)}"${dup?' aria-hidden="true" tabindex="-1"':''}><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true">${NIC(n.title)}</svg>${n.image_path?`<img src="${esc(nImg(n.image_path))}" alt="" loading="lazy" onerror="this.remove()">`:''}${n.link&&srcOf(n.link)?`<span class="tag">${srcOf(n.link)}</span>`:''}</span>
@@ -1377,7 +1540,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 /* الأرقام الحية في الواجهة (تُفعَّل من لوحة التحكم) */
 const loadLiveStats=async()=>{if(!sb||C.stats_live!=='on')return;const {data:d,error}=await sb.rpc('public_impact');if(error||!d)return;
  const st=[['child',`${ar(d.orphans)}`,'يتيماً مكفولاً الآن'],['home',`${ar(d.families)}`,'أسرة تتلقى كفالة شهرية'],['hand',(n=>n>=1e6?`${ar(+(n/1e6).toFixed(n>=1e7?0:1))}<small> مليون</small>`:ar(n))(+d.received||0),'جنيه سوداني جُمعت لصالح الأيتام'],['heart',`${ar(d.donors)}`,'متبرعاً وثقوا بنا']];
- $('statsBar').innerHTML=st.map(([i,v,l])=>`<div><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]||I.heart}</svg></span><div><strong>${v}</strong><span>${l}</span></div></div>`).join('');
+ $('statsBar').innerHTML=st.map(([i,v,l])=>`<div><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]||I.heart}</svg></span><div><strong>${v}</strong><span>${l}</span></div></div>`).join('');if(statsSeen)countUp();
  const n=document.querySelector('[data-c="stats_note"]');if(n)n.textContent='أرقام حقيقية تُحدَّث تلقائياً من سجلات المنظمة.'};
 /* ===== البيانات الحية من Supabase ===== */
 function sendLink(email,out){out.style.display='block';
@@ -1398,7 +1561,7 @@ const loadLive=async()=>{if(!sb)return;try{
  const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
  urgent=c.data.filter(x=>x.kind==='urgent').map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal||0,got:tot[x.id]||0}));
  projects=c.data.filter(x=>['project','waqf'].includes(x.kind)).map(x=>({id:x.id,chip:x.chip||'',t:x.title,d:x.description||'',unit:x.unit||'',price:+x.unit_price||0,goal:+x.goal||0,got:tot[x.id]||0}));
- renderUrgent();renderProjects();renderTargets(c.data);renderAbout();renderDnCamps();
+ renderUrgent();renderProjects();renderTargets(c.data);renderAbout();renderDnCamps();renderImpact();giftStart();
 }catch(err){console.warn('تعذر تحميل البيانات من قاعدة البيانات، تُعرض البيانات المدمجة.',err)}};
 
 
