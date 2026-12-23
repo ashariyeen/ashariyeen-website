@@ -355,7 +355,7 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 #programs{background:var(--gl)}
 #programs .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;align-content:start}
 .wimg{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 35%;border-radius:12px;display:block}
-#progGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
+#progGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
 #programs .card.pg{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:10px 10px 16px;border-radius:18px;box-shadow:0 6px 18px rgba(46,71,20,.08)}
 .pimg{flex:none;position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#5f8a2e,var(--gd))}
 .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.pimg::before{content:"";display:block;padding-top:75%}
@@ -853,8 +853,52 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 #fabTop.on{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:640px){.fab{width:46px;height:46px;inset-inline-end:12px}#fabWa{bottom:14px}#fabTop{bottom:68px}}
 @media print{.fab{display:none}}
+@media(max-width:640px){
+ .lists .card h3{display:flex;align-items:center;justify-content:flex-start;cursor:pointer;margin:0!important}
+ .lists .card h3::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--g);border-bottom:2.5px solid var(--g);transform:rotate(45deg);transition:transform .2s;margin-inline:auto 6px}
+ .lists .card.open h3::after{transform:rotate(-135deg)}
+ .lists .card:not(.open) ol{display:none}
+ .lists .card.open ol{margin-top:12px}
+ .lists{gap:10px!important}
+}
+/* ===== شريط الإجراءات السفلي على الجوال ===== */
+.mbar{display:none}
+@media(max-width:640px){
+ .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(30,45,15,.1);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .mbar a{display:grid;justify-items:center;gap:2px;color:var(--mute);text-decoration:none;font:700 11.5px Tajawal,sans-serif;padding:4px 0}
+ .mbar a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mbar a:active{color:var(--g)}
+ .mbar .mdon{color:#1d2614;margin-top:-22px}
+ .mbar .mdon svg{width:54px;height:54px;padding:15px;border-radius:50%;background:var(--gold);fill:#1d2614;stroke:none;border:4px solid #fff;box-shadow:0 6px 16px rgba(226,162,39,.55);animation:hglow 1.8s ease-in-out infinite}
+ .mbar #mbWa svg{color:#1faa55}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .fab{display:none!important}
+ .hacts .hdon{display:none}
+}
+@media(prefers-reduced-motion:reduce){.mbar .mdon svg{animation:none}}
+@media print{.mbar{display:none}}
+
+@media(max-width:640px){
+ #season .wrap{gap:6px 10px;padding-block:8px;font-size:14px}
+ #season b{font-size:15.5px}
+ #season #seasonText{display:none}
+ #season .cd span{padding:1px 7px;font-size:14px}
+ #season button{min-height:34px;padding:0 12px;font-size:14px}
+ .slogan{text-align:center!important;text-align-last:center!important;font-size:26px}
+ #statsBand{padding:26px 0 14px}
+ .hmedia{height:260px}
+ .feat{padding-block:10px 12px}
+}
+
 dialog h3:has(.dlgbk){justify-content:flex-start!important;gap:8px}dialog h3:has(.dlgbk) .x{margin-inline-start:auto}dialog h3 .dlgbk{margin:0}
 </style>
+<div class="mbar" id="mbar" role="navigation" aria-label="إجراءات سريعة">
+ <a href="#give"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v12H3zM3 9l2-5h14l2 5M12 9v12"/></svg><span>المشاريع</span></a>
+ <a href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg><span>برامجنا</span></a>
+ <a class="mdon" href="#donate" data-donate=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span>تبرّع الآن</span></a>
+ <a href="#portal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>حسابي</span></a>
+ <a id="mbWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.6.8"/></svg><span>واتساب</span></a>
+</div>
 <a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب" title="تواصل معنا على واتساب" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 1.6.8"/></svg></a>
 <button class="fab" id="fabTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -949,6 +993,7 @@ const renderAbout=()=>{
  $('needGrid').innerHTML=(C.needs||[]).map(x=>`<button class="need" type="button" data-donate="${esc(x.p||'general')}"><span class="ico"><svg viewBox="0 0 24 24">${I[x.i]||I.hand}</svg></span><b>${esc(x.t)}</b><span>${esc(x.d)}</span><em>${unitOf(x.p)} ←</em></button>`).join('');
  $('goalList').innerHTML=(C.goals||[]).map(x=>`<li>${esc(x.t)}</li>`).join('');
  $('meansList').innerHTML=(C.means||[]).map(x=>`<li>${esc(x.t)}</li>`).join('');
+ document.querySelectorAll('.lists .card h3').forEach(h=>{h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',h.parentElement.classList.contains('open'));h.onclick=h.onkeydown=e=>{if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;e.preventDefault();const o=h.parentElement.classList.toggle('open');h.setAttribute('aria-expanded',o)}});
  $('journey').innerHTML=(C.journey||[]).map(x=>`<div class="step"><span class="ji"><svg viewBox="0 0 24 24" aria-hidden="true">${I[x.i]||I.flag}</svg></span><b>${esc(x.y)}</b><span>${esc(x.t)}</span></div>`).join('');
  $('partnerGrid').innerHTML=(C.partners||[]).map(x=>`<div class="card pcard"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I[x.i]||I.handshake}</svg></span><div><h3>${x.u&&/^https?:/.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}</h3><p>${esc(x.d)}</p></div></div>`).join('');
  $('branchList').innerHTML=(C.branches||[]).map((x,i)=>`<span>${esc(x.t)}${i===0?' <small>(المقر)</small>':''}</span>`).join('')};
@@ -1321,7 +1366,7 @@ addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');
 /* زر الرجوع لأعلى الصفحة وزر واتساب */
 $('fabTop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 addEventListener('scroll',()=>$('fabTop').classList.toggle('on',scrollY>700),{passive:true});
-const setWa=()=>{const d=String(C.contact_phone||'').replace(/\D/g,'').replace(/^0/,'249');$('fabWa').hidden=!d;if(d)$('fabWa').href=`https://wa.me/${d}?text=${encodeURIComponent('السلام عليكم، أتواصل معكم من موقع منظمة الأشعريين.')}`};
+const setWa=()=>{const d=String(C.contact_phone||'').replace(/\D/g,'').replace(/^0/,'249');$('fabWa').hidden=!d;if(d)$('fabWa').href=`https://wa.me/${d}?text=${encodeURIComponent('السلام عليكم، أتواصل معكم من موقع منظمة الأشعريين.')}`;$('mbWa').hidden=!d;if(d)$('mbWa').href=$('fabWa').href};
 setWa();
 /* أزرار النسخ */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy,t=b.textContent;
