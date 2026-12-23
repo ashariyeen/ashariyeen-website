@@ -27,6 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Poppins:wght@600;700&family=Inter:wght@400;500;700;800&display=swap">
 <style>
+:root{--zx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='1'%3E%3Cpolygon points='51.0,36.0 36.0,51.0 21.0,36.0 36.0,21.0'/%3E%3Cpolygon points='46.6,46.6 25.4,46.6 25.4,25.4 46.6,25.4'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Cpolygon points='15.0,0.0 0.0,15.0 -15.0,0.0 -0.0,-15.0'/%3E%3Cpolygon points='10.6,10.6 -10.6,10.6 -10.6,-10.6 10.6,-10.6'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Cpolygon points='87.0,0.0 72.0,15.0 57.0,0.0 72.0,-15.0'/%3E%3Cpolygon points='82.6,10.6 61.4,10.6 61.4,-10.6 82.6,-10.6'/%3E%3Ccircle cx='72' cy='0' r='5'/%3E%3Cpolygon points='15.0,72.0 0.0,87.0 -15.0,72.0 -0.0,57.0'/%3E%3Cpolygon points='10.6,82.6 -10.6,82.6 -10.6,61.4 10.6,61.4'/%3E%3Ccircle cx='0' cy='72' r='5'/%3E%3Cpolygon points='87.0,72.0 72.0,87.0 57.0,72.0 72.0,57.0'/%3E%3Cpolygon points='82.6,82.6 61.4,82.6 61.4,61.4 82.6,61.4'/%3E%3Ccircle cx='72' cy='72' r='5'/%3E%3Cpath d='M15 0H57M15 72H57M0 15V57M72 15V57'/%3E%3Cpath d='M10.6 10.6 25.4 25.4M61.4 10.6 46.6 25.4M10.6 61.4 25.4 46.6M61.4 61.4 46.6 46.6'/%3E%3C/g%3E%3C/svg%3E")}
+
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#12180d);--card:light-dark(#ffffff,#1b2414);--ink:light-dark(#1d2614,#eef2e6);--mute:light-dark(#5b6450,#a9b39c);--line:light-dark(#e3e6da,#2c3822);--g:#557a2a;--gd:light-dark(#2e4714,#0c1407);--gl:light-dark(#eaf1df,#223015);--gold:#e2a227;--red:#c2412d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -136,7 +138,7 @@ nav .mOnly{display:none}
 
 <style>
 #top{background:var(--gd);color:#f3f6ec;padding:0;position:relative;overflow:hidden;isolation:isolate}
-#top::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 120% at 100% 0%,#3e6020 0%,transparent 55%),linear-gradient(90deg,transparent 40%,rgba(0,0,0,.18))}
+#top::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--zx) 0 0/88px,radial-gradient(90% 120% at 100% 0%,#3e6020 0%,transparent 55%),linear-gradient(90deg,transparent 40%,rgba(0,0,0,.18))}
 .hmedia{position:absolute;inset-block:0;inset-inline-end:0;width:54%;z-index:-1;-webkit-mask-image:linear-gradient(to right,#000 60%,transparent 100%);mask-image:linear-gradient(to right,#000 60%,transparent 100%)}
 html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 60%,transparent 100%);mask-image:linear-gradient(to left,#000 60%,transparent 100%)}
 .hmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
@@ -184,7 +186,7 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 60%,transp
 @media(max-width:520px){.feat{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:12px}.feat>div{border:0!important;justify-content:flex-start;padding:4px 6px}.feat>div:last-child{grid-column:1/-1;justify-content:center}.feat .fi{width:46px;height:46px}.feat .fi svg{width:25px;height:25px}.feat b{font-size:13.5px;max-width:none}}
 /* شريط الأرقام */
 #statsBand{background:var(--gd);color:#f3f6ec;padding:34px 0 18px;position:relative;overflow:hidden}
-#statsBand::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 0% 100%,#3e6020,transparent 60%);pointer-events:none}
+#statsBand::before{content:"";position:absolute;inset:0;background:var(--zx) 0 0/88px,radial-gradient(70% 120% at 0% 100%,#3e6020,transparent 60%);pointer-events:none}
 #statsBand .wrap{position:relative}
 .sband{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1.3fr);align-items:center;gap:20px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -202,7 +204,7 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 60%,transp
 @media(max-width:1000px){.sband{grid-template-columns:1fr}.slogan{order:-1}.slogan::after{inset-inline:35% 35%}}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.stats>div:nth-child(odd){border:0}}
 /* الشريط العلوي */
-.topbar{background:#1f3a0e;color:#e6edd8;font-size:14px}
+.topbar{background:var(--zx) 0 0/66px,#1f3a0e;color:#e6edd8;font-size:14px}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:38px;flex-wrap:wrap}
 .topbar .tl{display:inline-flex;align-items:center;gap:8px;font-weight:700}.topbar .tl svg{width:17px;height:17px;fill:var(--gold)}
 .topbar ul{display:flex;gap:6px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
@@ -676,7 +678,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </div></section>
 
 <style>
-#join{background:var(--g);color:#fff;padding:22px 0}
+#join{background:var(--zx) 0 0/88px,var(--g);color:#fff;padding:22px 0}
 #join .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
 #join .jt{flex:1 1 560px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;align-items:center}
 #join .jt .ji{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:var(--gold)}
@@ -692,7 +694,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 
 <style>
 .blank{display:inline-block;min-width:9em;border-bottom:1.5px dashed var(--mute);color:var(--mute)}
-footer{background:var(--gd);color:#cfdabd;font-size:15px}
+footer{background:var(--zx) 0 0/88px,var(--gd);color:#cfdabd;font-size:15px}
 footer a{color:#eef2e6;text-decoration:none}footer a:hover{text-decoration:underline}
 .fmain{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand side" "contact contact";gap:14px 28px;align-items:center;padding-block:20px 14px}.fbrand{grid-area:brand}.fcontact{grid-area:contact}.fside{grid-area:side}
 footer .wrap{padding-inline-end:84px}
