@@ -424,6 +424,7 @@ V.aid=async()=>{
 
 
 /* الأخبار والأنشطة */
+const ownImg=p=>!!p&&!/^https?:/.test(p)&&p.includes('/');
 const nImg=p=>p?(/^https?:/.test(p)?p:p.includes('/')?`${SB_URL}/storage/v1/object/public/news-images/${encodeURI(p)}`:p):'';
 const shrink=f=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res(b):rej(new Error('تعذر تجهيز الصورة')),'image/jpeg',.82)};
@@ -445,7 +446,7 @@ V.news=async()=>{
    ok(await sb.storage.from('news-images').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'}));o.image_path=path}
   else if(rm)o.image_path=null;
   if(x)ok(await sb.from('news').update(o).eq('id',x.id));else ok(await sb.from('news').insert(o));
-  if(old&&(f||rm))await sb.storage.from('news-images').remove([old]);
+  if(old&&(f||rm)&&ownImg(old))await sb.storage.from('news-images').remove([old]);
   toast(x?'حُفظ الخبر':'أُضيف الخبر')},
   `<div class="wide" style="margin-top:10px">${x?.image_path?`<img src="${nImg(x.image_path)}" alt="" style="max-width:220px;border-radius:10px;display:block;margin-bottom:6px"><label class="chk"><input type="checkbox" id="nRm"> حذف الصورة الحالية</label>`:''}
   <label for="nFile">${x?.image_path?'استبدال الصورة':'صورة الخبر (اختيارية)'}</label><input id="nFile" type="file" accept="image/*"></div>`);
@@ -454,13 +455,13 @@ V.news=async()=>{
  $('nPick').onchange=async()=>{const f=$('nPick').files[0],x=rows.find(r=>r.id===pickFor);$('nPick').value='';if(!f||!x)return;
   try{toast('جارٍ رفع الصورة…');const blob=await shrink(f),path=`${new Date().toISOString().slice(0,7)}/${crypto.randomUUID()}.jpg`;
    ok(await sb.storage.from('news-images').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'}));
-   ok(await sb.from('news').update({image_path:path}).eq('id',x.id));if(x.image_path)await sb.storage.from('news-images').remove([x.image_path]);
+   ok(await sb.from('news').update({image_path:path}).eq('id',x.id));if(ownImg(x.image_path))await sb.storage.from('news-images').remove([x.image_path]);
    toast('تم تبديل الصورة');V.news()}catch(err){fail(err,'تبديل الصورة')}};
  $('main').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ni){pickFor=b.dataset.ni;$('nPick').click();return}
   if(b.dataset.nh){const x=rows.find(r=>r.id===b.dataset.nh);try{ok(await sb.from('news').update({published:!x.published}).eq('id',x.id));toast(x.published?'أُخفي الخبر من الموقع':'ظهر الخبر في الموقع');V.news()}catch(err){fail(err,'التحديث')}return}
   try{if(b.dataset.ne){if(await edit(rows.find(r=>r.id===b.dataset.ne)))V.news()}
-  else if(b.dataset.nd){const x=rows.find(r=>r.id===b.dataset.nd);if(await confirmDel(`الخبر «${x.title}»`)){ok(await sb.from('news').delete().eq('id',x.id));if(x.image_path)await sb.storage.from('news-images').remove([x.image_path]);toast('حُذف الخبر');V.news()}}}
+  else if(b.dataset.nd){const x=rows.find(r=>r.id===b.dataset.nd);if(await confirmDel(`الخبر «${x.title}»`)){ok(await sb.from('news').delete().eq('id',x.id));if(ownImg(x.image_path))await sb.storage.from('news-images').remove([x.image_path]);toast('حُذف الخبر');V.news()}}}
   catch(err){fail(err,'الحفظ')}};
 };
 
