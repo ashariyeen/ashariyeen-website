@@ -145,8 +145,9 @@ nav .mOnly{display:none}
 #top{background:var(--gd);color:#f3f6ec;padding:0;position:relative;overflow:hidden;isolation:isolate}
 #top{z-index:1;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 69px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1220 6 1000 22 760 48C520 74 240 72 0 42Z'/%3E%3C/svg%3E") bottom/100% 70px no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - 69px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1220 6 1000 22 760 48C520 74 240 72 0 42Z'/%3E%3C/svg%3E") bottom/100% 70px no-repeat}
 #top::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--zx) 0 0/88px,radial-gradient(90% 120% at 100% 0%,#3e6020 0%,transparent 55%),linear-gradient(90deg,transparent 40%,rgba(0,0,0,.18))}
-.hmedia{position:absolute;inset-block:0;inset-inline-end:0;width:auto;height:100%;aspect-ratio:1280/846;max-width:58%;z-index:-1;-webkit-mask-image:linear-gradient(to right,#000 84%,transparent 100%);mask-image:linear-gradient(to right,#000 84%,transparent 100%)}
-html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 84%,transparent 100%);mask-image:linear-gradient(to left,#000 84%,transparent 100%)}
+.hmedia{position:absolute;inset-block:auto 0;inset-inline-end:0;height:calc(100% - 50px);width:auto;max-width:52%;aspect-ratio:1280/846;z-index:-1;-webkit-mask-image:linear-gradient(to right,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%);mask-composite:intersect}
+html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to left,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%)}
+.hmedia img{filter:brightness(.86) saturate(.88)}
 .hmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity 1s ease}
 .hmedia img.on{opacity:1}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(560px,72vh);padding-block:56px 92px}
@@ -172,12 +173,13 @@ html[dir=ltr] .hmedia{-webkit-mask-image:linear-gradient(to left,#000 84%,transp
 .harr.prev{inset-inline-start:14px}.harr.next{inset-inline-end:14px}
 .harr[hidden]{display:none}
 @media(max-width:900px){
- .hmedia,html[dir=ltr] .hmedia{position:relative;inset:auto;width:100%;height:300px;max-width:none;aspect-ratio:auto;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 34%);mask-image:linear-gradient(to top,transparent 0,#000 34%)}
+ .hmedia,html[dir=ltr] .hmedia{position:relative;inset:auto;width:100%;height:calc(66vw + 34px);max-height:330px;max-width:none;aspect-ratio:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 28px,#000 80px,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent 28px,#000 80px,#000 66%,transparent 100%)}
+ .hmedia img{object-fit:contain;object-position:center bottom}
  .hero{grid-template-columns:1fr;min-height:0;padding-block:0 84px;margin-top:-40px}
  .htext{max-width:none;text-align:center}.htext p{text-align:center!important;text-align-last:center!important}.heroTxt{margin-inline:auto}#top .acts{justify-content:center}
  .hnav{bottom:auto;top:262px}.harr{top:150px}
 }
-@media(max-width:520px){.hmedia{height:240px}.hnav{top:206px}.harr{display:none}.btn.pill{width:100%;justify-content:center}#top .btn.ghost{display:none}}
+@media(max-width:520px){.hmedia{height:calc(66vw + 34px)}.hnav{top:206px}.harr{display:none}.btn.pill{width:100%;justify-content:center}#top .btn.ghost{display:none}}
 /* مزايا تحت الواجهة */
 #feat{background:var(--zxg) 0 0/88px,var(--bg);padding:70px 0 0;margin-top:-70px;position:relative;z-index:0}
 .feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-block:14px 16px}
@@ -890,7 +892,7 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
  #season button{min-height:34px;padding:0 12px;font-size:14px}
  .slogan{text-align:center!important;text-align-last:center!important;font-size:26px}
  #statsBand{padding:26px 0 14px}
- .hmedia{height:260px}
+ .hmedia{height:calc(66vw + 34px)}
  .feat{padding-block:10px 12px}
 }
 
