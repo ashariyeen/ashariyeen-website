@@ -1024,7 +1024,7 @@ const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_bla
 let showAllU=false,showAllP=false;
 const lim=all=>all?99:3;
 const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'Show less':`Show more (${ar(n-3)}) ${lbl}`};
-const renderUrgent=()=>{$('cntU').textContent=ar(urgent.length);moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'cases');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">Urgent${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p><div class="bar" role="img" aria-label="${p}% complete"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>of ${sdg(c.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></span></div><div class="cact"><button class="btn" data-donate="${esc(c.id)}">Support treatment</button>${detA(c.id)}${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">There are no open urgent cases right now, praise be to God.</p>'};
+const renderUrgent=()=>{$('cntU').textContent=ar(urgent.length);moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'cases');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">Urgent${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p>${c.goal?`<div class="bar" role="img" aria-label="${p}% complete"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>of ${sdg(c.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></span></div>`:(c.got?`<div class="amt">${sdg(c.got)} <span>raised so far</span></div>`:'')}<div class="cact"><button class="btn" data-donate="${esc(c.id)}">Support treatment</button>${detA(c.id)}${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">There are no open urgent cases right now, praise be to God.</p>'};
 renderUrgent();
 
 /* Open projects */
@@ -1036,7 +1036,7 @@ let projects=[
  {id:'kafala',chip:'Ongoing',t:'Sponsor an orphan',d:'Monthly sponsorship for a child on the waiting list.',unit:'One month’s sponsorship',price:30000,goal:21600000,got:12000000},
  {id:'waqf',chip:'Ongoing charity',t:'Endowment development',d:'Developing the organization’s endowment into a permanent income for sponsorships.',unit:'Share',price:100000,goal:150000000,got:27000000}
 ];
-const renderProjects=()=>{$('cntP').textContent=ar(projects.length);moreBtn('projMore',projects.length,showAllP,'projects');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>of ${sdg(p.goal)} · <bdi dir="ltr">${ar(r)}%</bdi></span></div><div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">Give now</button>${detA(p.id)}${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
+const renderProjects=()=>{$('cntP').textContent=ar(projects.length);moreBtn('projMore',projects.length,showAllP,'projects');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}${p.goal?`<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>of ${sdg(p.goal)} · <bdi dir="ltr">${ar(r)}%</bdi></span></div>`:(p.got?`<div class="amt">${sdg(p.got)} <span>raised so far</span></div>`:'')}<div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">Give now</button>${detA(p.id)}${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
 renderProjects();
 /* تبويبا «Donate here» */
 const giveTab=k=>{const u=k==='u'&&!$('tabUrgent').hidden;$('tabUrgent').setAttribute('aria-selected',u);$('tabProj').setAttribute('aria-selected',!u);$('urgent').hidden=!u;$('projects').hidden=u};
@@ -1401,8 +1401,8 @@ const loadLive=async()=>{if(!sb)return;try{
  if(c.error||t.error)throw c.error||t.error;if(!c.data.length)return;c.data.forEach(enCamp);
  campIds=new Set(c.data.map(x=>x.id));renderPrograms();renderSeason();
  const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
- urgent=c.data.filter(x=>x.kind==='urgent'&&+x.goal).map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal,got:tot[x.id]||0}));
- projects=c.data.filter(x=>['project','waqf'].includes(x.kind)&&+x.goal).map(x=>({id:x.id,chip:x.chip||'',t:x.title,d:x.description||'',unit:x.unit||'',price:+x.unit_price||0,goal:+x.goal,got:tot[x.id]||0}));
+ urgent=c.data.filter(x=>x.kind==='urgent').map(x=>({id:x.id,code:x.code||'',t:x.title,d:x.description||'',goal:+x.goal||0,got:tot[x.id]||0}));
+ projects=c.data.filter(x=>['project','waqf'].includes(x.kind)).map(x=>({id:x.id,chip:x.chip||'',t:x.title,d:x.description||'',unit:x.unit||'',price:+x.unit_price||0,goal:+x.goal||0,got:tot[x.id]||0}));
  renderUrgent();renderProjects();renderTargets(c.data);renderAbout();renderDnCamps();
 }catch(err){console.warn('Could not load data from the database; showing built-in data.',err)}};
 

@@ -152,7 +152,7 @@ const ar=n=>Number(n||0).toLocaleString('en-US');
 const sdg=n=>ar(n)+' ج.س';
 const fmtD=s=>{if(!s)return '';const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T00:00':s);return isNaN(d)?'':d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-let tt;const toast=(t,bad)=>{const el=$('toast');el.textContent=t;el.className='toast'+(bad?' bad':'');el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3800)};
+let tt;const toast=(t,bad)=>{const el=$('toast');{const d=[...document.querySelectorAll('dialog[open]')].pop();const host=d||document.body;if(el.parentElement!==host)host.appendChild(el)}el.textContent=t;el.className='toast'+(bad?' bad':'');el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3800)};
 const fail=(err,what)=>{console.warn(err);toast(`تعذر ${what}: ${err?.message||'خطأ غير معروف'}`,true)};
 const opts=(o,sel,blank)=>(blank?`<option value="">${esc(blank)}</option>`:'')+Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k===String(sel??'')?' selected':''}>${esc(v)}</option>`).join('');
 
@@ -199,7 +199,7 @@ const form=(title,fields,vals,onSave,extraHtml='',onClick=null,btns=null)=>new P
  const d=$('dlg');
  $('dlgForm').onsubmit=async e=>{e.preventDefault();const o={};
   fields.forEach((f,i)=>{const el=$('f'+i);if(f.ro)return;let x=f.type==='checkbox'?el.checked:el.value.trim();
-   if(f.type==='number')x=x===''?null:Number(x);else if(x===''&&f.type!=='checkbox')x=null;o[f.k]=x});
+   if(f.type==='number')x=x===''?(f.def!==undefined?f.def:null):Number(x);else if(x===''&&f.type!=='checkbox')x=null;o[f.k]=x});
   const b=e.submitter;b.disabled=true;
   try{const r=await onSave(o);if(r!==false){d.close();res(o)}}catch(err){fail(err,'الحفظ')}finally{b.disabled=false}};
  $('dlgForm').onclick=e=>{if(e.target.closest('[data-x]')){d.close();res(null)}else if(onClick)onClick(e,()=>{d.close();res(null)})};
@@ -314,7 +314,7 @@ V.campaigns=async()=>{await loadCamps();
  const [t]=await Promise.all([sb.rpc('campaign_totals')]);const tot=Object.fromEntries((t.data||[]).map(r=>[r.campaign_id,+r.raised]));
  const F=isNew=>[{k:'kind',l:'النوع',type:'select',opts:KIND,req:1},{k:'id',l:'المعرّف (حروف إنجليزية وأرقام)',req:1,ro:!isNew,ltr:1,help:isNew?'مثال: c040 لحالة عاجلة، أو winter لمشروع جديد. لا يمكن تغييره لاحقاً.':'لا يمكن تغيير المعرّف.'},
   {k:'title',l:'العنوان',req:1,wide:1},{k:'description',l:'الوصف',type:'textarea'},{k:'code',l:'رقم الحالة للعرض',help:'للحالات العاجلة فقط، مثل: حالة 040. لا تكتب أسماء.'},{k:'chip',l:'الشارة',help:'مثل: موسم قريب، دائم'},
-  {k:'unit',l:'اسم الوحدة',help:'مثل: السلة، كفالة شهر'},{k:'unit_price',l:'سعر الوحدة (ج.س)',type:'number'},{k:'goal',l:'المبلغ المستهدف (ج.س)',type:'number',help:'بدون هدف لا تظهر بطاقة المشروع، لكنها تبقى وجهة في نافذة التبرع.'},{k:'raised_offline',l:'ما جُمع خارج الموقع (ج.س)',type:'number',def:0},
+  {k:'unit',l:'اسم الوحدة',help:'مثل: السلة، كفالة شهر'},{k:'unit_price',l:'سعر الوحدة (ج.س)',type:'number',help:'اختياري'},{k:'goal',l:'المبلغ المستهدف (ج.س)',type:'number',help:'اختياري: تستطيع الحفظ بدون أرقام وإضافتها لاحقاً. بدون هدف تظهر البطاقة دون شريط التقدم.'},{k:'raised_offline',l:'ما جُمع خارج الموقع (ج.س)',type:'number',def:0},
   {k:'sort',l:'الترتيب',type:'number',def:0},{k:'active',l:'ظاهر في الموقع',type:'checkbox',def:true},
   {k:'title_en',l:'العنوان بالإنجليزية (يظهر في النسخة الإنجليزية)',ltr:1,wide:1},{k:'description_en',l:'الوصف بالإنجليزية',type:'textarea',ltr:1},{k:'chip_en',l:'الشارة بالإنجليزية',ltr:1,help:'مثل: Ongoing'},{k:'unit_en',l:'اسم الوحدة بالإنجليزية',ltr:1,help:'مثل: Basket'}];
  M(`<div class="phead"><h2>الحالات العاجلة والمشاريع</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="urgTog" type="button">…</button><button class="btn gold" id="cAdd">+ إضافة حالة أو مشروع</button></div></div>
