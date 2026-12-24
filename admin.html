@@ -770,6 +770,7 @@ V.messages=async()=>{
 /* المستخدمون */
 V.users=async()=>{
  const rows=ok(await sb.rpc('admin_users'));const staff=rows.filter(x=>STAFF[x.role]);
+ const inv=await sb.from('staff_invites').select('*').order('created_at',{ascending:false}).then(r=>r.error?[]:r.data||[]);
  const self=x=>x.id===me?.id;
  const row=x=>`<tr><td dir="ltr" style="text-align:end"><b>${esc(x.email||x.phone||'—')}</b>${self(x)?'<span class="sub" dir="rtl">حسابك</span>':''}</td><td>${fmtD(x.created_at)}</td><td>${fmtD(x.last_sign_in_at)||'—'}</td>
  <td><select data-role="${x.id}" aria-label="الدور"${self(x)?' disabled title="لا يمكنك تغيير دورك بنفسك"':''}>${opts(ROLE,x.role)}</select></td>
@@ -778,15 +779,24 @@ V.users=async()=>{
  <div class="card" style="margin-bottom:14px"><h3>مستويات الإدارة</h3><div class="scroll"><table class="stack perm"><thead><tr><th>الصلاحية</th><th>مدير الموقع</th><th>المدير التنفيذي</th><th>مسؤول المالية</th><th>مشرف المحتوى والإعلام</th><th>موظف الطلبات والمتابعة</th></tr></thead><tbody>
  ${[['الإعدادات الأساسية (الحساب البنكي، الهاتف، المنصات، الدخول بالهاتف)', '✓', '—', '—', '—', '—'], ['إضافة الموظفين وتحديد أدوارهم، وسجل النشاط', '✓', '—', '—', '—', '—'], ['الحذف النهائي (التبرعات والطلبات والرسائل والملفات)', '✓', '—', '—', '—', '—'], ['نصوص الموقع والأخبار والحالات والمشاريع والشركاء والنسخة الإنجليزية', '✓', '✓', '—', '✓', '—'], ['مراجعة التبرعات وإشعارات الدفع وتأكيدها وتسجيل الصرف', '✓', '✓', '✓', '—', 'اطلاع'], ['الاطلاع على الحالات والمشاريع ومبالغها', '✓', '✓', '✓', '✓', '—'], ['طلبات التسجيل والعلاج: الاطلاع', '✓', '✓', '—', '✓', '✓'], ['تحديث الطلبات وفرزها، وملفات الأسر ومواعيدها، وقائمة «اكفل يتيماً»', '✓', '✓', '—', '—', '✓'], ['الرسائل والرد عليها', '✓', '✓', '—', '✓', '✓'], ['الرسائل الجماعية بالبريد والواتساب والتذكير الشهري', '✓', '✓', '—', '—', '✓'], ['الأعضاء والاجتماعات والتعاميم', '✓', '✓', '—', '—', '—']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td style="text-align:center;font-weight:800;color:${c==='✓'?'var(--g)':c==='—'?'var(--mute)':'var(--gold)'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <p class="note" style="margin:8px 0 0">الصلاحيات مطبّقة في قاعدة البيانات نفسها: حتى لو حاول أحد تجاوز الواجهة، ترفض قاعدة البيانات أي عملية خارج صلاحيات دوره.</p></div>
+ ${inv.length?`<div class="card scroll" style="margin-bottom:14px"><h3>دعوات بانتظار أول دخول (${ar(inv.length)})</h3><table class="stack"><thead><tr><th>البريد</th><th>الدور</th><th>أُرسلت</th><th></th></tr></thead><tbody>${inv.map(x=>`<tr><td dir="ltr" style="text-align:end">${esc(x.email)}</td><td>${esc(STAFF[x.role]||x.role)}</td><td>${fmtD(x.created_at)}</td><td><div class="nacts"><button class="btn ghost sm" type="button" data-ires="${esc(x.email)}">إعادة إرسال الكود</button><button class="btn red sm" type="button" data-idel="${esc(x.email)}">إلغاء الدعوة</button></div></td></tr>`).join('')}</tbody></table></div>`:''}
  <div class="card scroll" style="margin-bottom:14px"><h3>فريق العمل (${ar(staff.length)})</h3>${staff.length?`<table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th><th></th></tr></thead><tbody>${staff.map(row).join('')}</tbody></table>`:'<div class="empty">لا يوجد موظفون بعد.</div>'}</div>
  <details class="card fold"><summary>جميع المستخدمين (${ar(rows.length)})</summary><div class="scroll"><table class="stack"><thead><tr><th>البريد</th><th>أُنشئ</th><th>آخر دخول</th><th>الدور</th><th></th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div></details>
- <p class="note">لإضافة موظف: اطلب منه الدخول إلى الموقع ببريده مرة واحدة (من حساب المتبرع)، ثم اضغط «إضافة موظف» واكتب بريده واختر دوره. يدخل بعدها إلى لوحة التحكم ويرى الأقسام المسموحة لدوره فقط.</p>`);
+ <p class="note">لإضافة موظف: اضغط «إضافة موظف»، واكتب بريده واختر دوره. يصله كود دخول على بريده، فيفتح صفحة لوحة التحكم ويدخل بالكود، ويرى الأقسام المسموحة لدوره فقط. إن لم يصله الكود، اضغط «إعادة إرسال الكود» من قائمة الدعوات.</p>`);
  const setRole=async(id,role)=>{ok(await sb.rpc('admin_set_role',{p_user:id,p_role:role}))};
- $('uAdd').onclick=async()=>{if(await form('إضافة موظف',[{k:'email',l:'بريد الموظف أو رقم هاتفه',req:1,ltr:1,wide:1,help:'يجب أن يكون قد دخل الموقع مرة واحدة على الأقل.'},{k:'role',l:'الدور',type:'select',opts:STAFF,req:1,def:'officer'}],{},async o=>{
-   const id=ok(await sb.rpc('admin_find_user',{p_email:o.email}));if(!id){toast('لم نجد مستخدماً بهذا البريد. اطلب منه الدخول إلى الموقع مرة واحدة أولاً.',true);return false}
-   await setRole(id,o.role);toast('أُضيف بدور: '+STAFF[o.role])}))V.users()};
+ const sendCode=async em=>{const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+  if(error)throw new Error(error.status===429?'طلبات كثيرة على البريد. انتظر دقيقة ثم اضغط «إعادة إرسال الكود».':error.message)};
+ $('uAdd').onclick=async()=>{if(await form('إضافة موظف',[{k:'email',l:'بريد الموظف',req:1,ltr:1,wide:1,type:'email',help:'يصله كود دخول على هذا البريد، ويدخل به إلى لوحة التحكم بدوره مباشرة.'},{k:'role',l:'الدور',type:'select',opts:STAFF,req:1,def:'officer'}],{},async o=>{
+   const em=o.email.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){toast('البريد غير صحيح.',true);return false}
+   const r=ok(await sb.rpc('admin_invite_staff',{p_email:em,p_role:o.role}));
+   if(r==='set'){toast('له حساب مسبقاً، وصار دوره: '+STAFF[o.role]+'. يدخل من صفحة لوحة التحكم.');return}
+   try{await sendCode(em);toast(`أُرسل كود الدخول إلى ${em}. يدخل به إلى لوحة التحكم بدور: ${STAFF[o.role]}.`)}
+   catch(err){toast('حُفظت الدعوة، لكن تعذر إرسال الكود الآن: '+err.message,true)}}))V.users()};
  $('main').onchange=async e=>{const s=e.target.closest('[data-role]');if(!s)return;try{await setRole(s.dataset.role,s.value);toast('حُدّث الدور: '+ROLE[s.value])}catch(err){fail(err,'التحديث')}};
- $('main').onclick=async e=>{const b=e.target.closest('[data-udel]');if(!b)return;
+ $('main').onclick=async e=>{
+  const rs=e.target.closest('[data-ires]');if(rs){rs.disabled=true;try{await sendCode(rs.dataset.ires);toast('أُعيد إرسال كود الدخول.')}catch(err){toast(err.message,true)}rs.disabled=false;V.users();return}
+  const dl=e.target.closest('[data-idel]');if(dl){try{ok(await sb.from('staff_invites').delete().eq('email',dl.dataset.idel));toast('أُلغيت الدعوة')}catch(err){fail(err,'الإلغاء')}V.users();return}
+  const b=e.target.closest('[data-udel]');if(!b)return;
   const okDel=await form('حذف حساب',[],{},()=>true,`<p>سيُحذف حساب <b dir="ltr">${esc(b.dataset.mail)}</b> نهائياً، ولن يستطيع الدخول به.</p><p class="note">تبقى تبرعاته وملف أسرته (إن وُجد) محفوظة في النظام، ويُفك ارتباطها بهذا الحساب فقط. إن دخل بالبريد نفسه لاحقاً يُنشأ له حساب جديد بدور «متبرع».</p>`,null,['نعم، احذف الحساب','إلغاء',1]);
   if(!okDel)return;try{ok(await sb.rpc('admin_delete_user',{p_user:b.dataset.udel}));toast('حُذف الحساب');V.users()}catch(err){fail(err,'الحذف')}};
 };
@@ -820,7 +830,9 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();const el=$('lgOk'),b=$('lgG
  if(!sb){el.textContent='تعذر الاتصال بقاعدة البيانات.';return}
  const em=$('lgEmail').value.trim().toLowerCase();b.disabled=true;
  try{if($('lgCodeRow').hidden){el.textContent='جارٍ الإرسال…';
-   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+   let {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});
+   if(error&&/not found|signups not allowed|Signups/i.test(error.message||'')){const inv=await sb.rpc('invite_pending',{p_email:em});
+    if(inv.data===true)({error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}}))}
    if(error){el.textContent=error.status===429?'طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.':/not found|signups not allowed|Signups/i.test(error.message||'')?'هذا البريد غير مسجّل. اطلب من مدير الموقع إضافتك أولاً.':'تعذر الإرسال: '+error.message;return}
    $('lgCodeRow').hidden=false;$('lgCode').value='';$('lgCode').required=true;$('lgCode').focus();b.textContent='تأكيد الدخول';
    el.textContent=`أرسلنا رمز دخول إلى ${em}. اكتبه في الخانة أعلاه.`}
