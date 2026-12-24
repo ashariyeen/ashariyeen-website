@@ -106,6 +106,7 @@ nav .mOnly{display:none}
   <div class="dd" id="dd">
    <button class="ddBtn" id="ddBtn" aria-expanded="false" aria-controls="ddMenu">Give with us<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
    <div class="ddMenu" id="ddMenu">
+    <a href="transparency.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Transparency report</b><small>Where your donations go, in numbers (Arabic page)</small></a>
     <a href="kafala.html"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21v-6H6l2-6h8l2 6h-2v6M12 13v8"/></svg></span><b>Sponsor an orphan</b><small>Choose a child waiting for a sponsor (Arabic page)</small></a>
     <a class="urg" href="#urgent" id="navUrgent"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><b>Urgent cases</b><small>Treatment and surgeries awaiting support</small></a>
     <a href="#projects"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l2-5h14l2 5M12 9v12"/></svg></span><b>Open projects</b><small>Seasons, sponsorship and the school year</small></a>
@@ -389,6 +390,22 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 
 <style>
 .case{display:flex;flex-direction:column;gap:10px}
+.ring{--p:0;flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.05;background:radial-gradient(closest-side,var(--card) 76%,transparent 78% 100%),conic-gradient(var(--g) calc(var(--p)*1%),var(--line) 0)}
+.ring b{font:800 15px Poppins,sans-serif;color:var(--g)}.ring small{font-size:10.5px;color:var(--mute)}
+.uc{border-top:4px solid var(--red)}
+.uc .uh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.uc .uh h3{margin:6px 0 0;font-size:18px}
+.uc .ring{background:radial-gradient(closest-side,var(--card) 76%,transparent 78% 100%),conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0)}.uc .ring b{color:var(--red)}
+.uc .tag{display:inline-block}
+.fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;background:var(--bg);border-radius:10px;padding:8px 4px}
+.fund small{display:block;font-size:12px;color:var(--mute)}.fund b{font-size:14px;white-space:normal;line-height:1.35;display:block}.fund b.rem{color:var(--red)}
+#projects .card.pc,.pc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pc .ph{position:relative;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:84px;background:var(--zxg) 0 0/66px,linear-gradient(135deg,var(--gl),color-mix(in srgb,var(--gold) 14%,var(--card)))}
+.pc .pi{width:52px;height:52px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(46,71,20,.25)}
+.pc .pi svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pc .ph .ring{margin-inline-start:auto;width:60px;height:60px;background:radial-gradient(closest-side,#fff 76%,transparent 78% 100%),conic-gradient(var(--g) calc(var(--p)*1%),rgba(46,71,20,.15) 0)}
+.pc .pb{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;flex:1}
+.pc h3{margin:0;font-size:19px}
+.unit .left{background:color-mix(in srgb,var(--gold) 18%,transparent)!important;color:#8a5d00;font-weight:700}
 .ttl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}.ttl h3{margin:0}
 .case .tag{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 .case h3{margin:0}.case p{margin:0;color:var(--mute);font-size:16px}
@@ -443,8 +460,36 @@ ol.num li::before{content:counter(n);width:28px;height:28px;border-radius:50%;ba
 </div></section>
 
 
+<section id="trust" aria-labelledby="trT"><div class="wrap"><div class="trust">
+ <div class="tl"><span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h2 id="trT">Your donation is in safe hands</h2><p>We document every pound from the moment it arrives until it is spent, and publish the numbers for everyone.</p></div></div>
+ <ul class="tp"><li><b>A reference for every donation</b><span>Sent to you once recorded, to track it</span></li><li><b>Every spending documented</b><span>Amount, date and purpose, in your account</span></li><li><b>An up-to-date public report</b><span>What came in and what went out, month by month</span></li></ul>
+ <a class="btn gold" href="transparency.html">View the transparency report</a>
+</div></div></section>
+<style>
+#trust{padding:0 0 48px}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:16px 26px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--g);border-radius:16px;padding:20px 24px}
+.trust .tl{display:flex;gap:14px;align-items:center}.trust h2{margin:0 0 4px;font-size:clamp(20px,2.2vw,24px)}.trust .tl p{margin:0;color:var(--mute);font-size:15px}
+.trust .tico{width:54px;height:54px;border-radius:14px;background:var(--gl);color:var(--g);display:grid;place-items:center;flex:none}
+.trust .tico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trust .tp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trust .tp li{position:relative;padding-inline-start:22px;font-size:14px;line-height:1.5}.trust .tp li::before{content:"";position:absolute;inset-inline-start:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.trust .tp b{display:block;font-size:15px}.trust .tp span{color:var(--mute)}
+.trust p,.trust .tp li,.trust .tp span{text-align:start!important;text-align-last:auto!important}
+@media(max-width:1000px){.trust{grid-template-columns:1fr}.trust .btn{justify-self:start}}
+@media(max-width:600px){.trust .tp{grid-template-columns:1fr}#trust{padding-bottom:34px}.trust{padding:16px}}
+</style>
+
 <style>
 #waqf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.wfh{grid-column:1/-1;margin:8px 0 -18px;font-size:20px}
+.wflow{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:none;position:relative}
+.wf{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px 14px}
+.wf svg{width:30px;height:30px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+.wf b{font-size:16px}.wf small{color:var(--mute);font-size:13.5px;line-height:1.5}
+.wf .wn{position:absolute;top:-11px;inset-inline-start:12px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1d2614;font-weight:800;font-size:13px;display:grid;place-items:center}
+.wf:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-12px;width:12px;height:2px;background:var(--gold)}
+.wf:last-child{background:var(--gl);border-color:var(--g)}
+@media(max-width:820px){.wflow{grid-template-columns:1fr 1fr;row-gap:18px}.wf:nth-child(2)::after{display:none}}
 .wtxt .waqfviz{margin-top:20px;padding:16px 18px}
 .wtxt>.btn{margin-top:4px}
 .htl{display:flex;align-items:center;gap:12px;margin-bottom:10px}.htl h2{margin:0}.ico.lg{width:52px;height:52px;border-radius:14px}#pharmacy .htl .ico{background:var(--card);border:1px solid var(--line)}.ico.lg svg{width:28px;height:28px}
@@ -491,6 +536,13 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
   <p data-c="waqf_note" class="note" style="margin:0">Estimated figures for illustration, to be updated after the feasibility study.</p>
  </div>
  </div>
+ <h3 class="wfh">How does your share keep giving for years?</h3>
+ <div class="wflow" aria-label="How the endowment keeps giving">
+  <div class="wf"><span class="wn">1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><b>You give a share</b><small>Once, as many shares as you like</small></div>
+  <div class="wf"><span class="wn">2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><b>It joins the endowment</b><small>A fixed asset that is kept, never sold or spent</small></div>
+  <div class="wf"><span class="wn">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 12c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg><b>It yields steady income</b><small>Lasting income, not tied to seasons</small></div>
+  <div class="wf"><span class="wn">4</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/></svg><b>It sponsors orphans every year</b><small>An ongoing reward for you as long as it stands</small></div>
+ </div>
 </div></section>
 
 <style>
@@ -536,6 +588,17 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 #news .nhead{display:flex;align-items:end;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-bottom:12px}
 #news .nhead h2{margin:0;font-size:clamp(22px,2.6vw,28px)}#news .nhead p{margin:2px 0 0;font-size:14.5px;color:var(--mute);text-align:start!important}
 #news .nall{font-weight:700;color:var(--g);text-decoration:none;white-space:nowrap}#news .nall:hover{text-decoration:underline}
+.nlead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;margin-bottom:16px;transition:box-shadow .2s}
+.nlead:hover{box-shadow:0 12px 30px rgba(30,45,15,.14)}.nlead:hover .lt{color:var(--g)}
+.nlead .li{position:relative;min-height:260px;background:var(--zx) 0 0/88px,linear-gradient(135deg,#557a2a,#2e4714);display:grid;place-items:center;overflow:hidden}
+.nlead .li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nlead .li svg{width:64px;height:64px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.nlead .lb{display:flex;flex-direction:column;gap:10px;padding:22px 24px;justify-content:center}
+.nlead .kick{font-size:13.5px;font-weight:700;color:#a8730d}
+.nlead .lt{font:700 clamp(20px,2.2vw,26px)/1.45 Poppins,sans-serif;transition:color .2s}
+.nlead .lx{color:var(--mute);font-size:15.5px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nlead .lm{font-weight:700;color:var(--g)}
+@media(max-width:760px){.nlead{grid-template-columns:1fr}.nlead .li{min-height:0;aspect-ratio:16/9}.nlead .lb{padding:16px}}
 .film{position:relative;background:#1c1c1c;border-radius:8px;padding:17px 44px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .film::before,.film::after{content:"";position:absolute;inset-inline:10px;height:8px;border-radius:2px;
  background:repeating-linear-gradient(to left,#f3f1ea 0 10px,transparent 10px 22px);animation:holes 0.75s linear infinite}
@@ -562,6 +625,7 @@ ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;
 </style>
 <section id="news" hidden><div class="wrap">
  <div class="nhead"><div><h2 data-c="news_title">Our news and activities</h2><p data-c="news_text">From the field: distributing sponsorships, clothing and sacrifices, family visits, and where your giving reaches.</p></div><a class="nall" href="news.html">All news and activities (Arabic) →</a></div>
+ <div id="newsLead"></div>
  <div class="film"><button class="fnav p" type="button" id="fPrev" aria-label="Previous">←</button><div class="frames" id="newsGrid"></div><button class="fnav n" type="button" id="fNext" aria-label="Next">→</button></div>
  <button class="btn ghost more" type="button" id="newsMore" hidden></button>
 </div></section>
@@ -759,6 +823,34 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 .dl{padding:24px}.dl h3{display:flex;justify-content:space-between;align-items:center}
 .x{background:none;border:0;color:inherit;font-size:26px;cursor:pointer;min-width:44px;min-height:44px}
 .amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dfeed{margin-bottom:14px}
+.dit{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;display:grid;gap:10px;background:var(--card)}
+.dit.cx{opacity:.6}
+.dit .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dit .dh b{display:block;font-size:16px}.dit .dh small{color:var(--mute);font-size:13px}
+.dit .dh strong{font:800 18px Poppins,sans-serif;color:var(--g);white-space:nowrap}
+.dtrk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;counter-reset:t}
+.dtrk li{position:relative;padding-top:14px;font-size:13px;color:var(--mute);text-align:center}
+.dtrk li::before{content:"";position:absolute;top:4px;inset-inline:0;height:4px;border-radius:4px;background:var(--line)}
+.dtrk li.on{color:var(--g);font-weight:700}.dtrk li.on::before{background:var(--g)}
+.dtrk li.wait{color:#a8730d;font-weight:700}.dtrk li.wait::before{background:var(--gold)}
+.duses{list-style:none;margin:0;padding:0 0 0 0;display:grid;gap:6px;border-inline-start:2px dashed var(--gl);padding-inline-start:12px}
+.duses li{position:relative;font-size:14px}.duses li::before{content:"";position:absolute;inset-inline-start:-18px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--g)}
+.duses li b{display:block}.duses li small{color:var(--mute)}
+.dit .btn.sm{justify-self:start}
+.dsteps{list-style:none;display:flex;gap:6px;margin:2px 0 14px;padding:0;counter-reset:none}
+.dsteps li{flex:1;display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mute);border-bottom:3px solid var(--line);padding-bottom:6px}
+.dsteps li span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--mute);font-weight:800;font-size:12px;flex:none}
+.dsteps li.on{color:var(--g);font-weight:700;border-color:var(--g)}.dsteps li.on span,.dsteps li.done span{background:var(--g);color:#fff}.dsteps li.done{border-color:var(--g)}
+.dquick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.dquick:empty{display:none}
+.dquick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Inter;cursor:pointer;line-height:1.3;text-align:center}
+.dquick button svg{width:24px;height:24px;fill:none;stroke:var(--g);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dquick button.on{border-color:var(--g);background:var(--gl);box-shadow:inset 0 0 0 1px var(--g)}
+.dnext{margin:14px 0 0}.dnext .btn{width:100%}
+.dsum{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gl);border-radius:12px;padding:10px 14px;margin-bottom:6px}
+.dsum b{font:800 19px Poppins,sans-serif;color:var(--g)}.dsum small{display:block;color:var(--mute)}
+.dsum button{border:0;background:none;color:var(--g);text-decoration:underline;cursor:pointer;font:600 14px Inter}
 .amts button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Inter;cursor:pointer}
 .amts button.on{background:var(--g);color:#fff;border-color:var(--g)}
 .pay{display:grid;gap:8px}.pay label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -834,6 +926,9 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 </form></dialog>
 <dialog id="donate" aria-labelledby="dTitle"><form class="dl" id="donForm" method="dialog">
  <h3 id="dTitle">Donate now <button class="x" type="button" id="dClose" aria-label="Close">×</button></h3>
+ <ol class="dsteps" id="dSteps" aria-label="Donation steps"><li class="on" aria-current="step"><span>1</span>Amount</li><li><span>2</span>Your details</li><li><span>3</span>Payment</li></ol>
+ <div id="dStep1">
+ <div class="dquick" id="dQuick"></div>
  <label for="dProj">Direct your donation to</label>
  <select id="dProj"></select>
  <label>Amount (Sudanese pounds)</label>
@@ -845,13 +940,18 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
   <label><input type="radio" name="pm" value="office" id="pmOffice"> Cash at the organization’s office</label>
   <label><input type="radio" name="pm" value="deduct" id="pmDeduct"> Monthly salary deduction</label>
  </div>
+ <p class="dnext"><button class="btn" type="button" id="dNext">Next ←</button></p>
+ </div>
+ <div id="dStep2" hidden>
+ <div class="dsum" id="dSum"></div>
  <div class="payinfo" id="payInfo"></div>
  <label for="dName">Your name (shown only in your account)</label><input id="dName">
  <label for="dPhone">WhatsApp number (required, so we can contact you about your donation)</label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xxxxxxxx" required>
  <label for="dEmail">Your email (optional: you get a message when your donation is received and when it is spent)</label><input id="dEmail" type="email" autocomplete="email">
  <label class="cons"><input type="checkbox" id="dRem"> Remind me of this donation every month by email and WhatsApp (email required)</label>
  <label class="cons"><input type="checkbox" id="dCons" required> I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> and to my details being stored for this purpose.</label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
- <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Confirm donation</button></p>
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Confirm donation</button><button class="btn ghost" type="button" id="dBack">→ Back</button></p>
+ </div>
  <div class="ok" id="donOk" role="status"></div>
  <div id="rcptBox"></div>
 </form></dialog>
@@ -1079,9 +1179,13 @@ const detA=id=>`<a class="detb" href="campaign.html?c=${encodeURIComponent(id)}#
 const shareA=(t,d,q)=>`<a class="share" href="${waLink(t,d||'',q)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="Share on WhatsApp">${WA_IC}</a>`;
 
 let showAllU=false,showAllP=false;
+const ring=p=>`<div class="ring" style="--p:${Math.min(100,p)}" role="img" aria-label="${p}% funded"><b><bdi dir="ltr">${ar(p)}%</bdi></b><small>funded</small></div>`;
+const sdgC=n=>{n=+n||0;return n>=1e6?`${ar(Math.round(n/1e5)/10)}M SDG`:sdg(n)};
+const fund=(got,goal)=>`<div class="fund"><div><small>Raised</small><b>${sdgC(got)}</b></div><div><small>Remaining</small><b class="rem">${sdgC(Math.max(0,goal-got))}</b></div><div><small>Goal</small><b>${sdgC(goal)}</b></div></div>`;
+const PIC={ramadan:'moon',eid:'shirt',adha:'moon',school:'book',kafala:'hand',waqf:'sprout',iftar:'moon',health:'cross'};
 const lim=all=>all?99:3;
 const moreBtn=(id,n,all,lbl)=>{const b=$(id);b.hidden=n<=3;b.textContent=all?'Show less':`Show more (${ar(n-3)}) ${lbl}`};
-const renderUrgent=()=>{$('cntU').textContent=ar(urgent.length);moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'cases');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case"><div class="ttl"><h3>${esc(c.t)}</h3><span class="tag">Urgent${c.code?' · '+esc(c.code):''}</span></div><p>${esc(c.d)}</p>${c.goal?`<div class="bar" role="img" aria-label="${p}% complete"><i style="width:${p}%"></i></div><div class="amt">${sdg(c.got)} <span>of ${sdg(c.goal)} · <bdi dir="ltr">${ar(p)}%</bdi></span></div>`:(c.got?`<div class="amt">${sdg(c.got)} <span>raised so far</span></div>`:'')}<div class="cact"><button class="btn" data-donate="${esc(c.id)}">Support treatment</button>${detA(c.id)}${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">There are no open urgent cases right now, praise be to God.</p>'};
+const renderUrgent=()=>{$('cntU').textContent=ar(urgent.length);moreBtn('#urgentMore'.slice(1),urgent.length,showAllU,'cases');$('urgentGrid').innerHTML=urgent.length?urgent.slice(0,lim(showAllU)).map(c=>{const p=pct(c.got,c.goal);return `<div class="card case uc"><div class="uh"><div><span class="tag">Urgent${c.code?' · '+esc(c.code):''}</span><h3>${esc(c.t)}</h3></div>${c.goal?ring(p):''}</div><p>${esc(c.d)}</p>${c.goal?`<div class="bar" role="img" aria-label="${p}% complete"><i style="width:${p}%"></i></div>${fund(c.got,c.goal)}`:(c.got?`<div class="amt">${sdg(c.got)} <span>raised so far</span></div>`:'')}<div class="cact"><button class="btn" data-donate="${esc(c.id)}">Support treatment</button>${detA(c.id)}${shareA(c.t,c.d,'c='+c.id)}</div></div>`}).join(''):'<p class="note">There are no open urgent cases right now, praise be to God.</p>'};
 renderUrgent();
 
 /* Open projects */
@@ -1093,7 +1197,7 @@ let projects=[
  {id:'kafala',chip:'Ongoing',t:'Sponsor an orphan',d:'Monthly sponsorship for a child on the waiting list.',unit:'One month’s sponsorship',price:30000,goal:21600000,got:12000000},
  {id:'waqf',chip:'Ongoing charity',t:'Endowment development',d:'Developing the organization’s endowment into a permanent income for sponsorships.',unit:'Share',price:100000,goal:150000000,got:27000000}
 ];
-const renderProjects=()=>{$('cntP').textContent=ar(projects.length);moreBtn('projMore',projects.length,showAllP,'projects');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal);return `<div class="card"><div class="ttl"><h3>${esc(p.t)}</h3>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}</div><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span></div>`:''}${p.goal?`<div class="bar"><i style="width:${r}%"></i></div><div class="amt">${sdg(p.got)} <span>of ${sdg(p.goal)} · <bdi dir="ltr">${ar(r)}%</bdi></span></div>`:(p.got?`<div class="amt">${sdg(p.got)} <span>raised so far</span></div>`:'')}<div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">Give now</button>${detA(p.id)}${shareA(p.t,p.d,'c='+p.id)}</div></div>`}).join('')};
+const renderProjects=()=>{$('cntP').textContent=ar(projects.length);moreBtn('projMore',projects.length,showAllP,'projects');$('projGrid').innerHTML=projects.slice(0,lim(showAllP)).map(p=>{const r=pct(p.got,p.goal),left=p.goal&&p.price?Math.max(0,Math.ceil((p.goal-p.got)/p.price)):0;return `<div class="card pc"><div class="ph"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">${I[PIC[p.id]]||I[p.icon]||I.heart}</svg></span>${p.chip?`<span class="chip">${esc(p.chip)}</span>`:''}${p.goal?ring(r):''}</div><div class="pb"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.price?`<div class="unit"><span>${esc(p.unit)}: ${sdg(p.price)}</span>${left?`<span class="left">${ar(left)} × ${esc(p.unit)} still needed</span>`:''}</div>`:''}${p.goal?`<div class="bar"><i style="width:${r}%"></i></div>${fund(p.got,p.goal)}`:(p.got?`<div class="amt">${sdg(p.got)} <span>raised so far</span></div>`:'')}<div class="cact"><button class="btn gold" data-donate="${esc(p.id)}">Give now</button>${detA(p.id)}${shareA(p.t,p.d,'c='+p.id)}</div></div></div>`}).join('')};
 renderProjects();
 /* تبويبا «Donate here» */
 const giveTab=k=>{const u=k==='u'&&!$('tabUrgent').hidden;$('tabUrgent').setAttribute('aria-selected',u);$('tabProj').setAttribute('aria-selected',!u);$('urgent').hidden=!u;$('projects').hidden=u};
@@ -1209,7 +1313,22 @@ $('gtX').addEventListener('click',()=>{gStop=true;clearTimeout(gT);$('gToast').c
 const giftStart=async()=>{if(!sb||C.gift_toast!=='on'||gL.length)return;try{const {data,error}=await sb.rpc('recent_gifts');if(error)throw error;gL=(data||[]).filter(g=>g&&g.at)}catch(_){return}if(gL.length)gNext(9000)};
 setVideo();
 const dlg=$('donate');
-document.addEventListener('click',e=>{const t=e.target.closest('[data-donate]');if(!t)return;e.preventDefault();const v=t.dataset.donate||'general';$('dProj').value=v;if(v==='deduct'){$('pmDeduct').checked=true;setPay()}const p=projects.find(x=>x.id===v);const am=+t.dataset.amt||(p&&p.price);if(am){$('dAmt').value=am;$('dAmt').dispatchEvent(new Event('input'))}$('donOk').style.display='none';$('rcptBox').innerHTML='';$('donForm').querySelector('[type=submit]').hidden=false;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+const DQ=[['general','heart','Where most needed'],['kafala','hand','Sponsor an orphan'],['waqf','sprout','The endowment']];
+const dHas=v=>[...$('dProj').options].some(o=>o.value===v);
+const dQuick=()=>{$('dQuick').innerHTML=DQ.filter(([v])=>dHas(v)).map(([v,i,t])=>`<button type="button" data-q="${v}" class="${$('dProj').value===v?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]||I.heart}</svg>${t}</button>`).join('')};
+const dStep=n=>{$('dStep1').hidden=n!==1;$('dStep2').hidden=n!==2;[...$('dSteps').children].forEach((li,i)=>{li.className=i+1<n?'done':i+1===n?'on':'';if(i+1===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})};
+const dSum=()=>{const t=$('dProj').selectedOptions[0]?.textContent||'',pm=document.querySelector('input[name=pm]:checked');
+ $('dSum').innerHTML=`<div><b>${sdg(+$('dAmt').value)}</b><small>${esc(t)} · ${esc(pm?.parentElement.textContent.trim()||'')}</small></div><button type="button" id="dEdit">Edit</button>`};
+const dMem=()=>{try{return JSON.parse(localStorage.getItem('ash_donor')||'{}')}catch(_){return {}}};
+$('dQuick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;$('dProj').value=b.dataset.q;$('dProj').dispatchEvent(new Event('change'));dQuick()});
+$('dProj').addEventListener('change',dQuick);
+$('dNext').addEventListener('click',()=>{const msg=t=>{$('donOk').style.display='block';$('donOk').textContent=t};
+ if(!(+$('dAmt').value>0))return msg('Choose an amount first, or type the amount you want.');$('donOk').style.display='none';
+ dSum();dStep(2);const m=dMem();['dName','dPhone','dEmail'].forEach(id=>{if(!$(id).value&&m[id])$(id).value=m[id]});
+ setTimeout(()=>($('dPhone').value?$('dCons'):$('dName')).focus(),30)});
+$('dBack').addEventListener('click',()=>dStep(1));
+$('dSum').addEventListener('click',e=>{if(e.target.id==='dEdit')dStep(1)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-donate]');if(!t)return;e.preventDefault();const v=t.dataset.donate||'general';$('dProj').value=v;if(v==='deduct'){$('pmDeduct').checked=true;setPay()}const p=projects.find(x=>x.id===v);const am=+t.dataset.amt||(p&&p.price);if(am){$('dAmt').value=am;$('dAmt').dispatchEvent(new Event('input'))}$('donOk').style.display='none';$('rcptBox').innerHTML='';$('donForm').querySelector('[type=submit]').hidden=false;$('dBack').hidden=false;dStep(1);dQuick();try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
 $('dClose').addEventListener('click',()=>dlg.close());
 $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  const msg=t=>{$('donOk').style.display='block';$('donOk').textContent=t};
@@ -1223,6 +1342,8 @@ $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  const {data,error}=await sb.rpc('create_pledge',{p_campaign:$('dProj').value,p_amount:a,p_method:pm,p_name:$('dName').value.trim(),p_phone:ph,p_email:$('dEmail').value.trim()||null});
  btn.disabled=false;
  if(error){console.warn(error);return msg(/limit|حد/i.test(error.message||'')?'Many donations were recorded with this number today. If you want to make another donation, please contact us directly.':'The donation could not be recorded right now. Please try again shortly or contact us.')}
+ try{localStorage.setItem('ash_donor',JSON.stringify({dName:$('dName').value.trim(),dPhone:ph,dEmail:$('dEmail').value.trim()}))}catch(_){}
+ [...$('dSteps').children].forEach((li,i)=>li.className=i<2?'done':'on');$('dBack').hidden=true;$('dStep2').hidden=true;
  msg(`May God reward you. Your pledge was recorded for ${sdg(a)} for “${t}”. Your reference number: ${data}. ${pm==='bank'?'Write this number in the notes field when you transfer.':'The donation appears in your account once the organization confirms receiving it.'}`);
  $('donOk').insertAdjacentHTML('beforeend',` <button class="cpy light" type="button" data-copy="${esc(data)}">Copy reference number</button>`);
  if($('dRem').checked){const em=$('dEmail').value.trim();if(em){let uid=null;try{uid=(await sb.auth.getUser()).data?.user?.id||null}catch(_){}
@@ -1353,8 +1474,10 @@ let fRaf=0,fHold=false,fLast=0,fHalf=0,fPos=0;
 const fDir=()=>getComputedStyle($('newsGrid')).direction==='rtl'?-1:1;
 const fTick=t=>{const g=$('newsGrid');if(fLast&&!fHold&&fHalf){fPos+=(t-fLast)*0.03;if(fPos>=fHalf)fPos-=fHalf;g.scrollLeft=fDir()*fPos}fLast=t;fRaf=requestAnimationFrame(fTick)};
 const fStart=()=>{cancelAnimationFrame(fRaf);fLast=0;if(fHalf&&!matchMedia('(prefers-reduced-motion:reduce)').matches)fRaf=requestAnimationFrame(fTick)};
+const leadHtml=n=>{const ex=String(n.body||'').replace(/\s+/g,' ').trim();return `<a class="nlead" href="${newsUrl(n)}"><span class="li">${n.image_path?`<img src="${esc(nImg(n.image_path))}" alt="" loading="lazy" onerror="this.remove()">`:''}<svg viewBox="0 0 24 24" aria-hidden="true">${NIC(n.title)}</svg></span><span class="lb"><span class="kick">Latest news · ${fmtD(n.news_date)}</span><b class="lt">${esc(n.title)}</b>${ex?`<span class="lx">${esc(ex.length>220?ex.slice(0,220)+'…':ex)}</span>`:''}<span class="lm">Read the full story ←</span></span></a>`};
 const renderNews=()=>{const on=news.length>0;$('news').hidden=!on;$('navNews').hidden=!on;if(!on)return;
- const list=news.slice(0,12),g=$('newsGrid');g.innerHTML=list.map(n=>frameHtml(n)).join('');
+ $('newsLead').innerHTML=leadHtml(news[0]);document.querySelector('#news .film').hidden=news.length<2;
+ const list=news.slice(1,13),g=$('newsGrid');g.innerHTML=list.map(n=>frameHtml(n)).join('');
  requestAnimationFrame(()=>{const fits=g.scrollWidth<=g.clientWidth+4;
   if(!fits){g.insertAdjacentHTML('beforeend',list.map(n=>frameHtml(n,1)).join(''));fHalf=g.scrollWidth/2}else fHalf=0;
   $('fPrev').hidden=$('fNext').hidden=fits;$('news').querySelector('.film').classList.toggle('paused',fits);fPos=0;g.scrollLeft=0;fStart()})};
@@ -1526,14 +1649,20 @@ const renderDnCamps=()=>{const box=$('dnCamps');if(!box)return;
   <div class="ci"><div class="t"><b>Where most needed</b><span class="k">General</span></div><small>The organization directs it to where the need is greatest at the time.</small><button class="btn ghost" type="button" data-donate="general">Donate</button></div></div></div>`};
 const uLabel=u=>u.email||(u.phone?'+'+String(u.phone).replace(/^\+/,''):'');
 const ubar=(t,sub,ic,st)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div>${st?`<div class="ust">${st.map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div>`:''}<button class="btn ghost" type="button" data-out>Sign out</button></div>`;
+const dItem=x=>{const u=x.donation_uses||[],usd=u.reduce((a,v)=>a+ +v.amount,0),st=x.status,cx=st==='cancelled',got=['confirmed','spent'].includes(st),p=pct(usd,+x.amount);
+ const s2=got?'on':x.receipt_at?'wait':'',s3=st==='spent'||usd>0?'on':'';
+ return `<article class="dit${cx?' cx':''}"><div class="dh"><div><b>${esc(names[x.campaign_id]||x.campaign_id)}</b><small>${fmtD(x.created_at)} · Reference <bdi dir="ltr">${esc(x.ref||'')}</bdi>${x.txn_no?' · Transaction number <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</small></div><strong>${sdg(x.amount)}</strong></div>
+ ${cx?'<p class="note" style="margin:0">This donation was cancelled.</p>':`<ol class="dtrk"><li class="on">Pledge recorded</li><li class="${s2}">${s2==='wait'?'Your notice is under review':'Received by the organization'}</li><li class="${s3}">${usd?`<bdi dir="ltr">${ar(p)}%</bdi> spent`:'Spent on beneficiaries'}</li></ol>`}
+ ${u.length?`<ul class="duses">${u.map(v=>`<li><b>${esc(v.note||'Spending')}</b><small>${sdg(v.amount)} · ${fmtD(v.spent_on)}</small></li>`).join('')}</ul>`:''}
+ ${st==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">Send payment receipt</button>`:''}</article>`};
 const renderDonorLive=(user,gifts)=>{$('donorInTxt').innerHTML=`You are signed in as: <bdi dir="ltr"><b>${esc(uLabel(user))}</b></bdi> —your account details are below.`;const g=gifts.filter(x=>x.status!=='cancelled');
  const tot=g.reduce((s,x)=>s+ +x.amount,0),got=g.filter(x=>x.status!=='pledged').reduce((s,x)=>s+ +x.amount,0);
  const used=g.reduce((s,x)=>s+(x.donation_uses||[]).reduce((a,u)=>a+ +u.amount,0),0);
  const by={};g.forEach(x=>{const k=names[x.campaign_id]||x.campaign_id;by[k]=(by[k]||0)+ +x.amount});
  $('donorDash').innerHTML=`${ubar('My account',esc(uLabel(user)),'user',[[ar(g.length),'donations'],[sdg(tot),'Your total donations'],[sdg(used),'of it spent']])}
  ${g.length?`<div class="kpis"><div class="card"><strong>${sdg(tot)}</strong><span>Your total donations</span></div><div class="card"><strong>${sdg(got)}</strong><span>Received by the organization</span></div><div class="card"><strong>${sdg(used)}</strong><span>Spent and documented</span></div><div class="card"><strong>${sdg(tot-got)}</strong><span>Awaiting receipt</span></div></div>
- <div class="dcols"><div class="card"><h3>Where your donations went</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>
- <div class="card"><h3>Your donations and how they were spent</h3><div class="feed">${gifts.map(x=>{const [l,c]=x.status==='pledged'&&x.receipt_at?['Your receipt is under review','wait']:stLabel[x.status]||[x.status,'wait'];return `<div class="it"><span class="badge ${c}">${esc(l)}</span><b>${esc(names[x.campaign_id]||x.campaign_id)} · ${sdg(x.amount)}</b>${(x.donation_uses||[]).map(u=>`<span>${esc(u.note)} (${sdg(u.amount)} · ${fmtD(u.spent_on)})</span>`).join('')}<span>${fmtD(x.created_at)} · Reference ${esc(x.ref||'')}${x.txn_no?' · Transaction number <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</span>${x.status==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" style="justify-self:start;margin-top:4px" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">Send payment receipt</button>`:''}</div>`}).join('')}</div></div></div>`
+ <div class="card dfeed"><h3>Your donations and where they were spent</h3><p class="note" style="margin:0 0 10px">Every donation goes through three stages. When the organization spends from it, what it was spent on and when appear here.</p>${gifts.map(dItem).join('')}</div>
+ <div class="card"><h3>How your donations are split</h3><div class="alloc">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=pct(v,tot);return `<div class="r"><span>${esc(k)}</span><b><bdi dir="ltr">${ar(p)}%</bdi></b><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>`
  :`<div class="card uempty"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I.inbox}</svg></span><div><h3>No donations are linked to your account yet</h3><p>Next time you donate, use the same email or phone number in the donation form so it shows here with details of how it was spent. To link earlier donations, contact the organization.</p></div><a class="btn gold" href="#donate" data-donate="">Donate now</a></div>`}<div id="dnSpons"></div><div id="dnRem"></div><div id="dnCamps"></div>`;renderDnCamps()};
 
 

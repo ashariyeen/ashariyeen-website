@@ -117,6 +117,9 @@ main section{padding:26px 0 34px}
 .rep a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.rep a:last-child{border:0}.rep a:hover b{color:var(--g)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.how .card{padding:14px 16px}.how b{display:block;color:var(--g);margin-bottom:4px}
 @media(max-width:860px){.two,.how{grid-template-columns:1fr}}
+.how{margin:0 0 16px}
+.tcta{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:16px;border-inline-start:4px solid var(--gold)}
+.tcta b{display:block;font-size:17px}.tcta .ta{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -127,12 +130,13 @@ main section{padding:26px 0 34px}
 <main><section><div class="wrap">
  <p class="crumb"><a href="index.html">الرئيسية</a> ← تقرير الشفافية</p>
  <div class="hero2"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h1>أين تذهب تبرعاتكم؟</h1><p>أرقام حقيقية تُحسب تلقائياً من سجلات المنظمة، دون أي بيانات شخصية للمتبرعين أو الأسر.</p></div></div>
- <div id="view"><p class="note">جارٍ تحميل الأرقام…</p></div>
  <div class="how">
-  <div class="card"><b>١. يصل تبرعك</b><span class="note">يُسجَّل برقم مرجعي، ويؤكد فريق المنظمة استلامه بعد مطابقة إشعار الدفع.</span></div>
-  <div class="card"><b>٢. يُصرف ويُوثَّق</b><span class="note">يُسجَّل كل صرف: المبلغ والتاريخ وأين صُرف، وتُحفظ الإيصالات.</span></div>
-  <div class="card"><b>٣. تتابعه بنفسك</b><span class="note">يرى كل متبرع في حسابه أين صُرف تبرعه، وتصله رسالة بذلك.</span></div>
+  <div class="card"><b>1. يصل تبرعك</b><span class="note">يُسجَّل برقم مرجعي، ويؤكد فريق المنظمة استلامه بعد مطابقة إشعار الدفع.</span></div>
+  <div class="card"><b>2. يُصرف ويُوثَّق</b><span class="note">يُسجَّل كل صرف: المبلغ والتاريخ وأين صُرف، وتُحفظ الإيصالات.</span></div>
+  <div class="card"><b>3. تتابعه بنفسك</b><span class="note">يرى كل متبرع في حسابه أين صُرف تبرعه، وتصله رسالة بذلك.</span></div>
  </div>
+ <div id="view"><p class="note">جارٍ تحميل الأرقام…</p></div>
+ <div class="tcta card"><div><b>تبرعك يظهر في هذه الأرقام، وتتابعه بنفسك</b><span class="note">سجّل الدخول إلى حسابك لترى أين صُرف كل تبرع قدّمته.</span></div><div class="ta"><a class="btn gold" href="index.html?c=general">تبرّع الآن</a><a class="btn ghost" href="index.html#portal">حسابي</a></div></div>
 </div></section></main>
 <footer><div class="wrap"><span>© منظمة الأشعريين للتكافل وكفالة الأيتام · <a href="privacy.html">سياسة الخصوصية</a></span><a class="credit" href="https://www.alrubactcb.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 6.5 14 15 5.5a2.1 2.1 0 0 1 3 3L9.5 17z"/><path d="m13.5 7 3 3"/><path d="M5 19h4.5"/><path class="ink" d="M18.5 16.5c0 1.1-.7 2-1.5 2s-1.5-.9-1.5-2 1.5-3 1.5-3 1.5 1.9 1.5 3z"/></svg><span>صُمّم الموقع بواسطة <b>مركز الرُبى</b></span></a></div></footer>
 <script>document.querySelectorAll('[data-goback]').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
@@ -180,7 +184,7 @@ const chart=m=>{const nr=innerWidth<600;if(nr)m=m.slice(-6);const fs=nr?22:10,W=
   const [a,b]=await Promise.all([sb.rpc('public_impact'),sb.from('site_content').select('key,value').eq('key','reports')]);if(a.error)throw a.error;d=a.data;reports=(b.data||[]).find(r=>r.key==='reports')?.value||[];if(!Array.isArray(reports))reports=[]}
  catch(err){console.warn(err);$('view').innerHTML='<div class="card"><p class="note">تعذر تحميل الأرقام الآن. حاول مرة أخرى بعد قليل.</p></div>';return}
  const progs=(d.programs||[]).filter(p=>+p.in>0||+p.goal>0);
- $('view').innerHTML=`<div class="k4"><div class="card"><strong>${sdg(d.received)}</strong><span>إجمالي ما وصل للمنظمة</span></div><div class="card"><strong>${sdg(d.spent)}</strong><span>صُرف فعلاً ووُثّق</span></div><div class="card"><strong>${ar(d.orphans)}</strong><span>يتيماً مكفولاً الآن في ${ar(d.families)} أسرة</span></div><div class="card"><strong>${ar(d.donors)}</strong><span>متبرعاً، و${ar(d.donations)} تبرعاً مؤكداً</span></div></div>
+ $('view').innerHTML=`<div class="k4"><div class="card"><strong>${sdg(d.received)}</strong><span>إجمالي ما وصل للمنظمة</span></div><div class="card"><strong>${sdg(d.spent)}</strong><span>صُرف فعلاً ووُثّق${d.received?` (<bdi dir="ltr">${ar(Math.round(d.spent/d.received*100))}%</bdi> مما وصل)`:''}</span></div><div class="card"><strong>${ar(d.orphans)}</strong><span>يتيماً مكفولاً الآن في ${ar(d.families)} أسرة</span></div><div class="card"><strong>${ar(d.donors)}</strong><span>متبرعاً، و${ar(d.donations)} تبرعاً مؤكداً</span></div></div>
  <div class="two"><div class="card"><h2 style="font-size:20px;margin:0 0 8px">${innerWidth<600?'آخر 6 أشهر':'آخر 12 شهراً'}</h2>${chart(d.monthly||[])}<div class="legend"><span><i style="background:#557a2a"></i>ما وصل</span><span><i style="background:#e2a227"></i>ما صُرف</span></div></div>
  <div class="card"><h2 style="font-size:20px;margin:0 0 10px">حسب البرنامج</h2><div class="prog">${progs.map(p=>{const g=+p.goal,base=g||+p.in||1;return `<div class="r"><b>${esc(p.title)}</b><small>${sdg(p.in)}${g?' من '+sdg(g):''}</small><div class="bar"><i style="width:${pct(+p.in,base)}%"></i></div><small style="grid-column:1/-1">صُرف منه ${sdg(p.out)}</small></div>`}).join('')||'<p class="note">لا توجد أرقام بعد.</p>'}</div></div></div>
  ${reports.length?`<div class="card rep" style="margin-top:14px"><h2 style="font-size:20px;margin:0 0 6px">التقارير الدورية</h2>${reports.map(r=>`<a href="${esc(r.u||'#')}" target="_blank" rel="noopener"><b>${esc(r.t||'تقرير')}</b><span class="note">${esc(r.p||'')} ↗</span></a>`).join('')}</div>`:''}

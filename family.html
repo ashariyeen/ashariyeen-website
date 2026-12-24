@@ -81,6 +81,19 @@ section p,section li,.need span,footer p{text-align:justify;text-justify:inter-w
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}
 @media(max-width:900px){.dcols{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.fhub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.ft{display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:16px;transition:box-shadow .2s,transform .2s;border-top:4px solid var(--g)}
+.ft:hover{box-shadow:0 10px 24px rgba(30,45,15,.12);transform:translateY(-2px)}
+.ft .fi{width:44px;height:44px;border-radius:12px;background:var(--gl);color:var(--g);display:grid;place-items:center;margin-bottom:4px}
+.ft .fi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ft b{font-size:17px}.ft small{color:var(--mute);font-size:14px}
+.fnext{display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;background:var(--zx) 0 0/88px,linear-gradient(135deg,#2f4d16,#557a2a);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.fnext .d{width:64px;height:64px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;text-align:center;line-height:1.1}
+.fnext .d b{font:800 24px "Noto Kufi Arabic",sans-serif;color:var(--gold)}.fnext .d small{font-size:12px;color:#dfe8d0}
+.fnext h3{margin:0 0 2px;color:#fff;font-size:19px}.fnext p{margin:0;color:#dfe8d0;text-align:start}
+.fnext .amt{font:800 22px "Noto Kufi Arabic",sans-serif;color:var(--gold);white-space:nowrap}
+.fqa{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.fqa .btn{min-height:42px;font-size:15px}
+@media(max-width:760px){.fhub{grid-template-columns:1fr}.ft{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}.ft .fi{margin:0}.ft small{flex-basis:100%;padding-inline-start:56px;margin-top:-6px}.fnext{grid-template-columns:auto 1fr}.fnext .amt{grid-column:1/-1}}
 .phd{display:flex;gap:14px;align-items:center;margin-bottom:18px}.phd h2{margin:0}.phd .lead{margin:4px 0 0}
 .credit{display:inline-flex;align-items:center;gap:7px;color:#a9b79a;text-decoration:none;font-size:13px}.credit b{color:#d9e3c8;font-weight:700}.credit:hover b,.credit:hover bdi{color:var(--gold)}
 .credit svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:penGlow 2.2s ease-in-out infinite}
@@ -111,8 +124,13 @@ footer{background:var(--zx) 0 0/88px,var(--gd);color:#a9b79a;font-size:13.5px}fo
 <main>
 <section id="portal"><div class="wrap">
  <div class="phd"><span class="ico lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span><div><h2>بوابة الأسر والأيتام</h2>
- <p class="lead">للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع وخدمات الصيدلية، واطلبوا المساعدة العلاجية.</p></div></div>
+ <p class="lead">للأسر المكفولة: تابعوا الكفالة الشهرية ومواعيد الصرف والتوزيع، واطلبوا المساعدة العلاجية.</p></div></div>
 
+ <div class="fhub" id="fHub">
+  <a class="card ft" href="#loginBox"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><b>دخول الأسرة المكفولة</b><small>تابعوا الكفالة ومواعيد الصرف والتوزيع</small></a>
+  <a class="card ft" href="#track"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><b>متابعة طلب التسجيل</b><small>برقم الملف والهاتف، دون تسجيل دخول</small></a>
+  <a class="card ft" href="index.html#families"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>تسجيل أسرة جديدة</b><small>إن كان في أسرتكم يتيم دون الثامنة عشرة</small></a>
+ </div>
  <div id="loginBox" class="card login">
   <h3>دخول الأسرة</h3>
   <form id="loginForm">
@@ -188,7 +206,10 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const out=
 /* ===== لوحة الأسرة ===== */
 const renderFamily=(user,f)=>{const t=today(),ev=(f.family_events||[]).slice().sort((a,b)=>a.event_date<b.event_date?-1:1);
  const up=ev.filter(x=>!x.done&&x.event_date>=t),past=ev.filter(x=>x.done||x.event_date<t).reverse();
+ $('fHub').hidden=true;const nx=up[0],dl=nx?Math.max(0,Math.round((new Date(nx.event_date)-new Date(t))/864e5)):0;
  $('dash').innerHTML=`${ubar('أسرة مكفولة',esc(uLabel(user)),[[`<bdi dir="ltr">${esc(f.file_no)}</bdi>`,'رقم الملف'],[ar(f.orphans_count),'أيتام'],[sdg(f.monthly_amount),'الكفالة الشهرية'],[FMS[f.status]||'—','حالة الملف']])}
+ ${nx?`<div class="fnext"><div class="d"><div><b>${dl===0?'اليوم':ar(dl)}</b>${dl===0?'':`<small>${dl===1?'يوم':dl===2?'يومان':dl<=10?'أيام':'يوماً'}</small>`}</div></div><div><h3>موعدكم القادم: ${esc(nx.title)}</h3><p>${KIND[nx.kind]||''} · ${fmtD(nx.event_date)}</p></div>${nx.amount?`<span class="amt">${sdg(nx.amount)}</span>`:''}</div>`:''}
+ <div class="fqa"><a class="btn" href="#aidForm">طلب مساعدة علاجية</a><a class="btn ghost" href="index.html#contact" data-wa>تواصل مع المنظمة</a></div>
  <div class="dcols"><div class="card"><h3>المواعيد القادمة</h3><div class="feed">${up.map(x=>`<div class="it"><span class="badge wait">${KIND[x.kind]||''}</span><b>${esc(x.title)}</b><span>${fmtD(x.event_date)}${x.amount?' · '+sdg(x.amount):''}</span></div>`).join('')||'<p class="note">ستظهر هنا مواعيد الصرف والتوزيع عند تحديدها.</p>'}</div></div>
  <div class="card"><h3>ما استلمته الأسرة</h3>${past.length?`<div class="scroll"><table class="stack"><thead><tr><th>البند</th><th>التاريخ</th><th>المبلغ</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(x.title)}</td><td>${fmtD(x.event_date)}</td><td>${x.amount?sdg(x.amount):'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا يوجد سجل بعد.</p>'}
   <form id="aidForm" style="margin-top:16px"><label for="aidTxt">طلب مساعدة علاجية</label><textarea id="aidTxt" rows="3" required placeholder="اذكروا الحالة والعلاج المطلوب باختصار"></textarea><p style="margin:10px 0 0"><button class="btn ghost" type="submit">إرسال الطلب</button></p><div class="ok" id="aidOk" role="status"></div></form>
@@ -196,7 +217,7 @@ const renderFamily=(user,f)=>{const t=today(),ev=(f.family_events||[]).slice().s
  $('aidForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('aidOk');ok.style.display='block';ok.textContent='جارٍ الإرسال…';
   const {error}=await sb.from('aid_requests').insert({family_id:f.id,details:$('aidTxt').value.trim()});
   ok.textContent=error?'تعذر إرسال الطلب، حاولوا مرة أخرى.':'وصل طلبكم إلى لجنة الحالات العلاجية، وسيُطلب منكم التقرير الطبي.';if(!error)load(user)})};
-const renderLink=user=>{$('dash').innerHTML=`${ubar('بوابة الأسرة',esc(uLabel(user)))}
+const renderLink=user=>{$('fHub').hidden=true;$('dash').innerHTML=`${ubar('بوابة الأسرة',esc(uLabel(user)))}
  <div class="card link"><h3>اربطوا حسابكم بملف الأسرة</h3><p class="note" style="margin:0 0 6px">اكتبوا رقم الملف الذي وصلكم عند التسجيل (مثل <bdi dir="ltr">ASH-1001</bdi>)، ورقم الهاتف المسجّل في الطلب. يُربط الحساب مرة واحدة فقط.</p>
  <form id="linkForm"><div><label for="lkCode">رقم الملف</label><input id="lkCode" dir="ltr" required placeholder="ASH-1001"></div><div><label for="lkPhone">رقم الهاتف</label><input id="lkPhone" type="tel" inputmode="tel" dir="ltr" required placeholder="09xxxxxxxx"></div><button class="btn" type="submit">ربط الحساب</button></form>
  <div class="ok" id="lkOk" role="status"></div>
@@ -215,7 +236,8 @@ const needProfile=user=>{$('loginBox').hidden=true;$('dash').innerHTML=`${ubar('
   if(error){ok.textContent='تعذر الحفظ. حاولوا مرة أخرى.';return}load(user)})};
 const load=async user=>{const pr=await sb.from('profiles').select('whatsapp').eq('id',user.id).maybeSingle();if(!pr.error&&pr.data&&!pr.data.whatsapp)return needProfile(user);const {data:f,error}=await sb.from('families').select('id,file_no,status,orphans_count,monthly_amount,family_events(kind,title,amount,event_date,done),aid_requests(details,status,created_at)').eq('user_id',user.id).maybeSingle();
  $('loginBox').hidden=true;if(error)console.warn(error);if(f)renderFamily(user,f);else renderLink(user)};
-document.addEventListener('click',async e=>{if(!e.target.closest('[data-out]'))return;if(sb)await sb.auth.signOut();$('dash').innerHTML='';$('loginBox').hidden=false;reset();$('lgOk').style.display='none'});
+new MutationObserver(()=>{$('fHub').hidden=!!$('dash').children.length}).observe($('dash'),{childList:true});
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-out]'))return;if(sb)await sb.auth.signOut();$('dash').innerHTML='';$('loginBox').hidden=false;$('fHub').hidden=false;reset();$('lgOk').style.display='none'});
 
 /* ===== المتابعة دون دخول ===== */
 try{const l=JSON.parse(localStorage.getItem('famLast')||'null');if(l?.code){$('tkCode').value=l.code;$('tkPhone').value=l.phone||''}}catch(_){}
