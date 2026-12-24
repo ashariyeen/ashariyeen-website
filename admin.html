@@ -215,7 +215,7 @@ const exportCSV=(name,cols,rows)=>{
 const xbtn='<button class="btn ghost" id="xls" type="button">⤓ تصدير إلى Excel</button>';
 
 /* ===== الأقسام ===== */
-const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['kafala','قائمة «اكفل يتيماً»'],['aid','طلبات العلاج'],['messages','الرسائل'],['broadcast','الرسائل الجماعية والتذكير'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['content','محتوى الموقع'],['english','النسخة الإنجليزية'],['users','المستخدمون والصلاحيات'],['audit','سجل النشاط']];
+const TABS=[['overview','نظرة عامة'],['donations','التبرعات'],['campaigns','الحالات والمشاريع'],['registrations','طلبات التسجيل'],['families','الأسر المكفولة'],['kafala','قائمة «اكفل يتيماً»'],['members','الأعضاء والاجتماعات'],['aid','طلبات العلاج'],['messages','الرسائل'],['broadcast','الرسائل الجماعية والتذكير'],['news','الأخبار والأنشطة'],['partners','الشركاء'],['content','محتوى الموقع'],['english','النسخة الإنجليزية'],['users','المستخدمون والصلاحيات'],['audit','سجل النشاط']];
 let camps=[];const campName=id=>camps.find(c=>c.id===id)?.title||id;
 const loadCamps=async()=>{camps=ok(await sb.from('campaigns').select('*').order('sort'))};
 let CN={},cntAt=0;
@@ -390,6 +390,85 @@ V.families=async()=>{
  $('main').onclick=async e=>{
   const ef=e.target.closest('[data-ef]');if(ef){const x=rows.find(r=>r.id===ef.dataset.ef);if(await familyForm({...x,login_email:mail[x.user_id]||'',sponsor_email:mail[x.sponsor_id]||''},false))V.families();return}
   const ev=e.target.closest('[data-ev]');if(ev)familyEvents(rows.find(r=>r.id===ev.dataset.ev))};
+};
+/* الأعضاء والاجتماعات والتعاميم (للمدير فقط) */
+const mb_PORTAL='https://ashariyeen.com/members.html';
+const mb_waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='249'+d.slice(1);else if(d.length===9)d='249'+d;return d};
+const mb_waLink=(p,t)=>{const n=mb_waNum(p);return n?`https://wa.me/${n}?text=${encodeURIComponent(t)}`:''};
+const mb_kt=t=>{try{return new Intl.DateTimeFormat('ar-SD-u-nu-latn',{timeZone:'Africa/Khartoum',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}).format(new Date(t))}catch(_){return fmtD(t)}};
+const mb_toLocalK=t=>t?new Date(new Date(t).getTime()+2*36e5).toISOString().slice(0,16):'';
+const mb_fromLocalK=v=>v?v+':00+02:00':null;
+const mb_MST={scheduled:'قادم',done:'انعقد',cancelled:'أُلغي'};
+const mb_RSP={yes:'سيحضر',no:'اعتذر'};
+const mb_inviteTxt=m=>`السلام عليكم ورحمة الله\nأ. ${m.full_name}، سُجّلتم في بوابة أعضاء منظمة الأشعريين (${m.position}).\nادخلوا من الرابط: ${mb_PORTAL}\nاكتبوا بريدكم ${m.email||''} وسيصلكم كود الدخول.\nفيها بطاقة العضوية، ومواعيد الاجتماعات، والتعاميم.`;
+const mb_meetTxt=(g,m)=>`السلام عليكم ورحمة الله${m?`\nأ. ${m.full_name}`:''}\nنذكّركم باجتماع «${g.title}»\nالموعد: ${mb_kt(g.starts_at)}${g.place?`\nالمكان: ${g.place}`:''}${g.agenda?`\n\nجدول الأعمال:\n${g.agenda}`:''}\n\nنرجو تأكيد الحضور أو الاعتذار من بوابة الأعضاء:\n${mb_PORTAL}`;
+const mb_noticeTxt=n=>`تعميم من الأمانة العامة لمنظمة الأشعريين\n«${n.title}»\n\n${n.body}\n\n${mb_PORTAL}`;
+const mb_mailAll=(rows,subj,body)=>{const em=rows.filter(m=>m.active&&m.email).map(m=>m.email);if(!em.length){toast('لا يوجد أعضاء لهم بريد مسجل.',true);return}
+ location.href=`mailto:?bcc=${encodeURIComponent(em.join(','))}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`};
+const mb_waBtn=(m,t,label='واتساب')=>{const l=mb_waLink(m.phone,t);return l?`<a class="btn ghost sm" href="${esc(l)}" target="_blank" rel="noopener">${label}</a>`:'<span class="sub">بلا هاتف</span>'};
+let mb_mbTab='members';
+V.members=async()=>{
+ let mem,meet,rsvp,nts;
+ try{[mem,meet,rsvp,nts]=await Promise.all([sb.from('members').select('*').order('sort').order('created_at'),sb.from('meetings').select('*').order('starts_at',{ascending:false}),sb.from('meeting_rsvp').select('*'),sb.from('member_notices').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false})].map(p=>p.then(ok)))}
+ catch(err){M(`<div class="phead"><h2>الأعضاء والاجتماعات</h2></div><div class="card empty">تعذر التحميل. إن لم تشغّل ملف <b dir="ltr">update-members.sql</b> في Supabase بعد، فشغّله أولاً ثم أعد فتح هذا القسم.</div>`);return}
+ const act=mem.filter(m=>m.active);
+ const tabs=[['members',`الأعضاء (${ar(act.length)})`],['meetings',`الاجتماعات (${ar(meet.length)})`],['notices',`التعاميم (${ar(nts.length)})`]];
+ const head=`<div class="phead"><h2>الأعضاء والاجتماعات</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="members.html" target="_blank" rel="noopener">فتح بوابة الأعضاء</a><button class="btn gold" id="mbAdd">${mb_mbTab==='members'?'+ إضافة عضو':mb_mbTab==='meetings'?'+ اجتماع جديد':'+ تعميم جديد'}</button></div></div>
+ <div class="tools" style="display:flex;gap:6px;flex-wrap:wrap">${tabs.map(([k,v])=>`<button class="btn ${mb_mbTab===k?'':'ghost '}sm" data-mbt="${k}">${v}</button>`).join('')}</div>`;
+ const rOf=(g,m)=>rsvp.find(r=>r.meeting_id===g.id&&r.member_id===m.id)||{};
+ let body='';
+ if(mb_mbTab==='members'){
+  const noEm=act.filter(m=>!m.email).length;
+  body=`${noEm?`<p class="note" style="color:var(--red)">${ar(noEm)} عضو بلا بريد: لا يستطيعون الدخول إلى البوابة حتى تضيف بريدهم.</p>`:''}
+  <div class="card scroll"><table class="stack"><thead><tr><th>رقم</th><th>العضو</th><th>المنصب</th><th>التواصل</th><th>الحضور</th><th></th></tr></thead><tbody>${mem.map(m=>{const dn=meet.filter(g=>g.status==='done'),at=dn.filter(g=>rOf(g,m).attended).length;return `<tr${m.active?'':' style="opacity:.55"'}>
+  <td><b dir="ltr">${esc(m.member_no)}</b></td><td>${esc(m.full_name)}${m.active?'':'<span class="sub">غير نشط</span>'}<span class="sub">الدورة ${esc(m.term)}</span></td><td>${esc(m.position)}</td>
+  <td>${m.email?`<span class="sub" dir="ltr" style="text-align:end">${esc(m.email)}</span>`:'<span class="sub" style="color:var(--red)">بلا بريد</span>'}${m.phone?`<span class="sub" dir="ltr" style="text-align:end">${esc(m.phone)}</span>`:''}</td>
+  <td>${dn.length?`${ar(at)} من ${ar(dn.length)}`:'—'}</td>
+  <td><div class="nacts">${m.email?mb_waBtn(m,mb_inviteTxt(m),'دعوة للبوابة'):''}<button class="btn ghost sm" data-me="${m.id}">تعديل</button><button class="btn red sm" data-md="${m.id}">حذف</button></div></td></tr>`}).join('')}</tbody></table></div>
+  <p class="note">يدخل العضو إلى البوابة ببريده المسجل هنا فقط، ويصله كود الدخول على البريد. زر «دعوة للبوابة» يفتح واتساب برسالة جاهزة فيها الرابط.</p>`}
+ else if(mb_mbTab==='meetings'){
+  body=meet.length?meet.map(g=>{const rs=act.map(m=>rOf(g,m)),y=rs.filter(r=>r.response==='yes').length,n=rs.filter(r=>r.response==='no').length,att=rs.filter(r=>r.attended).length;
+   return `<div class="card" style="padding:14px 16px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
+   <div><b style="font-size:17px">${esc(g.title)}</b> ${badge(mb_MST,g.status,['scheduled'],['cancelled'])}<span class="sub" style="display:block;margin-top:4px">${mb_kt(g.starts_at)}${g.place?' · '+esc(g.place):''}</span>
+   <span class="sub" style="display:block">${g.status==='done'?`حضر ${ar(att)} من ${ar(act.length)}`:`سيحضر ${ar(y)} · اعتذر ${ar(n)} · لم يرد ${ar(act.length-y-n)}`}</span></div>
+   <div class="nacts"><button class="btn sm" data-gv="${g.id}">${g.status==='done'?'الحضور والمحضر':'الردود والتذكير'}</button>${g.status==='scheduled'?`<button class="btn ghost sm" data-gm="${g.id}">تذكير بالبريد للجميع</button>`:''}<button class="btn ghost sm" data-ge="${g.id}">تعديل</button><button class="btn red sm" data-gd="${g.id}">حذف</button></div></div></div>`}).join(''):'<div class="card empty">لا توجد اجتماعات. أضف أول اجتماع من زر «اجتماع جديد».</div>'}
+ else {
+  body=nts.length?nts.map(n=>`<div class="card" style="padding:14px 16px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${n.pinned?'📌 ':''}${esc(n.title)}</b><span class="sub" style="display:block">${fmtD(n.created_at)}</span></div>
+   <div class="nacts"><button class="btn sm" data-nw="${n.id}">إرسال واتساب</button><button class="btn ghost sm" data-nm="${n.id}">إرسال بالبريد للجميع</button><button class="btn ghost sm" data-ne="${n.id}">تعديل</button><button class="btn red sm" data-nd="${n.id}">حذف</button></div></div>
+   <p style="white-space:pre-line;margin:8px 0 0">${esc(n.body)}</p></div>`).join(''):'<div class="card empty">لا توجد تعاميم.</div>'}
+ M(head+body);
+ const MF=[{k:'full_name',l:'الاسم',req:1},{k:'position',l:'المنصب',req:1,def:'عضواً'},{k:'email',l:'البريد الإلكتروني (للدخول إلى البوابة)',ltr:1,type:'email'},{k:'phone',l:'رقم الواتساب',ltr:1,help:'مثل 0912345678 أو +249912345678'},{k:'term',l:'الدورة',def:'2026م – 2027م'},{k:'sort',l:'الترتيب',type:'number',def:0},{k:'active',l:'عضو نشط (يدخل البوابة وتصله الدعوات)',type:'checkbox'}];
+ const GF=[{k:'title',l:'عنوان الاجتماع',req:1,wide:1},{k:'starts_at',l:'الموعد (بتوقيت السودان)',type:'datetime-local',req:1},{k:'place',l:'المكان'},{k:'agenda',l:'جدول الأعمال',type:'textarea'},{k:'status',l:'الحالة',type:'select',opts:mb_MST,req:1},{k:'minutes',l:'المحضر (يظهر للأعضاء بعد أن تصبح الحالة «انعقد»)',type:'textarea'},{k:'decisions',l:'القرارات',type:'textarea'}];
+ const NF=[{k:'title',l:'عنوان التعميم',req:1,wide:1},{k:'body',l:'نص التعميم',type:'textarea',req:1},{k:'pinned',l:'تثبيت في أعلى التعاميم',type:'checkbox'}];
+ const cleanM=o=>{o.email=o.email?o.email.toLowerCase():null;if(o.email&&!/^\S+@\S+\.\S+$/.test(o.email)){toast('البريد غير صحيح.',true);return false}return o};
+ const cleanG=o=>{o.starts_at=mb_fromLocalK(o.starts_at);return o};
+ const reload=()=>V.members();
+ $('mbAdd').onclick=async()=>{let r;
+  if(mb_mbTab==='members')r=await form('إضافة عضو',MF,{active:true,term:'2026م – 2027م',sort:mem.length+1,position:'عضواً'},async o=>{if(cleanM(o)===false)return false;ok(await sb.from('members').insert(o));toast('أُضيف العضو')});
+  else if(mb_mbTab==='meetings')r=await form('اجتماع جديد',GF,{status:'scheduled'},async o=>{ok(await sb.from('meetings').insert(cleanG(o)));toast('أُضيف الاجتماع. أرسل الدعوة من «الردود والتذكير».')});
+  else r=await form('تعميم جديد',NF,{},async o=>{ok(await sb.from('member_notices').insert(o));toast('نُشر التعميم في البوابة')});
+  if(r)reload()};
+ $('main').onclick=async e=>{const t=e.target.closest('[data-mbt],[data-me],[data-md],[data-ge],[data-gd],[data-gv],[data-gm],[data-ne],[data-nd],[data-nw],[data-nm]');if(!t)return;const d=t.dataset;
+  if(d.mbt){mb_mbTab=d.mbt;return reload()}
+  if(d.me){const m=mem.find(x=>x.id===d.me);if(await form('تعديل '+m.full_name,MF,m,async o=>{if(cleanM(o)===false)return false;ok(await sb.from('members').update(o).eq('id',m.id));toast('حُفظ')}))reload();return}
+  if(d.md){const m=mem.find(x=>x.id===d.md);if(await confirmDel('العضو '+m.full_name)){try{ok(await sb.from('members').delete().eq('id',m.id));toast('حُذف')}catch(err){fail(err,'الحذف')}reload()}return}
+  if(d.ge){const g=meet.find(x=>x.id===d.ge);if(await form('تعديل الاجتماع',GF,{...g,starts_at:mb_toLocalK(g.starts_at)},async o=>{ok(await sb.from('meetings').update(cleanG(o)).eq('id',g.id));toast('حُفظ')}))reload();return}
+  if(d.gd){const g=meet.find(x=>x.id===d.gd);if(await confirmDel('الاجتماع «'+g.title+'»')){try{ok(await sb.from('meetings').delete().eq('id',g.id));toast('حُذف')}catch(err){fail(err,'الحذف')}reload()}return}
+  if(d.gm){const g=meet.find(x=>x.id===d.gm);mb_mailAll(act,'تذكير: '+g.title,mb_meetTxt(g));return}
+  if(d.gv){const g=meet.find(x=>x.id===d.gv),done=g.status==='done';
+   const rows=act.map(m=>{const r=rOf(g,m);return `<tr><td>${esc(m.full_name)}<span class="sub">${esc(m.position)}</span></td><td>${r.response?badge(mb_RSP,r.response,[],['no']):'<span class="sub">لم يرد</span>'}${r.note?`<span class="sub">${esc(r.note)}</span>`:''}</td>
+    <td><label class="chk"><input type="checkbox" data-att="${m.id}"${r.attended?' checked':''}> حضر</label></td><td>${mb_waBtn(m,mb_meetTxt(g,m),r.response?'واتساب':'تذكير واتساب')}</td></tr>`}).join('');
+   const r=await form((done?'الحضور: ':'الردود: ')+g.title,[],{},async()=>{const up=[...document.querySelectorAll('[data-att]')].map(c=>({meeting_id:g.id,member_id:c.dataset.att,attended:c.checked?true:(done?false:null)}));
+     ok(await sb.from('meeting_rsvp').upsert(up,{onConflict:'meeting_id,member_id'}));toast('حُفظ الحضور')},
+    `<p class="note">${mb_kt(g.starts_at)}${g.place?' · '+esc(g.place):''}. «تذكير واتساب» يفتح رسالة جاهزة لكل عضو. علّم من حضر يوم الاجتماع ثم اضغط حفظ.</p><div class="scroll"><table class="stack"><thead><tr><th>العضو</th><th>الرد</th><th>الحضور</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`,null,['حفظ الحضور','إغلاق']);
+   if(r)reload();return}
+  if(d.ne){const n=nts.find(x=>x.id===d.ne);if(await form('تعديل التعميم',NF,n,async o=>{ok(await sb.from('member_notices').update(o).eq('id',n.id));toast('حُفظ')}))reload();return}
+  if(d.nd){const n=nts.find(x=>x.id===d.nd);if(await confirmDel('التعميم «'+n.title+'»')){try{ok(await sb.from('member_notices').delete().eq('id',n.id));toast('حُذف')}catch(err){fail(err,'الحذف')}reload()}return}
+  if(d.nm){const n=nts.find(x=>x.id===d.nm);mb_mailAll(act,'تعميم: '+n.title,mb_noticeTxt(n));return}
+  if(d.nw){const n=nts.find(x=>x.id===d.nw);
+   await form('إرسال التعميم على واتساب',[],{},()=>true,`<p class="note">اضغط زر كل عضو لفتح واتساب برسالة التعميم جاهزة.</p><div class="scroll"><table class="stack"><tbody>${act.map(m=>`<tr><td>${esc(m.full_name)}<span class="sub">${esc(m.position)}</span></td><td>${mb_waBtn(m,mb_noticeTxt(n))}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">أو انسخ النص وأرسله في مجموعة المكتب التنفيذي: <button class="btn ghost sm" type="button" id="cpN">نسخ النص</button></p>`,(e)=>{if(e.target.id==='cpN'){navigator.clipboard?.writeText(mb_noticeTxt(n)).then(()=>toast('نُسخ النص'))}},[null,'إغلاق']);return}
+ };
 };
 /* قائمة «اكفل يتيماً» */
 const KST={waiting:'ينتظر كافلاً',reserved:'محجوز بانتظار التأكيد',sponsored:'مكفول',hidden:'مخفي عن الموقع'};
