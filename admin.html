@@ -142,6 +142,7 @@ dialog:has(.mt){width:min(880px,calc(100% - 20px))}
 .mchk{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}.mchk li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;font-weight:600}
 .mchk li::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;line-height:1}
 .mchk li.ok{background:var(--gl);color:var(--g)}.mchk li.ok::before{content:"✓";background:var(--g)}
+.mchk li.wn{background:color-mix(in srgb,var(--gold) 18%,transparent);color:light-dark(#7a5200,#f0c36a)}.mchk li.wn::before{content:"!";background:var(--gold)}.ocrt{white-space:pre-wrap;font:13px/1.7 inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 0;max-height:220px;overflow:auto}
 .mchk li.no{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)}.mchk li.no::before{content:"✕";background:var(--red)}
 .mlog{margin-top:10px;font-size:13.5px}.mlog summary{cursor:pointer;color:var(--g);font-weight:700}.mlog ul{margin:6px 0 0;padding-inline-start:18px}
 #dlgForm [type=submit]:disabled{opacity:.45;cursor:not-allowed}
@@ -307,6 +308,7 @@ const matchDlg=async(x,rows,reload)=>{const bank=x.method==='bank';
  const extra=`<div class="mt">${bank?`<div class="mtpic">${url?(pdf?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">فتح الإشعار (PDF)</a>`:`<a href="${esc(url)}" target="_blank" rel="noopener" title="فتح بالحجم الكامل"><img src="${esc(url)}" alt="صورة إشعار الدفع"></a>`):'<div class="empty">لم يرفع المتبرع صورة الإشعار بعد.</div>'}</div>`:''}
  <div><h4>ما سجّله المتبرع</h4><table class="mtt"><tbody>${row('مبلغ التبرع','<b>'+sdg(x.amount)+'</b>')}${bank?row('المبلغ المحوَّل',x.paid_amount?sdg(x.paid_amount):'')+row('رقم العملية',x.txn_no?`<b dir="ltr">${esc(x.txn_no)}</b>`:'')+row('تاريخ التحويل',fmtD(x.paid_on))+row('اسم المحوِّل',esc(x.payer_name||''))+row('وقت إرسال الإشعار',x.receipt_at?fmtD(x.receipt_at)+' '+new Date(x.receipt_at).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'}):''):''}${row('تاريخ التبرع',fmtD(x.created_at))}${row('المتبرع',esc(x.donor_name||'')+' <span dir="ltr">'+esc(x.phone||'')+'</span>')}</tbody></table></div></div>
  <h4 style="margin:14px 0 6px">نتيجة المطابقة</h4><ul class="mchk" id="mChk"></ul>
+ ${x.ocr_text?`<details class="mlog"><summary>النص الذي قرأه الموقع من صورة الإشعار</summary><pre class="ocrt" dir="auto">${esc(x.ocr_text)}</pre></details>`:''}
  ${log.length?`<details class="mlog"><summary>سجل هذا التبرع (${ar(log.length)})</summary><ul>${log.map(l=>`<li><b>${LA[l.action]||esc(l.action)}</b> · ${fmtD(l.at)}${l.actor_email?' · '+esc(l.actor_email):''}${l.detail?.reason?' · '+esc(l.detail.reason):''}</li>`).join('')}</ul></details>`:''}
  ${bank&&x.receipt_at&&x.rv_status!=='rejected'?'<p style="margin:10px 0 0"><button class="btn red sm" type="button" data-rj>رفض الإشعار وإبلاغ المتبرع</button></p>':''}`;
  const F=[{k:'bank_txn',l:bank?'رقم العملية كما في كشف الحساب البنكي':'رقم سند القبض',req:1,ltr:1,help:bank?'انسخه من كشف الحساب أو تطبيق البنك، لا من إشعار المتبرع.':''},
@@ -323,6 +325,7 @@ const matchDlg=async(x,rows,reload)=>{const bank=x.method==='bank';
   const L=[];
   if(bank){L.push([!!(x.txn_no&&x.receipt_path),'المتبرع أرسل رقم العملية وصورة الإشعار']);
    L.push([x.rv_status!=='rejected','الإشعار غير مرفوض سابقاً']);
+   if(x.ocr_status)L.push([true,x.ocr_status==='matched'?'قرأ الموقع صورة الإشعار ووجد فيها رقم العملية والمبلغ وحساب المنظمة':x.ocr_status==='unclear'?'صورة الإشعار غير واضحة للقراءة الآلية: راجعها بعينك جيداً':'لم تُقرأ صورة الإشعار آلياً: راجعها بعينك جيداً',x.ocr_status==='matched'?'':'w']);
    L.push([!dupTx,dupTx?'رقم العملية الذي أرسله المتبرع مستخدم في تبرع آخر':'رقم العملية غير مستخدم في تبرع آخر']);
    L.push([!dupImg,dupImg?'صورة الإشعار نفسها مرفوعة لتبرع آخر':'صورة الإشعار غير مكررة']);
    L.push([!!t&&t===ntx(x.txn_no),!t?'اكتب رقم العملية من كشف الحساب':t===ntx(x.txn_no)?'رقم العملية في الكشف يطابق رقم المتبرع':'رقم العملية في الكشف لا يطابق رقم المتبرع'])}
@@ -332,7 +335,7 @@ const matchDlg=async(x,rows,reload)=>{const bank=x.method==='bank';
   const d0=(x.created_at||'').slice(0,10);
   L.push([!!d&&d<=today()&&d>=d0,'تاريخ الوصول بين تاريخ التبرع واليوم']);
   L.push([c,bank?'راجعتَ كشف الحساب بنفسك':'سلّمت سند القبض']);
-  $('mChk').innerHTML=L.map(([v,l])=>`<li class="${v?'ok':'no'}">${esc(l)}</li>`).join('');
+  $('mChk').innerHTML=L.map(([v,l,c])=>`<li class="${c==='w'?'wn':v?'ok':'no'}">${esc(l)}</li>`).join('');
   sv.disabled=!L.every(v=>v[0])};
  fm.addEventListener('input',chk);fm.addEventListener('change',chk);chk();
  const r=await p;
