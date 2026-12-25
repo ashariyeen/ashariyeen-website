@@ -1353,8 +1353,7 @@ $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  if(error){console.warn(error);return msg(/limit|حد/i.test(error.message||'')?'سُجّلت تبرعات كثيرة بهذا الرقم اليوم. إن كنت تريد تبرعاً آخر، فتواصل معنا مباشرة.':'تعذر تسجيل التبرع الآن. حاول مرة أخرى بعد قليل أو تواصل معنا.')}
  try{localStorage.setItem('ash_donor',JSON.stringify({dName:$('dName').value.trim(),dPhone:ph,dEmail:$('dEmail').value.trim()}))}catch(_){}
  [...$('dSteps').children].forEach((li,i)=>li.className=i<2?'done':'on');$('dBack').hidden=true;$('dStep2').hidden=true;
- msg(`جزاك الله خيراً. سُجّل تعهدك بمبلغ ${sdg(a)} لـ«${t}». رقمك المرجعي: ${data}. ${pm==='bank'?'اكتب هذا الرقم في خانة الملاحظات عند التحويل.':'يظهر التبرع في حسابك بعد أن تؤكد المنظمة استلامه.'}`);
- $('donOk').insertAdjacentHTML('beforeend',` <button class="cpy light" type="button" data-copy="${esc(data)}">نسخ الرقم المرجعي</button>`);
+ msg(`جزاك الله خيراً. سُجّل تعهدك بمبلغ ${sdg(a)} لـ«${t}». ${pm==='bank'?'':'يظهر التبرع في حسابك بعد أن تؤكد المنظمة استلامه.'}`);
  if($('dRem').checked){const em=$('dEmail').value.trim();if(em){let uid=null;try{uid=(await sb.auth.getUser()).data?.user?.id||null}catch(_){}
    const {error:re}=await sb.from('reminders').insert({user_id:uid,name:$('dName').value.trim()||null,email:em.toLowerCase(),whatsapp:ph,campaign_id:$('dProj').value||null,amount:a,day_of_month:Math.min(new Date().getDate(),28)});
    if(!re)$('donOk').insertAdjacentText('beforeend',` سنذكّرك بهذا التبرع يوم ${Math.min(new Date().getDate(),28)} من كل شهر.`)}}
@@ -1702,7 +1701,7 @@ const uLabel=u=>u.email||(u.phone?'+'+String(u.phone).replace(/^\+/,''):'');
 const ubar=(t,sub,ic,st)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div>${st?`<div class="ust">${st.map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div>`:''}<button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>`;
 const dItem=x=>{const u=x.donation_uses||[],usd=u.reduce((a,v)=>a+ +v.amount,0),st=x.status,cx=st==='cancelled',got=['confirmed','spent'].includes(st),p=pct(usd,+x.amount);
  const rj=x.rv_status==='rejected',s2=got?'on':rj?'bad':x.receipt_at?'wait':'',s3=st==='spent'||usd>0?'on':'';
- return `<article class="dit${cx?' cx':''}"><div class="dh"><div><b>${esc(names[x.campaign_id]||x.campaign_id)}</b><small>${fmtD(x.created_at)} · الرقم المرجعي <bdi dir="ltr">${esc(x.ref||'')}</bdi>${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</small></div><strong>${sdg(x.amount)}</strong></div>
+ return `<article class="dit${cx?' cx':''}"><div class="dh"><div><b>${esc(names[x.campaign_id]||x.campaign_id)}</b><small>${fmtD(x.created_at)}${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</small></div><strong>${sdg(x.amount)}</strong></div>
  ${cx?'<p class="note" style="margin:0">أُلغي هذا التبرع.</p>':`<ol class="dtrk"><li class="on">سُجّل التعهد</li><li class="${s2}">${s2==='wait'?'إشعارك قيد المراجعة':s2==='bad'?'تعذرت مطابقة الإشعار':'استلمته المنظمة'}</li><li class="${s3}">${usd?`صُرف <bdi dir="ltr">${ar(p)}%</bdi>`:'صُرف للمستفيدين'}</li></ol>`}
  ${u.length?`<ul class="duses">${u.map(v=>`<li><b>${esc(v.note||'صرف')}</b><small>${sdg(v.amount)} · ${fmtD(v.spent_on)}</small></li>`).join('')}</ul>`:''}
  ${rj&&st==='pledged'?`<p class="rbad">لم نتمكن من مطابقة إشعارك: ${esc(x.rv_note||'')}</p>`:''}${st==='pledged'&&x.method==='bank'&&(!x.receipt_at||rj)?`<button class="btn ghost sm" type="button" data-rc="${esc(x.ref)}|${esc(x.phone||'')}|${esc(String(x.amount||''))}" data-why="${rj?esc(x.rv_note||''):''}">${rj?'أرسل إشعاراً جديداً':'أرسل إشعار الدفع'}</button>`:''}</article>`};
