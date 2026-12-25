@@ -134,6 +134,18 @@ dialog::backdrop{background:rgba(10,18,6,.55)}
 .x{background:none;border:0;color:inherit;font-size:26px;cursor:pointer;min-width:42px;min-height:42px}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.fgrid .wide{grid-column:1/-1}
 .chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+dialog:has(.mt){width:min(880px,calc(100% - 20px))}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px;align-items:start}.mt:not(:has(.mtpic)){grid-template-columns:1fr}
+.mt h4,#dlgForm h4{margin:0 0 6px;font-size:15px;color:var(--g)}
+.mtpic{border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;place-items:center;min-height:180px;overflow:hidden}.mtpic img{display:block;max-width:100%;max-height:420px;object-fit:contain}
+.mtt{width:100%;border-collapse:collapse;font-size:14px}.mtt th,.mtt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}.mtt th{color:var(--mute);font-weight:600;width:42%}
+.mchk{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}.mchk li{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;font-weight:600}
+.mchk li::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;line-height:1}
+.mchk li.ok{background:var(--gl);color:var(--g)}.mchk li.ok::before{content:"✓";background:var(--g)}
+.mchk li.no{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)}.mchk li.no::before{content:"✕";background:var(--red)}
+.mlog{margin-top:10px;font-size:13.5px}.mlog summary{cursor:pointer;color:var(--g);font-weight:700}.mlog ul{margin:6px 0 0;padding-inline-start:18px}
+#dlgForm [type=submit]:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){.mt{grid-template-columns:1fr}}
 .dacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 30px);background:var(--gd);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:50}
@@ -159,7 +171,7 @@ const sdg=n=>ar(n)+' ج.س';
 const fmtD=s=>{if(!s)return '';const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T00:00':s);return isNaN(d)?'':d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let tt;const toast=(t,bad)=>{const el=$('toast');{const d=[...document.querySelectorAll('dialog[open]')].pop();const host=d||document.body;if(el.parentElement!==host)host.appendChild(el)}el.textContent=t;el.className='toast'+(bad?' bad':'');el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,3800)};
-const fail=(err,what)=>{console.warn(err);toast(`تعذر ${what}: ${err?.message||'خطأ غير معروف'}`,true)};
+const fail=(err,what)=>{console.warn(err);let m=err?.message||'خطأ غير معروف';if(/donations_bank_txn_uq/.test(m))m='رقم سند القبض أو رقم العملية مستخدم في تبرع آخر';toast(`تعذر ${what}: ${m}`,true)};
 const opts=(o,sel,blank)=>(blank?`<option value="">${esc(blank)}</option>`:'')+Object.entries(o).map(([k,v])=>`<option value="${esc(k)}"${k===String(sel??'')?' selected':''}>${esc(v)}</option>`).join('');
 
 const KIND={urgent:'حالة عاجلة',project:'مشروع',waqf:'وقف',general:'تبرع عام',deduct:'استقطاع'};
@@ -253,7 +265,7 @@ V.overview=async()=>{
   sb.from('families').select('id',{count:'exact',head:true}).eq('status','active'),
   sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
  const ds=d.error?[]:d.data||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
- const rev=ds.filter(x=>x.status==='pledged'&&x.receipt_at),pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
+ const rev=ds.filter(x=>x.status==='pledged'&&x.receipt_at&&x.rv_status!=='rejected'),pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
  const sum=a=>a.reduce((s,x)=>s+ +x.amount,0);
  let pwSet=false;try{pwSet=localStorage.getItem('admPw')==='1'}catch(_){}
  M(`<div class="phead"><h2>نظرة عامة</h2></div>
@@ -275,38 +287,97 @@ V.overview=async()=>{
 
 /* التبرعات */
 let dFilter={st:'',q:''};
+const canVer=()=>['admin','finance','manager'].includes(RL),canDiff=()=>['admin','manager'].includes(RL);
+const ntx=t=>String(t||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase();
+const stCell=x=>{const pend=x.status==='pledged';
+ const o=pend?{pledged:DST.pledged,cancelled:DST.cancelled}:RL==='admin'?DST:{confirmed:DST.confirmed,spent:DST.spent};
+ const sel=x.status==='cancelled'?`<span class="badge off">${DST.cancelled}</span>`:`<select data-st="${x.id}" aria-label="حالة التبرع">${opts(o,x.status)}</select>`;
+ if(pend)return sel+(canVer()?`<button class="btn sm${x.receipt_at&&x.rv_status!=='rejected'||x.method!=='bank'?'':' ghost'}" type="button" data-mt="${x.id}" style="margin-top:6px;display:block">مطابقة وتأكيد</button>`:'');
+ return sel+(x.verified_at?`<span class="sub" style="color:var(--g)">✓ طابقه ${esc(x.verified_email||'')} · ${fmtD(x.verified_at)}</span>`:'')+(x.pledged_amount?`<span class="sub">التعهد كان ${sdg(x.pledged_amount)}</span>`:'')};
+const RJ=['لم يصل المبلغ إلى حساب المنظمة','رقم العملية غير صحيح','المبلغ في الإشعار مختلف','صورة الإشعار غير واضحة','الإشعار لا يخص هذا التبرع'];
+const matchDlg=async(x,rows,reload)=>{const bank=x.method==='bank';
+ const others=rows.filter(r=>r.id!==x.id&&r.status!=='cancelled'&&!(r.status==='pledged'&&r.rv_status==='rejected'));
+ const dupTx=bank&&x.txn_no&&others.some(r=>ntx(r.txn_no)===ntx(x.txn_no)||ntx(r.bank_txn)===ntx(x.txn_no));
+ const dupImg=!!x.receipt_hash&&others.some(r=>r.receipt_hash===x.receipt_hash);
+ let url='';if(x.receipt_path){try{url=ok(await sb.storage.from('receipts').createSignedUrl(x.receipt_path,3600)).signedUrl}catch(e){console.warn(e)}}
+ let log=[];try{log=ok(await sb.from('donation_log').select('*').eq('donation_id',x.id).order('at'))}catch(_){}
+ const pdf=/\.pdf$/i.test(x.receipt_path||'');
+ const row=(l,v)=>`<tr><th>${l}</th><td>${v||'<span class="sub">لم يُذكر</span>'}</td></tr>`;
+ const LA={receipt:'أرسل المتبرع الإشعار',confirm:'أُكِّد الاستلام',reject:'رُفض الإشعار',unconfirm:'أُلغي التأكيد'};
+ const extra=`<div class="mt">${bank?`<div class="mtpic">${url?(pdf?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">فتح الإشعار (PDF)</a>`:`<a href="${esc(url)}" target="_blank" rel="noopener" title="فتح بالحجم الكامل"><img src="${esc(url)}" alt="صورة إشعار الدفع"></a>`):'<div class="empty">لم يرفع المتبرع صورة الإشعار بعد.</div>'}</div>`:''}
+ <div><h4>ما سجّله المتبرع</h4><table class="mtt"><tbody>${row('مبلغ التبرع','<b>'+sdg(x.amount)+'</b>')}${bank?row('المبلغ المحوَّل',x.paid_amount?sdg(x.paid_amount):'')+row('رقم العملية',x.txn_no?`<b dir="ltr">${esc(x.txn_no)}</b>`:'')+row('تاريخ التحويل',fmtD(x.paid_on))+row('اسم المحوِّل',esc(x.payer_name||''))+row('وقت إرسال الإشعار',x.receipt_at?fmtD(x.receipt_at)+' '+new Date(x.receipt_at).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'}):''):''}${row('تاريخ التبرع',fmtD(x.created_at))}${row('المتبرع',esc(x.donor_name||'')+' <span dir="ltr">'+esc(x.phone||'')+'</span>')}</tbody></table></div></div>
+ <h4 style="margin:14px 0 6px">نتيجة المطابقة</h4><ul class="mchk" id="mChk"></ul>
+ ${log.length?`<details class="mlog"><summary>سجل هذا التبرع (${ar(log.length)})</summary><ul>${log.map(l=>`<li><b>${LA[l.action]||esc(l.action)}</b> · ${fmtD(l.at)}${l.actor_email?' · '+esc(l.actor_email):''}${l.detail?.reason?' · '+esc(l.detail.reason):''}</li>`).join('')}</ul></details>`:''}
+ ${bank&&x.receipt_at&&x.rv_status!=='rejected'?'<p style="margin:10px 0 0"><button class="btn red sm" type="button" data-rj>رفض الإشعار وإبلاغ المتبرع</button></p>':''}`;
+ const F=[{k:'bank_txn',l:bank?'رقم العملية كما في كشف الحساب البنكي':'رقم سند القبض',req:1,ltr:1,help:bank?'انسخه من كشف الحساب أو تطبيق البنك، لا من إشعار المتبرع.':''},
+  {k:'bank_amount',l:'المبلغ الوارد فعلاً (ج.س)',type:'number',req:1},{k:'bank_on',l:'تاريخ وصول المبلغ',type:'date',req:1,def:today()},
+  {k:'note',l:'ملاحظة (إلزامية إن اختلف المبلغ)',type:'textarea'},
+  {k:'checked',l:bank?'راجعت كشف الحساب البنكي بنفسي ووجدت المبلغ واسم المحوِّل':'استلمت المبلغ وسلّمت المتبرع سند قبض بهذا الرقم',type:'checkbox',wide:1}];
+ let rej=false;
+ const p=form(`مطابقة تبرع ${x.ref}`,F,{},async o=>{ok(await sb.rpc('verify_donation',{p_id:x.id,p_bank_txn:o.bank_txn,p_bank_amount:o.bank_amount,p_bank_on:o.bank_on,p_checked:o.checked,p_note:o.note}));toast('أُكِّد استلام التبرع'+(x.email?' — وأُرسلت رسالة للمتبرع':''))},extra,
+  (ev,close)=>{if(ev.target.closest('[data-rj]')){rej=true;close()}},['تأكيد الاستلام','إلغاء']);
+ const fm=$('dlgForm'),g=i=>$('f'+i),sv=fm.querySelector('[type=submit]');
+ {const mt=fm.querySelector('.mt'),fg=fm.querySelector('.fgrid');if(mt&&fg){fg.before(mt);fg.insertAdjacentHTML('beforebegin',`<h4 style="margin:16px 0 0">${bank?'ما في كشف الحساب البنكي (تكتبه أنت)':'بيانات الاستلام (تكتبها أنت)'}</h4>`)}}
+ const chk=()=>{const t=ntx(g(0).value),a=Number(g(1).value),d=g(2).value,n=g(3).value.trim(),c=g(4).checked;
+  const dupBank=!!t&&others.some(r=>ntx(r.bank_txn)===t||(r.id!==x.id&&ntx(r.txn_no)===t));
+  const L=[];
+  if(bank){L.push([!!(x.txn_no&&x.receipt_path),'المتبرع أرسل رقم العملية وصورة الإشعار']);
+   L.push([x.rv_status!=='rejected','الإشعار غير مرفوض سابقاً']);
+   L.push([!dupTx,dupTx?'رقم العملية الذي أرسله المتبرع مستخدم في تبرع آخر':'رقم العملية غير مستخدم في تبرع آخر']);
+   L.push([!dupImg,dupImg?'صورة الإشعار نفسها مرفوعة لتبرع آخر':'صورة الإشعار غير مكررة']);
+   L.push([!!t&&t===ntx(x.txn_no),!t?'اكتب رقم العملية من كشف الحساب':t===ntx(x.txn_no)?'رقم العملية في الكشف يطابق رقم المتبرع':'رقم العملية في الكشف لا يطابق رقم المتبرع'])}
+  L.push([!!t&&!dupBank,dupBank?'هذا الرقم مستخدم في تبرع آخر':bank?'رقم العملية لم يُستخدم لتأكيد تبرع آخر':'رقم السند غير مستخدم في تبرع آخر']);
+  const same=a===+x.amount;
+  L.push([a>0&&(same||(canDiff()&&n.length>=5)),!(a>0)?'اكتب المبلغ الوارد':same?'المبلغ الوارد يطابق مبلغ التبرع':canDiff()?(n.length>=5?`المبلغ الوارد يختلف (${sdg(a)} بدل ${sdg(x.amount)}). سيُعتمد المبلغ الوارد مع ملاحظتك`:`المبلغ الوارد يختلف عن مبلغ التبرع (${sdg(x.amount)}). اكتب سبب الفرق في الملاحظة`):'المبلغ الوارد يختلف عن مبلغ التبرع. يعتمد الفرق مدير الموقع أو المدير التنفيذي فقط','warn']);
+  const d0=(x.created_at||'').slice(0,10);
+  L.push([!!d&&d<=today()&&d>=d0,'تاريخ الوصول بين تاريخ التبرع واليوم']);
+  L.push([c,bank?'راجعتَ كشف الحساب بنفسك':'سلّمت سند القبض']);
+  $('mChk').innerHTML=L.map(([v,l])=>`<li class="${v?'ok':'no'}">${esc(l)}</li>`).join('');
+  sv.disabled=!L.every(v=>v[0])};
+ fm.addEventListener('input',chk);fm.addEventListener('change',chk);chk();
+ const r=await p;
+ if(rej){const why=await form(`رفض إشعار التبرع ${x.ref}`,[{k:'r',l:'سبب الرفض (يراه المتبرع في حسابه)',type:'select',opts:Object.fromEntries(RJ.map(v=>[v,v])),req:1},{k:'more',l:'تفاصيل إضافية',type:'textarea'}],{},
+   async o=>{const t=o.r+(o.more?' — '+o.more:'');ok(await sb.rpc('reject_receipt',{p_id:x.id,p_reason:t}));o.t=t},'',null,['رفض الإشعار','إلغاء',1]);
+  if(why){const wa=mb_waLink(x.phone,`السلام عليكم ${x.donor_name||''}، معكم منظمة الأشعريين. راجعنا إشعار تبرعكم رقم ${x.ref}، ولم نتمكن من مطابقته: ${why.t}. نرجو إرسال الإشعار الصحيح من حسابكم في الموقع ashariyeen.com أو الرد على هذه الرسالة. جزاكم الله خيراً.`);
+   await form('رُفض الإشعار',[],{},()=>true,`<p>حُفظ الرفض، ويرى المتبرع السبب في حسابه ويستطيع إرسال إشعار جديد.</p>${wa?`<p><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">إبلاغ المتبرع عبر واتساب</a></p>`:''}`,null,[null,'إغلاق']);
+   reload()}return}
+ if(r)reload()};
 V.donations=async()=>{
  const rows=ok(await sb.from('donations').select('*,donation_uses(id,amount,note,spent_on)').order('created_at',{ascending:false}).limit(1000));
  const draw=()=>{const q=dFilter.q.trim().toLowerCase();
-  const tx={};rows.forEach(x=>{if(x.txn_no){const k=x.txn_no.replace(/\s/g,'');tx[k]=(tx[k]||0)+1}});
-  const list=rows.filter(x=>(!dFilter.st||(dFilter.st==='review'?x.status==='pledged'&&x.receipt_at:x.status===dFilter.st))&&(!q||[x.ref,x.phone,x.donor_name,x.email,x.txn_no].some(v=>String(v||'').toLowerCase().includes(q))));
+  const tx={};rows.forEach(x=>{if(x.txn_no&&x.status!=='cancelled'&&!(x.status==='pledged'&&x.rv_status==='rejected')){const k=x.txn_no.replace(/\s/g,'');tx[k]=(tx[k]||0)+1}});
+  const list=rows.filter(x=>(!dFilter.st||(dFilter.st==='review'?x.status==='pledged'&&x.receipt_at&&x.rv_status!=='rejected':dFilter.st==='rejected'?x.status==='pledged'&&x.rv_status==='rejected':x.status===dFilter.st))&&(!q||[x.ref,x.phone,x.donor_name,x.email,x.txn_no].some(v=>String(v||'').toLowerCase().includes(q))));
   $('dTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرجع</th><th>المتبرع</th><th>الوجهة</th><th>المبلغ</th><th>إشعار الدفع</th><th>الحالة</th><th>المصروف منه</th><th></th></tr></thead><tbody>
   ${list.map(x=>{const used=(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0);return `<tr>
    <td>${fmtD(x.created_at)}</td><td dir="ltr" style="text-align:end"><b>${esc(x.ref)}</b></td>
    <td>${esc(x.donor_name||'—')}<span class="sub" dir="ltr" style="text-align:end">${esc(x.phone)}</span>${x.email?`<span class="sub">${esc(x.email)}</span>`:''}</td>
    <td>${esc(campName(x.campaign_id))}<span class="sub">${esc(METH[x.method]||x.method)}</span></td><td><b>${sdg(x.amount)}</b></td>
-   <td>${x.txn_no?`<span class="sub">رقم العملية</span><b dir="ltr">${esc(x.txn_no)}</b>${tx[x.txn_no.replace(/\s/g,'')]>1?'<span class="sub" style="color:var(--red);font-weight:700">⚠ الرقم مكرر في تبرع آخر</span>':''}${x.receipt_path?` <button class="btn ghost sm" type="button" data-rv="${esc(x.receipt_path)}">عرض الإشعار</button>`:''}`:'—'}</td>
-   <td><select data-st="${x.id}" aria-label="حالة التبرع">${opts(DST,x.status)}</select></td>
+   <td>${x.txn_no?`<span class="sub">رقم العملية</span><b dir="ltr">${esc(x.txn_no)}</b>${tx[x.txn_no.replace(/\s/g,'')]>1?'<span class="sub" style="color:var(--red);font-weight:700">⚠ الرقم مكرر في تبرع آخر</span>':''}${x.receipt_path?` <button class="btn ghost sm" type="button" data-rv="${esc(x.receipt_path)}">عرض الإشعار</button>`:''}`:'—'}${x.status==='pledged'&&x.rv_status==='rejected'?`<span class="sub" style="color:var(--red);font-weight:700">مرفوض: ${esc(x.rv_note||'')}</span>`:x.status==='pledged'&&x.receipt_at?'<span class="sub" style="color:#a8730d;font-weight:700">بانتظار المطابقة</span>':''}</td>
+   <td>${stCell(x)}</td>
    <td>${used?sdg(used):'—'}</td>
-   <td><button class="btn ghost sm" data-use="${x.id}">الصرف</button> <button class="btn ghost sm" data-ed="${x.id}">تعديل</button></td></tr>`}).join('')}</tbody></table>`
+   <td><button class="btn ghost sm" data-use="${x.id}">الصرف</button> <button class="btn ghost sm" data-ed="${x.id}">تعديل</button> <button class="btn ghost sm" data-lg="${x.id}">السجل</button></td></tr>`}).join('')}</tbody></table>`
    :'<div class="empty">لا توجد تبرعات مطابقة.</div>'};
  M(`<div class="phead"><h2>التبرعات</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${xbtn}<button class="btn gold" id="dAdd">+ تسجيل تبرع يدوياً</button></div></div>
- <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt"><option value="">كل الحالات</option><option value="review"${dFilter.st==='review'?' selected':''}>إشعارات تنتظر المراجعة</option>${opts(DST,dFilter.st)}</select></div>
- <div class="card scroll" id="dTable"></div><p class="note">الحالات: «بانتظار الاستلام» عند التسجيل من الموقع ← «استُلم» عند وصول المبلغ ← «صُرف» بعد صرفه كاملاً. المبالغ المستلمة والمصروفة فقط تُحسب في أشرطة التقدم على الموقع. وإن كان للمتبرع بريد، تصله رسالة تلقائية عند تغيير الحالة إلى «استُلم» ثم «صُرف»، فسجّل تفاصيل الصرف قبل تغيير الحالة إلى «صُرف».</p>`);
+ <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt"><option value="">كل الحالات</option><option value="review"${dFilter.st==='review'?' selected':''}>إشعارات تنتظر المطابقة</option><option value="rejected"${dFilter.st==='rejected'?' selected':''}>إشعارات مرفوضة</option>${opts(DST,dFilter.st)}</select></div>
+ <div class="card scroll" id="dTable"></div><p class="note">الحالات: «بانتظار الاستلام» عند التسجيل من الموقع ← «استُلم» بعد المطابقة فقط: اضغط «مطابقة وتأكيد»، واكتب رقم العملية والمبلغ من كشف الحساب البنكي، فلا يُفعَّل التأكيد إلا إذا تطابقت كل البيانات ← «صُرف» بعد صرفه كاملاً. المبالغ المستلمة والمصروفة فقط تُحسب في أشرطة التقدم على الموقع. وإن كان للمتبرع بريد، تصله رسالة تلقائية عند تغيير الحالة إلى «استُلم» ثم «صُرف»، فسجّل تفاصيل الصرف قبل تغيير الحالة إلى «صُرف».</p>`);
  draw();
  $('xls').onclick=()=>exportCSV('التبرعات',[['التاريخ',x=>(x.created_at||'').slice(0,10)],['الرقم المرجعي',x=>x.ref],['المتبرع',x=>x.donor_name],['الهاتف',x=>x.phone],['البريد',x=>x.email],['الوجهة',x=>campName(x.campaign_id)],['المبلغ',x=>x.amount],['طريقة الدفع',x=>METH[x.method]||x.method],['الحالة',x=>DST[x.status]||x.status],['المصروف منه',x=>(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0)],['أين صُرف',x=>(x.donation_uses||[]).map(u=>u.note).join(' | ')]],rows);
  $('dQ').oninput=e=>{dFilter.q=e.target.value;draw()};$('dSt').onchange=e=>{dFilter.st=e.target.value;draw()};
  const campOpts=Object.fromEntries(camps.map(c=>[c.id,(c.kind==='urgent'?'حالة عاجلة: ':'')+c.title]));
  const dFields=[{k:'campaign_id',l:'الوجهة',type:'select',opts:campOpts,req:1,wide:1},{k:'amount',l:'المبلغ (ج.س)',type:'number',req:1},{k:'method',l:'طريقة الدفع',type:'select',opts:METH},
-  {k:'donor_name',l:'اسم المتبرع'},{k:'phone',l:'رقم الهاتف',type:'tel',req:1,ltr:1},{k:'email',l:'البريد الإلكتروني',type:'email',help:'إن كتبته يظهر التبرع في حساب المتبرع عند دخوله بهذا البريد.',ltr:1},{k:'status',l:'الحالة',type:'select',opts:DST}];
+  {k:'donor_name',l:'اسم المتبرع'},{k:'phone',l:'رقم الهاتف',type:'tel',req:1,ltr:1},{k:'email',l:'البريد الإلكتروني',type:'email',help:'إن كتبته يظهر التبرع في حساب المتبرع عند دخوله بهذا البريد.',ltr:1},{k:'status',l:'الحالة',type:'select',opts:DST},{k:'bank_txn',l:'رقم سند القبض أو رقم العملية',ltr:1,help:'إلزامي إذا سجّلت التبرع بحالة «استُلم». لا يُقبل رقم استُخدم في تبرع آخر.'}];
  $('dAdd').onclick=async()=>{if(await form('تسجيل تبرع يدوياً',dFields,{status:'confirmed',method:'office'},async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').insert(o));toast('سُجّل التبرع')}))V.donations()};
  $('dTable').onchange=async e=>{const s=e.target.closest('[data-st]');if(!s)return;
   try{ok(await sb.from('donations').update({status:s.value}).eq('id',s.dataset.st));const x=rows.find(r=>r.id===s.dataset.st);x.status=s.value;toast('حُدّثت الحالة: '+DST[s.value]+(x.email&&['confirmed','spent'].includes(s.value)?' — وأُرسلت رسالة للمتبرع':''));counts()}catch(err){fail(err,'تحديث الحالة')}};
  $('dTable').onclick=async e=>{
+  const mt=e.target.closest('[data-mt]');if(mt){await matchDlg(rows.find(r=>r.id===mt.dataset.mt),rows,()=>V.donations());return}
+  const lg=e.target.closest('[data-lg]');if(lg){const x=rows.find(r=>r.id===lg.dataset.lg);let log=[];try{log=ok(await sb.from('donation_log').select('*').eq('donation_id',x.id).order('at'))}catch(err){return fail(err,'تحميل السجل')}
+   const LA={receipt:'أرسل المتبرع الإشعار',confirm:'أُكِّد الاستلام',reject:'رُفض الإشعار',unconfirm:'أُلغي التأكيد'};
+   await form('سجل التبرع '+x.ref,[],{},()=>true,log.length?`<table><tbody>${log.map(l=>`<tr><td>${fmtD(l.at)} ${new Date(l.at).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${LA[l.action]||esc(l.action)}</b>${l.detail?.reason?'<span class="sub">'+esc(l.detail.reason)+'</span>':''}${l.detail?.bank_txn?'<span class="sub" dir="ltr">'+esc(l.detail.bank_txn)+'</span>':''}${l.detail?.note?'<span class="sub">'+esc(l.detail.note)+'</span>':''}</td><td>${esc(l.actor_email||'المتبرع')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">لا يوجد سجل لهذا التبرع بعد.</p>',null,[null,'إغلاق']);return}
   const rv=e.target.closest('[data-rv]');if(rv){const w=window.open('','_blank');try{const r=ok(await sb.storage.from('receipts').createSignedUrl(rv.dataset.rv,3600));if(w)w.location=r.signedUrl;else location.href=r.signedUrl}catch(err){w?.close();fail(err,'فتح الإشعار')}return}
   const ed=e.target.closest('[data-ed]');if(ed){const x=rows.find(r=>r.id===ed.dataset.ed);
    let del=false;
-   const r=await form('تعديل تبرع '+x.ref,dFields,x,async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').update(o).eq('id',x.id));toast('حُفظ التعديل')},`<p style="margin-top:14px"><button class="btn red sm" type="button" data-del>حذف هذا التبرع</button></p>`,
+   const r=await form('تعديل تبرع '+x.ref,dFields.filter(f=>f.k!=='status'&&f.k!=='bank_txn'),x,async o=>{if(o.email)o.email=o.email.toLowerCase();ok(await sb.from('donations').update(o).eq('id',x.id));toast('حُفظ التعديل')},`<p style="margin-top:14px"><button class="btn red sm" type="button" data-del>حذف هذا التبرع</button></p>`,
     (ev,close)=>{if(ev.target.closest('[data-del]')){del=true;close()}});
    if(del&&await confirmDel('التبرع '+x.ref)){try{ok(await sb.from('donations').delete().eq('id',x.id));toast('حُذف التبرع')}catch(err){fail(err,'الحذف')}}
    if(r||del)V.donations();return}
@@ -689,7 +760,7 @@ V.content=async()=>{
  <p class="note" style="margin-top:-8px">افتح أي قسم لتعديله، ثم اضغط زر الحفظ الخاص به. تظهر التعديلات في الموقع عند تحديث الصفحة.</p>
  <div class="card vis"><h3 style="margin:0 0 4px">إظهار وإخفاء أقسام الموقع</h3><p class="note" style="margin:0 0 10px">أطفئ أي قسم لإخفائه من الموقع، ويُخفى معه رابطه في القائمة. يُحفظ التغيير فوراً، ولا تُحذف بيانات القسم، فيعود كما كان عند إظهاره.</p>
   <div class="visg">${SECT.map(([id,l])=>`<label class="sw"><input type="checkbox" data-sec="${id}"${(Array.isArray(C.hidden_sections)?C.hidden_sections:[]).includes(id)?'':' checked'}><i></i><span>${esc(l)}</span></label>`).join('')}</div>
-  <h3 style="margin:16px 0 4px">وجهة زر «تبرّع الآن»</h3><p class="note" style="margin:0 0 8px">الوجهة التي تُختار مسبقاً حين يضغط الزائر «تبرّع الآن» في أعلى الموقع أو الواجهة أو شريط الجوال، مثل كسوة العيد في موسمها. أما أزرار التبرع داخل كل حالة أو مشروع، فتوجّه التبرع إليها مباشرة.</p>
+  <h3 style="margin:16px 0 4px">وجهة زر «تبرّع الآن»</h3><p class="note" style="margin:0 0 8px">حين يضغط الزائر «تبرّع الآن» في أعلى الموقع أو الواجهة أو شريط الجوال، يذهب تبرعه إلى هذه الوجهة وحدها، مثل كسوة العيد في موسمها. أما أزرار التبرع داخل كل حالة أو مشروع، فتوجّه التبرع إلى تلك الحالة أو المشروع وحده.</p>
   <select id="donDef" style="max-width:420px"><option value="general">حيث الحاجة أشد (عام)</option>${Object.entries(campOpts).map(([id,t])=>`<option value="${esc(id)}"${C.donate_default===id?' selected':''}>${esc(t)}</option>`).join('')}</select>
  </div>
  <div class="grid2">

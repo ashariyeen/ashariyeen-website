@@ -836,6 +836,7 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 .dtrk li::before{content:"";position:absolute;top:4px;inset-inline:0;height:4px;border-radius:4px;background:var(--line)}
 .dtrk li.on{color:var(--g);font-weight:700}.dtrk li.on::before{background:var(--g)}
 .dtrk li.wait{color:#a8730d;font-weight:700}.dtrk li.wait::before{background:var(--gold)}
+.dtrk li.bad{color:var(--red);font-weight:700}.dtrk li.bad::before{background:var(--red)}
 .duses{list-style:none;margin:0;padding:0 0 0 0;display:grid;gap:6px;border-inline-start:2px dashed var(--gl);padding-inline-start:12px}
 .duses li{position:relative;font-size:14px}.duses li::before{content:"";position:absolute;inset-inline-start:-18px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--g)}
 .duses li b{display:block}.duses li small{color:var(--mute)}
@@ -910,7 +911,7 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
 .rcpt h4{margin:0 0 4px;font:700 17px "Noto Kufi Arabic",sans-serif;color:var(--g)}.rcpt .note{margin:0 0 6px}
 .rcpt .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
 .rcpt .rok{margin-top:10px;font-weight:700;color:var(--g)}.rcpt .rok.bad{color:var(--red)}
-.rcpt.done{border-style:solid}
+.rcpt.done{border-style:solid}.rcpt .wide{grid-column:1/-1}.rcpt .rbad,.dit .rbad{margin:0 0 8px;color:var(--red);font-weight:700;font-size:14px}
 @media(max-width:560px){.rcpt .r2{grid-template-columns:1fr}}
 </style>
 <style>
@@ -1333,10 +1334,10 @@ $('dNext').addEventListener('click',()=>{const msg=t=>{$('donOk').style.display=
  setTimeout(()=>($('dPhone').value?$('dCons'):$('dName')).focus(),30)});
 $('dBack').addEventListener('click',()=>dStep(1));
 const dFixed=on=>{$('dFix').hidden=!on;$('dPick').hidden=on;$('dQuick').hidden=on;
- if(on)$('dFix').innerHTML=`<small>تبرعك موجّه إلى</small><b>${esc($('dProj').selectedOptions[0]?.textContent||'')}</b><button type="button" id="dFixCh">اختيار وجهة أخرى</button>`};
+ if(on)$('dFix').innerHTML=`<small>تبرعك موجّه إلى</small><b>${esc($('dProj').selectedOptions[0]?.textContent||'')}</b>`};
 $('dFix').addEventListener('click',e=>{if(e.target.id==='dFixCh')dFixed(false)});
 $('dSum').addEventListener('click',e=>{if(e.target.id==='dEdit')dStep(1)});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-donate]');if(!t)return;e.preventDefault();const dd=C.donate_default&&dHas(C.donate_default)?C.donate_default:'general',v=t.dataset.donate||dd,fx=!!t.dataset.donate&&!['general','deduct'].includes(t.dataset.donate)&&dHas(t.dataset.donate);$('dProj').value=v;if(v==='deduct'){$('pmDeduct').checked=true;setPay()}const p=projects.find(x=>x.id===v);const am=+t.dataset.amt||(p&&p.price);$('dAmt').value=am||'';$('dAmt').dispatchEvent(new Event('input'));$('donOk').style.display='none';$('rcptBox').innerHTML='';$('donForm').querySelector('[type=submit]').hidden=false;$('dBack').hidden=false;dStep(1);dQuick();dFixed(fx);try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-donate]');if(!t)return;e.preventDefault();const dd=C.donate_default&&dHas(C.donate_default)?C.donate_default:'general',v=t.dataset.donate||dd,fx=dHas(v);$('dProj').value=v;if(v==='deduct'){$('pmDeduct').checked=true;setPay()}const p=projects.find(x=>x.id===v);const am=+t.dataset.amt||(p&&p.price);$('dAmt').value=am||'';$('dAmt').dispatchEvent(new Event('input'));$('donOk').style.display='none';$('rcptBox').innerHTML='';$('donForm').querySelector('[type=submit]').hidden=false;$('dBack').hidden=false;dStep(1);dQuick();dFixed(fx);try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
 $('dClose').addEventListener('click',()=>dlg.close());
 $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  const msg=t=>{$('donOk').style.display='block';$('donOk').textContent=t};
@@ -1357,7 +1358,7 @@ $('donForm').addEventListener('submit',async e=>{e.preventDefault();
  if($('dRem').checked){const em=$('dEmail').value.trim();if(em){let uid=null;try{uid=(await sb.auth.getUser()).data?.user?.id||null}catch(_){}
    const {error:re}=await sb.from('reminders').insert({user_id:uid,name:$('dName').value.trim()||null,email:em.toLowerCase(),whatsapp:ph,campaign_id:$('dProj').value||null,amount:a,day_of_month:Math.min(new Date().getDate(),28)});
    if(!re)$('donOk').insertAdjacentText('beforeend',` سنذكّرك بهذا التبرع يوم ${Math.min(new Date().getDate(),28)} من كل شهر.`)}}
- if(pm==='bank'){btn.hidden=true;rcptForm($('rcptBox'),data,ph)}});
+ if(pm==='bank'){btn.hidden=true;rcptForm($('rcptBox'),data,ph,null,a,$('dName').value.trim())}});
 
 /* نافذة الرسائل */
 const mdlg=$('msgDlg');
@@ -1565,32 +1566,43 @@ $('dnEmail').addEventListener('input',()=>{if(!$('dnECodeRow').hidden){$('dnECod
 
 /* إشعار الدفع: رقم العملية + صورة الإشعار */
 const shrinkImg=f=>new Promise(res=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type))return res(f);const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);c.toBlob(b=>res(b&&b.size<f.size?b:f),'image/jpeg',.85)};img.onerror=()=>res(f);img.src=URL.createObjectURL(f)});
-function rcptForm(box,ref,phone,onDone){
+const fHash=async f=>{try{const b=await f.arrayBuffer(),h=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){return null}};
+const isoDay=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function rcptForm(box,ref,phone,onDone,amt,payer,why){
  box.innerHTML=`<div class="rcpt"><h4>الخطوة الأخيرة: أرسل إشعار الدفع</h4>
- <p class="note">بعد التحويل من تطبيق «بنكك» أو أي تطبيق بنكي، اكتب رقم العملية وارفع صورة الإشعار. يطابقه فريق المنظمة مع كشف الحساب، ثم يؤكد تبرعك${''} وتصلك رسالة بذلك.</p>
+ ${why?`<p class="rbad">لم نتمكن من مطابقة إشعارك السابق: ${esc(why)}. أرسل الإشعار الصحيح.</p>`:''}
+ <p class="note">بعد التحويل من تطبيق «بنكك» أو أي تطبيق بنكي، اكتب بيانات التحويل كما في الإشعار وارفع صورته. يطابقها فريق المنظمة مع كشف الحساب البنكي، ولا يُؤكَّد تبرعك إلا بعد وصول المبلغ فعلاً، ثم تصلك رسالة بذلك.</p>
  <div class="r2"><div><label for="rTxn_${ref}">رقم العملية</label><input id="rTxn_${ref}" data-r="txn" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="60"></div>
- <div><label for="rFile_${ref}">صورة إشعار الدفع</label><input id="rFile_${ref}" data-r="file" type="file" accept="image/*,application/pdf"></div></div>
+ <div><label for="rAmt_${ref}">المبلغ المحوَّل (ج.س)</label><input id="rAmt_${ref}" data-r="amt" dir="ltr" inputmode="decimal" value="${amt?esc(String(amt)):''}"></div>
+ <div><label for="rDay_${ref}">تاريخ التحويل</label><input id="rDay_${ref}" data-r="day" type="date" dir="ltr" value="${isoDay()}" max="${isoDay()}"></div>
+ <div><label for="rPay_${ref}">اسم صاحب الحساب المحوِّل</label><input id="rPay_${ref}" data-r="payer" maxlength="120" value="${esc(payer||'')}"></div>
+ <div class="wide"><label for="rFile_${ref}">صورة إشعار الدفع</label><input id="rFile_${ref}" data-r="file" type="file" accept="image/*,application/pdf"></div></div>
  <p style="margin:12px 0 0"><button class="btn" type="button" data-r="send">إرسال الإشعار</button></p><div class="rok" role="status"></div></div>`;
  const q=k=>box.querySelector(`[data-r=${k}]`),out=box.querySelector('.rok');
  const say=(t,bad)=>{out.textContent=t;out.classList.toggle('bad',!!bad)};
- q('send').onclick=async()=>{const txn=q('txn').value.trim(),f=q('file').files[0];
+ q('send').onclick=async()=>{const txn=q('txn').value.trim(),f=q('file').files[0],pa=Number(String(q('amt').value).replace(/[^\d.]/g,'')),day=q('day').value,pay=q('payer').value.trim();
   if(!txn)return say('اكتب رقم العملية كما يظهر في الإشعار.',1);
+  if(!(pa>0))return say('اكتب المبلغ الذي حوّلته كما في الإشعار.',1);
+  if(!day)return say('اختر تاريخ التحويل.',1);
+  if(!pay)return say('اكتب اسم صاحب الحساب الذي حوّلت منه.',1);
   if(!f)return say('ارفع صورة إشعار الدفع (لقطة شاشة من التطبيق).',1);
   if(f.size>5*1024*1024)return say('حجم الملف أكبر من 5 ميغابايت. خذ لقطة شاشة للإشعار وارفعها.',1);
   if(!sb)return say('نسخة تجريبية: لم يُرسل الإشعار.');
   const b=q('send');b.disabled=true;say('جارٍ رفع الإشعار…');
-  try{const body=await shrinkImg(f),ext=body!==f?'jpg':((f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg');
+  try{const hash=await fHash(f),body=await shrinkImg(f),ext=body!==f?'jpg':((f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg');
    const path=`${String(ref).toUpperCase()}/${crypto.randomUUID?crypto.randomUUID():Date.now()}.${ext}`;
    const up=await sb.storage.from('receipts').upload(path,body,{contentType:body.type||f.type||'application/octet-stream'});if(up.error)throw up.error;
-   const {error}=await sb.rpc('submit_receipt',{p_ref:ref,p_phone:phone,p_txn:txn,p_path:path});if(error)throw error;
+   let {error}=await sb.rpc('submit_receipt_v2',{p_ref:ref,p_phone:phone,p_txn:txn,p_path:path,p_amount:pa,p_paid_on:day,p_payer:pay,p_hash:hash});
+   if(error&&(error.code==='PGRST202'||/submit_receipt_v2/.test(error.message||'')))({error}=await sb.rpc('submit_receipt',{p_ref:ref,p_phone:phone,p_txn:txn,p_path:path}));
+   if(error)throw error;
    box.querySelector('.rcpt').classList.add('done');
-   box.querySelector('.rcpt').innerHTML=`<h4>وصل إشعارك، جزاك الله خيراً</h4><p class="note" style="margin:0">رقم العملية <b dir="ltr">${esc(txn)}</b> قيد المراجعة. سيؤكد فريق المنظمة تبرعك بعد مطابقته${''}، ويظهر في حسابك.</p>`;
+   box.querySelector('.rcpt').innerHTML=`<h4>وصل إشعارك، جزاك الله خيراً</h4><p class="note" style="margin:0">رقم العملية <b dir="ltr">${esc(txn)}</b> قيد المراجعة. سيؤكد فريق المنظمة تبرعك بعد مطابقته مع كشف الحساب، ويظهر في حسابك.</p>`;
    if(onDone)onDone()}
   catch(err){console.warn(err);b.disabled=false;const m=err?.message||'';
-   say(/مسبقاً/.test(m)?'هذا التبرع مؤكد مسبقاً، ولا يحتاج إشعاراً.':/لم نجد/.test(m)?'لم نجد التبرع. تأكد من رقم الهاتف أو تواصل معنا.':/limit/i.test(m)?'أرسلت إشعاراً قبل لحظات. انتظر دقيقة ثم حاول مرة أخرى.':'تعذر إرسال الإشعار. تأكد من الاتصال وحاول مرة أخرى.',1)}}}
+   say(/مسبقاً لتبرع/.test(m)?'صورة الإشعار هذه أُرسلت مسبقاً لتبرع آخر. ارفع إشعار هذا التحويل.':/مستخدم في تبرع/.test(m)?'رقم العملية هذا مستخدم في تبرع آخر. تأكد منه أو تواصل معنا.':/مسبقاً/.test(m)?'هذا التبرع مؤكد مسبقاً، ولا يحتاج إشعاراً.':/لم نجد/.test(m)?'لم نجد التبرع. تأكد من رقم الهاتف أو تواصل معنا.':/limit/i.test(m)?'أرسلت إشعاراً قبل لحظات. انتظر دقيقة ثم حاول مرة أخرى.':/تاريخ/.test(m)?'تاريخ التحويل غير صحيح.':'تعذر إرسال الإشعار. تأكد من الاتصال وحاول مرة أخرى.',1)}}}
 const rcd=$('rcDlg');$('rcClose').onclick=()=>rcd.close();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const [ref,ph]=b.dataset.rc.split('|');
- rcptForm($('rcBody'),ref,ph,()=>{b.remove();if(sb)sb.auth.getSession().then(({data})=>data.session&&loadAccount(data.session.user))});try{rcd.showModal()}catch(_){rcd.setAttribute('open','')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const [ref,ph,am]=b.dataset.rc.split('|');
+ rcptForm($('rcBody'),ref,ph,()=>{b.remove();if(sb)sb.auth.getSession().then(({data})=>data.session&&loadAccount(data.session.user))},am,'',b.dataset.why||'');try{rcd.showModal()}catch(_){rcd.setAttribute('open','')}});
 /* روابط الأقسام: تمرير سلس دون إضافة # إلى العنوان، فيُحدَّث الموقع مباشرة عند الضغط على Enter */
 const cleanUrl=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hasAttribute('data-donate'))return;
@@ -1658,11 +1670,11 @@ const renderDnCamps=()=>{const box=$('dnCamps');if(!box)return;
 const uLabel=u=>u.email||(u.phone?'+'+String(u.phone).replace(/^\+/,''):'');
 const ubar=(t,sub,ic,st)=>`<div class="ubar"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${I[ic]||I.user}</svg></span><div class="who"><b>${t}</b><small dir="auto">${sub}</small></div>${st?`<div class="ust">${st.map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div>`:''}<button class="btn ghost" type="button" data-out>تسجيل الخروج</button></div>`;
 const dItem=x=>{const u=x.donation_uses||[],usd=u.reduce((a,v)=>a+ +v.amount,0),st=x.status,cx=st==='cancelled',got=['confirmed','spent'].includes(st),p=pct(usd,+x.amount);
- const s2=got?'on':x.receipt_at?'wait':'',s3=st==='spent'||usd>0?'on':'';
+ const rj=x.rv_status==='rejected',s2=got?'on':rj?'bad':x.receipt_at?'wait':'',s3=st==='spent'||usd>0?'on':'';
  return `<article class="dit${cx?' cx':''}"><div class="dh"><div><b>${esc(names[x.campaign_id]||x.campaign_id)}</b><small>${fmtD(x.created_at)} · الرقم المرجعي <bdi dir="ltr">${esc(x.ref||'')}</bdi>${x.txn_no?' · رقم العملية <bdi dir="ltr">'+esc(x.txn_no)+'</bdi>':''}</small></div><strong>${sdg(x.amount)}</strong></div>
- ${cx?'<p class="note" style="margin:0">أُلغي هذا التبرع.</p>':`<ol class="dtrk"><li class="on">سُجّل التعهد</li><li class="${s2}">${s2==='wait'?'إشعارك قيد المراجعة':'استلمته المنظمة'}</li><li class="${s3}">${usd?`صُرف <bdi dir="ltr">${ar(p)}%</bdi>`:'صُرف للمستفيدين'}</li></ol>`}
+ ${cx?'<p class="note" style="margin:0">أُلغي هذا التبرع.</p>':`<ol class="dtrk"><li class="on">سُجّل التعهد</li><li class="${s2}">${s2==='wait'?'إشعارك قيد المراجعة':s2==='bad'?'تعذرت مطابقة الإشعار':'استلمته المنظمة'}</li><li class="${s3}">${usd?`صُرف <bdi dir="ltr">${ar(p)}%</bdi>`:'صُرف للمستفيدين'}</li></ol>`}
  ${u.length?`<ul class="duses">${u.map(v=>`<li><b>${esc(v.note||'صرف')}</b><small>${sdg(v.amount)} · ${fmtD(v.spent_on)}</small></li>`).join('')}</ul>`:''}
- ${st==='pledged'&&!x.receipt_at&&x.method==='bank'?`<button class="btn ghost sm" type="button" data-rc="${esc(x.ref)}|${esc(x.phone||'')}">أرسل إشعار الدفع</button>`:''}</article>`};
+ ${rj&&st==='pledged'?`<p class="rbad">لم نتمكن من مطابقة إشعارك: ${esc(x.rv_note||'')}</p>`:''}${st==='pledged'&&x.method==='bank'&&(!x.receipt_at||rj)?`<button class="btn ghost sm" type="button" data-rc="${esc(x.ref)}|${esc(x.phone||'')}|${esc(String(x.amount||''))}" data-why="${rj?esc(x.rv_note||''):''}">${rj?'أرسل إشعاراً جديداً':'أرسل إشعار الدفع'}</button>`:''}</article>`};
 const renderDonorLive=(user,gifts)=>{$('donorInTxt').innerHTML=`أنت داخل حسابك: <bdi dir="ltr"><b>${esc(uLabel(user))}</b></bdi> — تفاصيل حسابك أدناه.`;const g=gifts.filter(x=>x.status!=='cancelled');
  const tot=g.reduce((s,x)=>s+ +x.amount,0),got=g.filter(x=>x.status!=='pledged').reduce((s,x)=>s+ +x.amount,0);
  const used=g.reduce((s,x)=>s+(x.donation_uses||[]).reduce((a,u)=>a+ +u.amount,0),0);
@@ -1700,7 +1712,7 @@ const loadAccount=async user=>{
  if(pr.data?.full_name&&!$('dName').value)$('dName').value=pr.data.full_name;
  await sb.rpc('claim_my_donations');
  const [d,sp,rm]=await Promise.all([
-  sb.from('donations').select('id,ref,amount,status,method,phone,txn_no,receipt_at,campaign_id,created_at,donation_uses(amount,note,spent_on)').order('created_at',{ascending:false}),
+  sb.from('donations').select('id,ref,amount,status,method,phone,txn_no,receipt_at,rv_status,rv_note,campaign_id,created_at,donation_uses(amount,note,spent_on)').order('created_at',{ascending:false}).then(r=>r.error?sb.from('donations').select('id,ref,amount,status,method,phone,txn_no,receipt_at,campaign_id,created_at,donation_uses(amount,note,spent_on)').order('created_at',{ascending:false}):r),
   sb.rpc('my_sponsored'),sb.from('reminders').select('*').order('created_at')]);
  renderDonorLive(user,d.data||[]);renderSponsored(sp.error?[]:sp.data||[]);renderReminders(rm.error?[]:rm.data||[]);state.donor=true;show();
  if(justIn){justIn=false;setTimeout(()=>$('portal').scrollIntoView(),100)}};
