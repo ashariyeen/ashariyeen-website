@@ -813,14 +813,14 @@ footer .wrap{padding-inline-end:84px}
 <style>
 dialog.wide{width:min(860px,calc(100% - 16px))}
 fieldset{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin:0 0 12px}legend{font:700 15px "Noto Kufi Arabic",sans-serif;color:var(--g);padding:0 6px}
-.frow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.frow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}.frow3 .wide2{grid-column:span 2}
 .kid{display:grid;grid-template-columns:28px minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.7fr) minmax(0,1.2fr);gap:8px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line)}
 .kid:last-child{border:0}
 .cons{display:flex;gap:9px;align-items:flex-start;font-weight:500;font-size:14.5px;margin:14px 0 0;line-height:1.5}.cons input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--g)}
 .hp{position:absolute!important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}.kid>b{width:28px;height:28px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-size:14px;margin-bottom:9px}
 .kid label{font-size:13px;margin:0 0 4px}.kid input,.kid select{min-height:40px;padding:7px 10px;font-size:15px}
 input[type=file]{padding:6px;font-size:13px}
-@media(max-width:760px){.frow3{grid-template-columns:1fr}.kid{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.kid>b{grid-row:span 3}}
+@media(max-width:760px){.frow3{grid-template-columns:1fr}.frow3 .wide2{grid-column:auto}.kid{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.kid>b{grid-row:span 3}}
 dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 20px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(10,18,6,.6)}
 .dl{padding:24px}.dl h3{display:flex;justify-content:space-between;align-items:center}
@@ -891,10 +891,12 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
  <fieldset><legend>بيانات الأسرة</legend>
   <div class="frow3"><div><label for="fWid">اسم الأرملة / ولي الأمر</label><input id="fWid" required autocomplete="off"></div>
   <div><label for="fPhone">رقم الواتساب</label><input id="fPhone" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxx" required></div>
-  <div><label for="fArea">المحلية / الحي</label><input id="fArea" required></div></div>
+  <div><label for="fNeed">أهم الاحتياجات</label><select id="fNeed"><option>كفالة شهرية</option><option>دعم التعليم</option><option>علاج / دواء</option><option>أكثر من احتياج</option></select></div></div>
+  <div class="frow3"><div><label for="fState">الولاية</label><input id="fState" required autocomplete="address-level1" placeholder="مثل: نهر النيل"></div>
+  <div><label for="fLocal">المحلية</label><input id="fLocal" required autocomplete="address-level2" placeholder="مثل: عطبرة"></div>
+  <div><label for="fHood">الحي</label><input id="fHood" required autocomplete="address-level3" placeholder="مثل: الداخلة"></div></div>
   <div class="frow3"><div><label for="fCount">عدد الأبناء</label><select id="fCount" required></select></div>
-  <div><label for="fNeed">أهم الاحتياجات</label><select id="fNeed"><option>كفالة شهرية</option><option>دعم التعليم</option><option>علاج / دواء</option><option>أكثر من احتياج</option></select></div>
-  <div><label for="fNotes">ملاحظات (اختياري)</label><input id="fNotes"></div></div>
+  <div class="wide2"><label for="fNotes">ملاحظات (اختياري)</label><input id="fNotes"></div></div>
  </fieldset>
  <fieldset><legend>بيانات الأبناء</legend><div id="kids"></div></fieldset>
  <p class="note" style="margin:10px 0 0">المستندات تُحفظ بشكل آمن ولا يطّلع عليها إلا المختصون في المنظمة. الحد الأقصى لكل ملف 5 ميغابايت.</p>
@@ -1401,7 +1403,7 @@ const famFields=()=>[...$('famForm').querySelectorAll('input:not([type=file]):no
 const docName=fid=>fid==='fCert'?'death-certificate':`child-${+fid.slice(2)+1}-id`;
 const showDoc=fid=>{const st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`);if(!st)return;const d=draft.f[fid];
  st.classList.remove('bad');st.textContent=d?`✓ محفوظ: ${d.name}`:'';b?.classList.toggle('saved',!!d)};
-const restoreDraft=()=>{if(draft.v.fCount){$('fCount').value=draft.v.fCount;drawKids()}
+const restoreDraft=()=>{if(draft.v.fArea&&!draft.v.fHood){draft.v.fHood=draft.v.fArea;delete draft.v.fArea}if(draft.v.fCount){$('fCount').value=draft.v.fCount;drawKids()}
  famFields().forEach(x=>{if(draft.v[x.id]!=null&&x.id!=='fCount')x.value=draft.v[x.id]});document.querySelectorAll('#famForm [data-doc]').forEach(x=>showDoc(x.id))};
 $('famForm').addEventListener('input',e=>{const x=e.target;if(!x.id||x.type==='file'||x.type==='checkbox'||x.classList.contains('hp'))return;draft.v[x.id]=x.value;saveDraft()});
 $('famForm').addEventListener('change',e=>{const x=e.target;if(x.id==='fCount'){draft.v.fCount=x.value;saveDraft();restoreDraft()}
@@ -1432,7 +1434,7 @@ $('famForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('
   for(const fid of docs)if(!draft.f[fid]){msg('جارٍ حفظ المستندات…');if(!await saveDoc(fid))return msg('تعذر حفظ أحد المستندات. حاول مرة أخرى.')}
   const kids=Array.from({length:n},(_,i)=>({name:$('kN'+i).value.trim(),nid:$('kI'+i).value.trim(),dob:$('kD'+i).value,gender:$('kG'+i).value,doc:draft.f['kF'+i].path}));
   msg('جارٍ إرسال الطلب…');
-  const row={id:draft.id,guardian_name:$('fWid').value.trim(),phone:$('fPhone').value.trim(),area:$('fArea').value.trim(),orphan_count:n,need:$('fNeed').value,notes:$('fNotes').value.trim()||null,
+  const row={id:draft.id,guardian_name:$('fWid').value.trim(),phone:$('fPhone').value.trim(),area:['fState','fLocal','fHood'].map(k=>$(k).value.trim()).join(' - '),orphan_count:n,need:$('fNeed').value,notes:$('fNotes').value.trim()||null,
    deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:draft.f.fCert.path,children:kids};
   const {error}=await sb.from('registration_requests').insert(row);if(error)throw error;
   const {data:code}=await sb.rpc('my_reg_code',{p_id:row.id,p_phone:row.phone});
