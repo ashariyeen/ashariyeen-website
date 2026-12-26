@@ -1576,19 +1576,24 @@ const isoDay=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4
 /* OCR: read the receipt image and match it before sending */
 const OCR_JS='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
 let ocrLib=null;const loadOcr=()=>ocrLib||(ocrLib=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const sc=document.createElement('script');sc.src=OCR_JS;sc.async=true;sc.onload=()=>window.Tesseract?ok(window.Tesseract):no(new Error('ocr'));sc.onerror=()=>{ocrLib=null;no(new Error('ocr'))};document.head.appendChild(sc)}));
-const ocrRead=async f=>{const T=await loadOcr();const w=await T.createWorker('ara+eng');try{const {data}=await w.recognize(f);return data.text||''}finally{w.terminate()}};
+/* enlarge small screenshots and turn them gray before reading: small text is read far better */
+const ocrPrep=f=>new Promise(ok=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{try{const k=Math.min(3,Math.max(1,1400/im.naturalWidth)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.35)';x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)}catch(_){ok(f)}};im.onerror=()=>{URL.revokeObjectURL(u);ok(f)};im.src=u});
+let ocrImg=null;
+const ocrRead=async(f,lang)=>{const T=await loadOcr();const w=await T.createWorker(lang||'eng');try{const {data}=await w.recognize(ocrImg||f);return data.text||''}finally{w.terminate()}};
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
 const enDig=t=>String(t||'').replace(/[\u0660-\u0669]/g,d=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)).replace(/[\u06f0-\u06f9]/g,d=>'\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.indexOf(d));
 const CONF={O:'0',Q:'0',D:'0',I:'1',L:'1',S:'5',B:'8',Z:'2',G:'6'};
 const flatTx=t=>enDig(t).toUpperCase().replace(/[|!]/g,'1').replace(/[^0-9A-Z]/g,'').replace(/[OQDILSBZG]/g,c=>CONF[c]);
 const arNorm=t=>String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064a');
-const rcCheck=(text,{txn,amt,acc,holder})=>{const t=enDig(text),bad=[];
+/* digits in RTL lines can come out with groups reversed: try every order */
+const lineVars=t=>{const out=[t];t.split(/\n/).forEach(L=>{const g=L.match(/\d[\d.,]*/g)||[];if(!g.length)return;const r=[...g].reverse();out.push(g.join(''),r.join(''),g.join(' '),r.join(' '),...g.map(x=>[...x].reverse().join('')),[...g.join('')].reverse().join(''))});return out};
+const rcCheck=(text,{txn,amt,acc,holder})=>{const t=enDig(text),bad=[],V=lineVars(t);
  if(t.replace(/\s/g,'').length<25||!/\d{4}/.test(t.replace(/[,\s]/g,'')))return {unclear:true,bad};
- const T=flatTx(txn);if(T.length<4||!flatTx(t).includes(T))bad.push('txn');
- const nums=[];(t.match(/\d[\d,.\s]*\d|\d/g)||[]).forEach(m=>{const a=m.replace(/\s/g,'');const v=[a.replace(/,/g,''),a.replace(/[.,](?=\d{3}(\D|$))/g,'').replace(/,/g,'')];v.forEach(x=>{const n=parseFloat(x);if(!isNaN(n))nums.push(n)})});
+ const T=flatTx(txn);if(T.length<4||!V.some(v=>flatTx(v).includes(T)))bad.push('txn');
+ const nums=[];V.flatMap(v=>v.match(/\d[\d,.\s]*\d|\d/g)||[]).forEach(m=>{const a=m.replace(/\s/g,'');const v=[a.replace(/,/g,''),a.replace(/[.,](?=\d{3}(\D|$))/g,'').replace(/,/g,'')];v.forEach(x=>{const n=parseFloat(x);if(!isNaN(n))nums.push(n)})});
  if(!nums.some(n=>Math.abs(n-amt)<0.5))bad.push('amt');
  const A=String(acc||'').replace(/\D/g,''),dig=t.replace(/[\s,.\-*:]/g,'');
- let rec=A.length>=5?dig.includes(A):false;
+ let rec=A.length>=5?(dig.includes(A)||V.some(v=>v.replace(/\D/g,'').includes(A))):false;
  if(!rec&&holder){const ws=arNorm(holder).split(/\s+/).filter(w=>w.length>=3&&w!=='\u0645\u0646\u0638\u0645\u0647'),tx=arNorm(t);rec=ws.length>0&&ws.filter(w=>tx.includes(w)||tx.includes(w.replace(/^\u0627\u0644/,''))).length/ws.length>=0.6}
  if(!rec&&(A.length>=5||holder))bad.push('rec');
  return {unclear:false,bad}};
@@ -1617,8 +1622,11 @@ function rcptForm(box,ref,phone,onDone,amt,payer,why){
   if(!sb)return say('Preview version: the receipt was not sent.');
   const b=q('send');b.disabled=true;say('Reading and checking the receipt image… this may take a few seconds.');
   let ocr='unchecked',otext='';
-  try{otext=await withTimeout(ocrRead(f),45000);ocr='read'}catch(e){console.warn('ocr',e)}
-  if(ocr==='read'){const r=rcCheck(otext,{txn,amt:pa,acc:C.bank_account,holder:C.bank_holder});
+  const opt={txn,amt:pa,acc:C.bank_account,holder:C.bank_holder};let r=null;
+  ocrImg=await ocrPrep(f);
+  try{otext=await withTimeout(ocrRead(f,'eng'),45000);ocr='read';r=rcCheck(otext,opt)}catch(e){console.warn('ocr',e)}
+  if(ocr==='read'&&(r.unclear||r.bad.length)){try{otext+='\n'+await withTimeout(ocrRead(f,'ara'),45000);r=rcCheck(otext,opt)}catch(e){console.warn('ocr ara',e)}}
+  if(ocr==='read'){
    if(r.unclear){tries++;if(tries<2){b.disabled=false;return say('We could not read the receipt image. Upload a clearer screenshot of the whole receipt, without cropping it or photographing the screen with another camera.',1)}ocr='unclear'}
    else if(r.bad.length){b.disabled=false;return say('Receipt not sent: '+r.bad.map(k=>BADMSG[k]).join('; ')+'. Check what you entered or upload the correct receipt. If you are sure, contact us.',1)}
    else ocr='matched'}
