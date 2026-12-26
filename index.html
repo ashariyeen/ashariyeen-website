@@ -1594,7 +1594,7 @@ const rcCheck=(text,{txn,amt,acc,holder})=>{const t=enDig(text),bad=[],V=lineVar
  if(!rec&&holder){const ws=arNorm(holder).split(/\s+/).filter(w=>w.length>=3&&w!=='\u0645\u0646\u0638\u0645\u0647'),tx=arNorm(t);rec=ws.length>0&&ws.filter(w=>tx.includes(w)||tx.includes(w.replace(/^\u0627\u0644/,''))).length/ws.length>=0.6}
  if(!rec&&(A.length>=5||holder))bad.push('rec');
  return {unclear:false,bad}};
-const BADMSG={txn:'رقم العملية الذي كتبته غير موجود في صورة الإشعار',amt:'المبلغ الذي كتبته لا يطابق المبلغ في صورة الإشعار',rec:'الإشعار لا يظهر فيه حساب المنظمة أو اسمها كمستلِم'};
+const BADMSG={txn:'رقم العملية الذي كتبته غير موجود في صورة الإشعار',amt:'المبلغ الذي كتبته غير ظاهر في صورة الإشعار أو لا يطابقه. تأكد أن اللقطة تُظهر الإشعار كاملاً بما فيه سطر المبلغ',rec:'الإشعار لا يظهر فيه حساب المنظمة أو اسمها كمستلِم'};
 function rcptForm(box,ref,phone,onDone,amt,payer,why){
  box.innerHTML=`<div class="rcpt"><h4>الخطوة الأخيرة: أرسل إشعار الدفع</h4>
  ${why?`<p class="rbad">لم نتمكن من مطابقة إشعارك السابق: ${esc(why)}. أرسل الإشعار الصحيح.</p>`:''}
@@ -1625,8 +1625,8 @@ function rcptForm(box,ref,phone,onDone,amt,payer,why){
   if(ocr==='read'&&(r.unclear||r.bad.length)){try{otext+='\n'+await withTimeout(ocrRead(f,'ara'),45000);r=rcCheck(otext,opt)}catch(e){console.warn('ocr ara',e)}}
   if(ocr==='read'){
    if(r.unclear){tries++;if(tries<2){b.disabled=false;return say('لم نستطع قراءة صورة الإشعار. ارفع لقطة شاشة أوضح للإشعار كاملاً، دون قص أو تصوير للشاشة بكاميرا أخرى.',1)}ocr='unclear'}
-   else if(r.bad.includes('txn')){b.disabled=false;return say('لم يُرسل الإشعار: '+r.bad.map(k=>BADMSG[k]).join('، و')+'. راجع ما كتبته أو ارفع الإشعار الصحيح. وإن كنت متأكداً، فتواصل معنا.',1)}
-   else ocr=r.bad.length?'partial':'matched'}
+   else if(r.bad.length){b.disabled=false;return say('لم يُرسل الإشعار: '+r.bad.map(k=>BADMSG[k]).join('، و')+'. راجع ما كتبته أو ارفع الإشعار الصحيح. وإن كنت متأكداً، فتواصل معنا.',1)}
+   else ocr='matched'}
   say('جارٍ رفع الإشعار…');
   try{const hash=await fHash(f),body=await shrinkImg(f),ext=body!==f?'jpg':((f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg');
    const path=`${String(ref).toUpperCase()}/${crypto.randomUUID?crypto.randomUUID():Date.now()}.${ext}`;

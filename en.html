@@ -1600,7 +1600,7 @@ const rcCheck=(text,{txn,amt,acc,holder})=>{const t=enDig(text),bad=[],V=lineVar
  if(!rec&&holder){const ws=arNorm(holder).split(/\s+/).filter(w=>w.length>=3&&w!=='\u0645\u0646\u0638\u0645\u0647'),tx=arNorm(t);rec=ws.length>0&&ws.filter(w=>tx.includes(w)||tx.includes(w.replace(/^\u0627\u0644/,''))).length/ws.length>=0.6}
  if(!rec&&(A.length>=5||holder))bad.push('rec');
  return {unclear:false,bad}};
-const BADMSG={txn:'the transaction number you entered is not on the receipt image',amt:'the amount you entered does not match the amount on the receipt',rec:'the receipt does not show the organization’s account or name as the recipient'};
+const BADMSG={txn:'the transaction number you entered is not on the receipt image',amt:'the amount you entered is not shown on the receipt image or does not match it. Make sure the screenshot shows the whole receipt, including the amount line',rec:'the receipt does not show the organization’s account or name as the recipient'};
 function rcptForm(box,ref,phone,onDone,amt,payer,why){
  box.innerHTML=`<div class="rcpt"><h4>Last step: send your payment receipt</h4>
  ${why?`<p class="rbad">We could not match your previous receipt: ${esc(why)}. Please send the correct receipt.</p>`:''}
@@ -1631,8 +1631,8 @@ function rcptForm(box,ref,phone,onDone,amt,payer,why){
   if(ocr==='read'&&(r.unclear||r.bad.length)){try{otext+='\n'+await withTimeout(ocrRead(f,'ara'),45000);r=rcCheck(otext,opt)}catch(e){console.warn('ocr ara',e)}}
   if(ocr==='read'){
    if(r.unclear){tries++;if(tries<2){b.disabled=false;return say('We could not read the receipt image. Upload a clearer screenshot of the whole receipt, without cropping it or photographing the screen with another camera.',1)}ocr='unclear'}
-   else if(r.bad.includes('txn')){b.disabled=false;return say('Receipt not sent: '+r.bad.map(k=>BADMSG[k]).join('; ')+'. Check what you entered or upload the correct receipt. If you are sure, contact us.',1)}
-   else ocr=r.bad.length?'partial':'matched'}
+   else if(r.bad.length){b.disabled=false;return say('Receipt not sent: '+r.bad.map(k=>BADMSG[k]).join('; ')+'. Check what you entered or upload the correct receipt. If you are sure, contact us.',1)}
+   else ocr='matched'}
   say('Uploading receipt…');
   try{const hash=await fHash(f),body=await shrinkImg(f),ext=body!==f?'jpg':((f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg');
    const path=`${String(ref).toUpperCase()}/${crypto.randomUUID?crypto.randomUUID():Date.now()}.${ext}`;
