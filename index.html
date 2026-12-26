@@ -1583,7 +1583,7 @@ const CONF={O:'0',Q:'0',D:'0',I:'1',L:'1',S:'5',B:'8',Z:'2',G:'6'};
 const flatTx=t=>enDig(t).toUpperCase().replace(/[|!]/g,'1').replace(/[^0-9A-Z]/g,'').replace(/[OQDILSBZG]/g,c=>CONF[c]);
 const arNorm=t=>String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064a');
 /* digits in RTL lines can come out with groups reversed: try every order */
-const numFix=t=>t.replace(/[0-9OoQDIl|SBZ][0-9OoQDIl|SBZ.,]{3,}/g,m=>(m.match(/\d/g)||[]).length>=2?m.replace(/[OoQD]/g,'0').replace(/[Il|]/g,'1').replace(/S/g,'5').replace(/B/g,'8').replace(/Z/g,'2'):m);
+const numFix=t=>t.replace(/[0-9OoQDIl|SBZ][0-9OoQDIl|SBZ.,]{3,}/g,m=>/[0-9.,]/.test(m)&&(m.match(/[0-9OoQD]/g)||[]).length>=m.replace(/[.,]/g,'').length*0.6?m.replace(/[OoQD]/g,'0').replace(/[Il|]/g,'1').replace(/S/g,'5').replace(/B/g,'8').replace(/Z/g,'2'):m);
 const lineVars=t0=>{const t=t0+'\n'+numFix(t0),out=[t];t.split(/\n/).forEach(L=>{const g=L.match(/\d[\d.,]*/g)||[];if(!g.length)return;const r=[...g].reverse();out.push(g.join(''),r.join(''),g.join(' '),r.join(' '),...g.map(x=>[...x].reverse().join('')),[...g.join('')].reverse().join(''))});return out};
 const rcCheck=(text,{txn,amt,acc,holder})=>{const t=enDig(text),bad=[],V=lineVars(t);
  if(t.replace(/\s/g,'').length<25||!/\d{4}/.test(t.replace(/[,\s]/g,'')))return {unclear:true,bad};
