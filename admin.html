@@ -260,13 +260,13 @@ const V={};
 document.addEventListener('click',e=>{if(e.target.closest('[data-review]'))dFilter.st='review'});
 V.overview=async()=>{
  const seeDon=['admin','manager','finance','officer'].includes(RL);
- const [d,r,a,f,mm]=await Promise.all([seeDon?sb.from('donations').select('amount,status,created_at,receipt_at'):Promise.resolve({data:[]}),
+ const [d,r,a,f,mm]=await Promise.all([seeDon?sb.from('donations').select('amount,status,created_at,receipt_at,method'):Promise.resolve({data:[]}),
   sb.from('registration_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('aid_requests').select('id',{count:'exact',head:true}).eq('status','new'),
   sb.from('families').select('id',{count:'exact',head:true}).eq('status','active'),
   sb.from('messages').select('id',{count:'exact',head:true}).eq('status','new')]);
  const ds=d.error?[]:d.data||[],m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
- const rev=ds.filter(x=>x.status==='pledged'&&x.receipt_at&&x.rv_status!=='rejected'),pend=ds.filter(x=>x.status==='pledged'),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
+ const rev=ds.filter(x=>x.status==='pledged'&&x.receipt_at&&x.rv_status!=='rejected'),pend=ds.filter(x=>x.status==='pledged'&&!incD(x)),month=ds.filter(x=>['confirmed','spent'].includes(x.status)&&new Date(x.created_at)>=m0);
  const sum=a=>a.reduce((s,x)=>s+ +x.amount,0);
  let pwSet=false;try{pwSet=localStorage.getItem('admPw')==='1'}catch(_){}
  M(`<div class="phead"><h2>نظرة عامة</h2></div>
@@ -288,6 +288,8 @@ V.overview=async()=>{
 
 /* التبرعات */
 let dFilter={st:'',q:''};
+/* تعهد بتحويل بنكي لم يُقبل له إشعار بعد: لا يظهر في قائمة التحقق */
+const incD=x=>x.status==='pledged'&&x.method==='bank'&&!x.receipt_at;
 const canVer=()=>['admin','finance','manager'].includes(RL),canDiff=()=>['admin','manager'].includes(RL);
 const ntx=t=>String(t||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase();
 const stCell=x=>{const pend=x.status==='pledged';
@@ -349,7 +351,8 @@ V.donations=async()=>{
  const rows=ok(await sb.from('donations').select('*,donation_uses(id,amount,note,spent_on)').order('created_at',{ascending:false}).limit(1000));
  const draw=()=>{const q=dFilter.q.trim().toLowerCase();
   const tx={};rows.forEach(x=>{if(x.txn_no&&x.status!=='cancelled'&&!(x.status==='pledged'&&x.rv_status==='rejected')){const k=x.txn_no.replace(/\s/g,'');tx[k]=(tx[k]||0)+1}});
-  const list=rows.filter(x=>(!dFilter.st||(dFilter.st==='review'?x.status==='pledged'&&x.receipt_at&&x.rv_status!=='rejected':dFilter.st==='rejected'?x.status==='pledged'&&x.rv_status==='rejected':x.status===dFilter.st))&&(!q||[x.ref,x.phone,x.donor_name,x.email,x.txn_no].some(v=>String(v||'').toLowerCase().includes(q))));
+  const nInc=rows.filter(incD).length;
+  const list=rows.filter(x=>(dFilter.st==='incomplete'?incD(x):!incD(x)&&(!dFilter.st||(dFilter.st==='review'?x.status==='pledged'&&x.receipt_at&&x.rv_status!=='rejected':dFilter.st==='rejected'?x.status==='pledged'&&x.rv_status==='rejected':x.status===dFilter.st)))&&(!q||[x.ref,x.phone,x.donor_name,x.email,x.txn_no].some(v=>String(v||'').toLowerCase().includes(q))));
   $('dTable').innerHTML=list.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>المرجع</th><th>المتبرع</th><th>الوجهة</th><th>المبلغ</th><th>إشعار الدفع</th><th>الحالة</th><th>المصروف منه</th><th></th></tr></thead><tbody>
   ${list.map(x=>{const used=(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0);return `<tr>
    <td>${fmtD(x.created_at)}</td><td dir="ltr" style="text-align:end"><b>${esc(x.ref)}</b></td>
@@ -359,9 +362,10 @@ V.donations=async()=>{
    <td>${stCell(x)}</td>
    <td>${used?sdg(used):'—'}</td>
    <td><button class="btn ghost sm" data-use="${x.id}">الصرف</button> <button class="btn ghost sm" data-ed="${x.id}">تعديل</button> <button class="btn ghost sm" data-lg="${x.id}">السجل</button></td></tr>`}).join('')}</tbody></table>`
-   :'<div class="empty">لا توجد تبرعات مطابقة.</div>'};
+   :'<div class="empty">لا توجد تبرعات مطابقة.</div>';
+  if(nInc&&dFilter.st!=='incomplete')$('dTable').insertAdjacentHTML('beforeend',`<p class="note" style="margin:12px 0 0">أُخفيت ${ar(nInc)} من التعهدات بتحويل بنكي لم يُرسل لها إشعار مقبول، لأنها لا تحتاج تحققاً. <button class="btn ghost sm" type="button" data-showinc>عرضها</button></p>`)};
  M(`<div class="phead"><h2>التبرعات</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${xbtn}<button class="btn gold" id="dAdd">+ تسجيل تبرع يدوياً</button></div></div>
- <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt"><option value="">كل الحالات</option><option value="review"${dFilter.st==='review'?' selected':''}>إشعارات تنتظر المطابقة</option><option value="rejected"${dFilter.st==='rejected'?' selected':''}>إشعارات مرفوضة</option>${opts(DST,dFilter.st)}</select></div>
+ <div class="tools"><input id="dQ" type="search" placeholder="ابحث بالرقم المرجعي أو الهاتف أو الاسم" value="${esc(dFilter.q)}"><select id="dSt"><option value="">كل الحالات</option><option value="review"${dFilter.st==='review'?' selected':''}>إشعارات تنتظر المطابقة</option><option value="rejected"${dFilter.st==='rejected'?' selected':''}>إشعارات مرفوضة</option>${opts(DST,dFilter.st)}<option value="incomplete"${dFilter.st==='incomplete'?' selected':''}>تعهدات لم يُرسل لها إشعار مقبول</option></select></div>
  <div class="card scroll" id="dTable"></div><p class="note">الحالات: «بانتظار الاستلام» عند التسجيل من الموقع ← «استُلم» بعد المطابقة فقط: اضغط «مطابقة وتأكيد»، واكتب رقم العملية والمبلغ من كشف الحساب البنكي، فلا يُفعَّل التأكيد إلا إذا تطابقت كل البيانات ← «صُرف» بعد صرفه كاملاً. المبالغ المستلمة والمصروفة فقط تُحسب في أشرطة التقدم على الموقع. وإن كان للمتبرع بريد، تصله رسالة تلقائية عند تغيير الحالة إلى «استُلم» ثم «صُرف»، فسجّل تفاصيل الصرف قبل تغيير الحالة إلى «صُرف».</p>`);
  draw();
  $('xls').onclick=()=>exportCSV('التبرعات',[['التاريخ',x=>(x.created_at||'').slice(0,10)],['الرقم المرجعي',x=>x.ref],['المتبرع',x=>x.donor_name],['الهاتف',x=>x.phone],['البريد',x=>x.email],['الوجهة',x=>campName(x.campaign_id)],['المبلغ',x=>x.amount],['طريقة الدفع',x=>METH[x.method]||x.method],['الحالة',x=>DST[x.status]||x.status],['المصروف منه',x=>(x.donation_uses||[]).reduce((s,u)=>s+ +u.amount,0)],['أين صُرف',x=>(x.donation_uses||[]).map(u=>u.note).join(' | ')]],rows);
@@ -373,6 +377,7 @@ V.donations=async()=>{
  $('dTable').onchange=async e=>{const s=e.target.closest('[data-st]');if(!s)return;
   try{ok(await sb.from('donations').update({status:s.value}).eq('id',s.dataset.st));const x=rows.find(r=>r.id===s.dataset.st);x.status=s.value;toast('حُدّثت الحالة: '+DST[s.value]+(x.email&&['confirmed','spent'].includes(s.value)?' — وأُرسلت رسالة للمتبرع':''));counts()}catch(err){fail(err,'تحديث الحالة')}};
  $('dTable').onclick=async e=>{
+  if(e.target.closest('[data-showinc]')){dFilter.st='incomplete';$('dSt').value='incomplete';draw();return}
   const mt=e.target.closest('[data-mt]');if(mt){await matchDlg(rows.find(r=>r.id===mt.dataset.mt),rows,()=>V.donations());return}
   const lg=e.target.closest('[data-lg]');if(lg){const x=rows.find(r=>r.id===lg.dataset.lg);let log=[];try{log=ok(await sb.from('donation_log').select('*').eq('donation_id',x.id).order('at'))}catch(err){return fail(err,'تحميل السجل')}
    const LA={receipt:'أرسل المتبرع الإشعار',confirm:'أُكِّد الاستلام',reject:'رُفض الإشعار',unconfirm:'أُلغي التأكيد',ocr_fail:'رفض الموقع إشعاراً لم يطابق الصورة'};
