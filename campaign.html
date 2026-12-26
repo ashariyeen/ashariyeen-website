@@ -37,6 +37,7 @@ section p,section li,.need span,footer p{text-align:justify;text-justify:inter-w
 @media(max-width:480px){section p,section li,.need span,footer p{text-align:justify;text-align-last:start}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.offbox{padding:12px 14px;border-radius:12px;background:#f4f1e8;border:1px dashed #cdbf96;text-align:start}.offbox b{display:flex;align-items:center;gap:7px;color:#7a5a12;font-size:16px}.offbox svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;flex:none}.offbox p{margin:6px 0 0;color:var(--mute,#666);font-size:14.5px;line-height:1.8}
 </style>
 <style>
 .ico{width:44px;height:44px;border-radius:12px;background:var(--gl);color:var(--g);display:grid;place-items:center;flex:none}
@@ -142,6 +143,7 @@ main section{padding:26px 0 34px}
 <script>document.querySelectorAll('[data-goback]').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
+const CL={closed_label:'التبرع متوقف حالياً',closed_urgent:'اكتمل استقبال التبرعات لهذه الحالة في الوقت الحالي. جزى الله كل من ساهم خيراً، ويمكنك التبرع لحالة أخرى أو حيث الحاجة أشد.',closed_project:'باب التبرع لهذا المشروع مغلق في الوقت الحالي، وسيُفتح من جديد في موعده إن شاء الله. يمكنك المساهمة في مشروع آخر أو حيث الحاجة أشد.'};
 {
 const SB_URL='https://gqhiwgutbkbmfmpblvfi.supabase.co',SB_KEY='sb_publishable_tSadFXAQo_5G7SZOfC6gyQ_ErDmuExB';
 const $=id=>document.getElementById(id);
@@ -186,8 +188,8 @@ const id=new URLSearchParams(location.search).get('c')||(location.pathname.match
 const site='https://ashariyeen.com';
 (async()=>{let c,tot={},seasons=[],all=[],imp=null,sb;
  try{sb=window.supabase?.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});if(!sb)throw new Error('no client');
-  const [a,t,s,im]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_content').select('key,value').eq('key','seasons'),sb.rpc('campaign_impact',{p_id:id}).then(r=>r,()=>({}))]);if(im&&!im.error)imp=im.data;
-  if(a.error)throw a.error;all=(a.data||[]).filter(x=>!['deduct','general'].includes(x.kind));c=all.find(x=>x.id===id);(t.data||[]).forEach(r=>tot[r.campaign_id]=+r.raised);seasons=(s.data||[]).find(r=>r.key==='seasons')?.value||[];if(!Array.isArray(seasons))seasons=[]}
+  const [a,t,s,im]=await Promise.all([sb.from('campaigns').select('*').eq('active',true).order('sort'),sb.rpc('campaign_totals'),sb.from('site_content').select('key,value').in('key',['seasons','closed_label','closed_urgent','closed_project']),sb.rpc('campaign_impact',{p_id:id}).then(r=>r,()=>({}))]);if(im&&!im.error)imp=im.data;
+  if(a.error)throw a.error;all=(a.data||[]).filter(x=>!['deduct','general'].includes(x.kind));c=all.find(x=>x.id===id);(t.data||[]).forEach(r=>tot[r.campaign_id]=+r.raised);seasons=(s.data||[]).find(r=>r.key==='seasons')?.value||[];(s.data||[]).forEach(r=>{if(/^closed_/.test(r.key)&&typeof r.value==='string'&&r.value.trim())CL[r.key]=r.value});if(!Array.isArray(seasons))seasons=[]}
  catch(err){console.warn(err);$('view').innerHTML='<div class="card"><p class="note">تعذر التحميل الآن. حاول مرة أخرى.</p></div>';return}
  if(!c){$('view').innerHTML='<div class="card"><p>هذه الحملة غير متاحة الآن.</p><p><a class="btn" href="index.html#projects">تصفّح المشاريع المفتوحة</a></p></div>';return}
  document.title=lat(c.title)+' — منظمة الأشعريين';
@@ -207,9 +209,9 @@ const site='https://ashariyeen.com';
  <div class="cwrap"><div class="ch">${c.chip||c.code?`<span class="chip">${esc(c.kind==='urgent'?'عاجل'+(c.code?' · '+c.code:''):c.chip)}</span>`:''}<h1>${esc(c.title)}</h1><p>${esc(c.description||'')}</p>
   ${g?`<div class="bar"><i style="width:${p}%"></i></div><div class="nums"><span>جُمع <b style="color:#fff">${sdg(got)}</b></span><span>الهدف ${sdg(g)} · <b style="color:#e2a227"><bdi dir="ltr">${ar(p)}%</bdi></b></span></div>`:`<p style="margin-top:14px">جُمع حتى الآن: <b style="color:#e2a227">${sdg(got)}</b></p>`}
   ${sea?`<div class="cd" id="cd" data-d="${esc(sea.d)}"></div>`:''}</div>
- <div class="card give"><h2>ساهم الآن</h2><div class="amts">${am.map(([v,l])=>`<a href="${donate(v)}"><b>${ar(v)}</b><small>${esc(l)||'ج.س'}</small></a>`).join('')}</div>
+ <div class="card give">${c.open===false?`<div class="offbox" role="note"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(CL.closed_label)}</b><p>${esc(String(c.closed_note||'').trim()||(c.kind==='urgent'?CL.closed_urgent:CL.closed_project))}</p></div><a class="btn ghost" style="width:100%;margin-top:12px" href="index.html#give">تصفّح الحالات والمشاريع المفتوحة</a>`:`<h2>ساهم الآن</h2><div class="amts">${am.map(([v,l])=>`<a href="${donate(v)}"><b>${ar(v)}</b><small>${esc(l)||'ج.س'}</small></a>`).join('')}</div>
   <a class="btn gold" style="width:100%" href="${donate()}">تبرّع بمبلغ آخر</a>
-  <p class="note" style="margin:10px 0 0">يُسجَّل تبرعك برقم مرجعي، وتتابع أين صُرف من حسابك في الموقع.</p>
+  <p class="note" style="margin:10px 0 0">تتابع أين صُرف تبرعك من حسابك في الموقع.</p>`}
   <div class="shr"><a href="https://wa.me/?text=${txt}" target="_blank" rel="noopener" style="color:#1f9d55">واتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}" target="_blank" rel="noopener" style="color:#1877f2">فيسبوك</a><a href="https://x.com/intent/post?text=${txt}" target="_blank" rel="noopener">إكس</a><button type="button" id="cpy">نسخ الرابط</button></div></div></div>
  ${imp?detail(imp,got,g):''}
  ${all.length>1?`<h2 style="font-size:20px;margin:22px 0 0">حملات أخرى</h2><div class="others">${all.filter(x=>x.id!==c.id).slice(0,6).map(x=>{const r=pct(tot[x.id]||0,+x.goal||0);return `<a href="campaign.html?c=${encodeURIComponent(x.id)}"><div class="card"><b>${esc(x.title)}</b>${+x.goal?`<div class="bar" style="height:6px"><i style="width:${r}%"></i></div><small>${sdg(tot[x.id]||0)} من ${sdg(x.goal)}</small>`:`<small>${esc(x.chip||'')}</small>`}</div></a>`}).join('')}</div>`:''}`;
