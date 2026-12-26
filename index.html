@@ -1587,7 +1587,7 @@ const lineVars=t=>{const out=[t];t.split(/\n/).forEach(L=>{const g=L.match(/\d[\
 const rcCheck=(text,{txn,amt,acc,holder})=>{const t=enDig(text),bad=[],V=lineVars(t);
  if(t.replace(/\s/g,'').length<25||!/\d{4}/.test(t.replace(/[,\s]/g,'')))return {unclear:true,bad};
  const T=flatTx(txn);if(T.length<4||!V.some(v=>flatTx(v).includes(T)))bad.push('txn');
- const nums=[];V.flatMap(v=>v.match(/\d[\d,.\s]*\d|\d/g)||[]).forEach(m=>{const a=m.replace(/\s/g,'');const v=[a.replace(/,/g,''),a.replace(/[.,](?=\d{3}(\D|$))/g,'').replace(/,/g,'')];v.forEach(x=>{const n=parseFloat(x);if(!isNaN(n))nums.push(n)})});
+ const nums=[];V.flatMap(v=>v.match(/\d[\d,. \t]*\d|\d/g)||[]).forEach(m=>{const a=m.replace(/\s/g,'');const v=[a.replace(/,/g,''),a.replace(/[.,](?=\d{3}(\D|$))/g,'').replace(/,/g,'')];v.forEach(x=>{const n=parseFloat(x);if(!isNaN(n))nums.push(n)})});
  if(!nums.some(n=>Math.abs(n-amt)<0.5))bad.push('amt');
  const A=String(acc||'').replace(/\D/g,''),dig=t.replace(/[\s,.\-*:]/g,'');
  let rec=A.length>=5?(dig.includes(A)||V.some(v=>v.replace(/\D/g,'').includes(A))):false;
@@ -1625,8 +1625,8 @@ function rcptForm(box,ref,phone,onDone,amt,payer,why){
   if(ocr==='read'&&(r.unclear||r.bad.length)){try{otext+='\n'+await withTimeout(ocrRead(f,'ara'),45000);r=rcCheck(otext,opt)}catch(e){console.warn('ocr ara',e)}}
   if(ocr==='read'){
    if(r.unclear){tries++;if(tries<2){b.disabled=false;return say('لم نستطع قراءة صورة الإشعار. ارفع لقطة شاشة أوضح للإشعار كاملاً، دون قص أو تصوير للشاشة بكاميرا أخرى.',1)}ocr='unclear'}
-   else if(r.bad.length){b.disabled=false;return say('لم يُرسل الإشعار: '+r.bad.map(k=>BADMSG[k]).join('، و')+'. راجع ما كتبته أو ارفع الإشعار الصحيح. وإن كنت متأكداً، فتواصل معنا.',1)}
-   else ocr='matched'}
+   else if(r.bad.includes('txn')){b.disabled=false;return say('لم يُرسل الإشعار: '+r.bad.map(k=>BADMSG[k]).join('، و')+'. راجع ما كتبته أو ارفع الإشعار الصحيح. وإن كنت متأكداً، فتواصل معنا.',1)}
+   else ocr=r.bad.length?'partial':'matched'}
   say('جارٍ رفع الإشعار…');
   try{const hash=await fHash(f),body=await shrinkImg(f),ext=body!==f?'jpg':((f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg');
    const path=`${String(ref).toUpperCase()}/${crypto.randomUUID?crypto.randomUUID():Date.now()}.${ext}`;
