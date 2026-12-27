@@ -885,7 +885,9 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
  <p class="draftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg> تُحفظ بياناتك تلقائياً على هذا الجهاز. وبعد اختيار كل مستند اضغط زر الحفظ بجانبه، فلا يضيع إن خرجت من الموقع وعدت لاحقاً. جميع الخانات إلزامية ما عدا الملاحظات.</p>
  <fieldset><legend>بيانات الأب المتوفى</legend>
   <div class="frow3"><div><label for="fDec">اسم المتوفى رباعياً</label><input id="fDec" required autocomplete="off"></div>
-  <div><label for="fDeath">تاريخ الوفاة</label><input id="fDeath" type="date" required></div>
+  <div><label for="fDecNid">الرقم الوطني للمتوفى</label><input id="fDecNid" required inputmode="numeric" dir="ltr" autocomplete="off" data-nid><small class="fst" id="st_fDecNid"></small></div>
+  <div><label for="fDeath">تاريخ الوفاة</label><input id="fDeath" type="date" required></div></div>
+  <div class="frow3">
   <div><label for="fCert">شهادة الوفاة (صورة أو PDF)</label><div class="fup"><input id="fCert" type="file" accept="image/*,application/pdf" data-doc><button class="fsave" type="button" data-save="fCert" title="احفظ المستند الآن" aria-label="حفظ شهادة الوفاة (صورة أو PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button></div><small class="fst" id="st_fCert"></small></div></div>
  </fieldset>
  <fieldset><legend>بيانات الأسرة</legend>
@@ -895,6 +897,8 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
   <div class="frow3"><div><label for="fState">الولاية</label><select id="fState" required><option value="">اختر الولاية</option></select></div>
   <div><label for="fLocal">المحلية</label><select id="fLocal" required disabled><option value="">اختر الولاية أولاً</option></select><input id="fLocalX" hidden placeholder="اكتب اسم المحلية" style="margin-top:8px"></div>
   <div><label for="fHood">الحي</label><input id="fHood" required autocomplete="address-level3" placeholder="مثل: الداخلة"></div></div>
+  <div class="frow3"><div><label for="fWidNid">الرقم الوطني للأرملة / ولي الأمر</label><input id="fWidNid" required inputmode="numeric" dir="ltr" autocomplete="off" data-nid><small class="fst" id="st_fWidNid"></small></div>
+  <div><label for="fWidDoc">صورة الرقم الوطني للأرملة / ولي الأمر</label><div class="fup"><input id="fWidDoc" type="file" accept="image/*,application/pdf" data-doc><button class="fsave" type="button" data-save="fWidDoc" title="احفظ المستند الآن" aria-label="حفظ صورة الرقم الوطني للأرملة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button></div><small class="fst" id="st_fWidDoc"></small></div></div>
   <div class="frow3"><div><label for="fCount">عدد الأبناء</label><select id="fCount" required></select></div>
   <div class="wide2"><label for="fNotes">ملاحظات (اختياري)</label><input id="fNotes"></div></div>
  </fieldset>
@@ -1409,7 +1413,7 @@ fillStates();
 $('fState').addEventListener('change',()=>{fillLocal();draft.v.fLocal='';saveDraft()});
 $('fLocal').addEventListener('change',lxSync);
 const famFields=()=>[...$('famForm').querySelectorAll('input:not([type=file]):not([type=checkbox]):not(.hp),select')].filter(x=>x.id);
-const docName=fid=>fid==='fCert'?'death-certificate':`child-${+fid.slice(2)+1}-id`;
+const docName=fid=>fid==='fCert'?'death-certificate':fid==='fWidDoc'?'widow-id':`child-${+fid.slice(2)+1}-id`;
 const showDoc=fid=>{const st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`);if(!st)return;const d=draft.f[fid];
  st.classList.remove('bad');st.textContent=d?`✓ محفوظ: ${d.name}`:'';b?.classList.toggle('saved',!!d)};
 const restoreDraft=()=>{if(draft.v.fArea&&!draft.v.fHood){draft.v.fHood=draft.v.fArea;delete draft.v.fArea}if(draft.v.fCount){$('fCount').value=draft.v.fCount;drawKids()}
@@ -1419,7 +1423,19 @@ $('famForm').addEventListener('change',e=>{const x=e.target;if(x.id==='fCount'){
  if(x.matches('[data-doc]')){const st=$('st_'+x.id),f=x.files[0];if(f&&!draft.f[x.id]){st.classList.remove('bad');st.textContent='اضغط زر الحفظ بجانبه لحفظ المستند'}}});
 const upFile=async(file,path)=>{const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
  const {error}=await sb.storage.from('family-docs').upload(`${path}.${ext}`,file,{contentType:file.type||'application/octet-stream',upsert:false});if(error)throw error;return `${path}.${ext}`};
-const saveDoc=async fid=>{const inp=$(fid),st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`),f=inp?.files[0];
+/* الرقم الوطني: يُفحص قبل رفع أي مستند حتى لا تُسجَّل أسرة مرتين */
+const nidOf=id=>String($(id).value).replace(/[\u0660-\u0669]/g,c=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c)).replace(/[\u06f0-\u06f9]/g,c=>'\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.indexOf(c)).replace(/\D/g,'');
+let nidKey='',nidRes=null;
+const NIDMSG={dec:'هذا الرقم الوطني للمتوفى مسجل في طلب سابق، فلا يمكن تسجيل الأسرة مرة أخرى. لمتابعة طلبكم السابق تواصلوا مع المنظمة.',wid:'هذا الرقم الوطني للأرملة مسجل في طلب سابق، فلا يمكن تسجيل الأسرة مرة أخرى. لمتابعة طلبكم السابق تواصلوا مع المنظمة.'};
+const nidCheck=async()=>{const d=nidOf('fDecNid'),w=nidOf('fWidNid');
+ ['fDecNid','fWidNid'].forEach(k=>{const st=$('st_'+k);st.textContent='';st.classList.remove('bad')});
+ if(d.length<5){const st=$('st_fDecNid');st.textContent='اكتب الرقم الوطني للمتوفى أولاً، ثم ارفع المستندات';st.classList.add('bad');return false}
+ if(!sb)return true;
+ const key=d+'|'+w;if(key!==nidKey){const {data,error}=await sb.rpc('check_family_nid',{p_dec:d,p_wid:w||null});if(error){console.warn(error);return true}nidKey=key;nidRes=data||null}
+ if(nidRes){const k=nidRes==='dec'?'fDecNid':'fWidNid',st=$('st_'+k);st.textContent=NIDMSG[nidRes];st.classList.add('bad');$(k).scrollIntoView({block:'center'});return false}
+ return true};
+document.querySelectorAll('#famForm [data-nid]').forEach(x=>x.addEventListener('change',()=>{if(nidOf('fDecNid').length>=5)nidCheck()}));
+const saveDoc=async fid=>{if(!await nidCheck())return false;const inp=$(fid),st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`),f=inp?.files[0];
  const bad=t=>{st.textContent=t;st.classList.add('bad')};
  if(!f){if(draft.f[fid]){showDoc(fid);return true}bad('اختر المستند أولاً');return false}
  if(f.size>MAXF){bad('الملف أكبر من 5 ميغابايت. صوّر المستند بدقة أقل.');return false}
@@ -1435,22 +1451,23 @@ const codeBox=(code,phone)=>`<div class="fcode"><span>رقم ملف أسرتكم
  <p>احتفظوا بهذا الرقم: به تتابعون طلبكم وملفكم، وتستلمون به الكفالة وسلة رمضان والكسوة. صوّروا هذه الرسالة أو أرسلوها لأنفسكم.</p>
  <a class="btn" href="https://wa.me/?text=${encodeURIComponent('رقم ملف أسرتي لدى منظمة الأشعريين: '+code+'\nللمتابعة: '+siteUrl()+'/family.html#track')}" target="_blank" rel="noopener">احفظ الرقم في واتساب</a></div>`;
 $('famForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('fOk'),msg=t=>{ok.style.display='block';ok.textContent=t};if(bot(e.target))return msg('تم استلام طلبكم.');
- const n=+$('fCount').value,docs=['fCert',...Array.from({length:n},(_,i)=>'kF'+i)];
+ const n=+$('fCount').value,docs=['fCert','fWidDoc',...Array.from({length:n},(_,i)=>'kF'+i)];
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
  try{
-  for(const fid of docs){if(!draft.f[fid]&&!$(fid).files[0]){$(fid).scrollIntoView({block:'center'});const st=$('st_'+fid);st.textContent=fid==='fCert'?'شهادة الوفاة إلزامية':'صورة الرقم الوطني إلزامية';st.classList.add('bad');return msg('أكمل المستندات المطلوبة المعلَّمة بالأحمر.')}}
+  for(const fid of docs){if(!draft.f[fid]&&!$(fid).files[0]){$(fid).scrollIntoView({block:'center'});const st=$('st_'+fid);st.textContent=fid==='fCert'?'شهادة الوفاة إلزامية':fid==='fWidDoc'?'صورة الرقم الوطني للأرملة إلزامية':'صورة الرقم الوطني إلزامية';st.classList.add('bad');return msg('أكمل المستندات المطلوبة المعلَّمة بالأحمر.')}}
+  if(!await nidCheck())return msg('لا يمكن إرسال الطلب: الرقم الوطني مسجل في طلب سابق.');
   if(!sb)return msg('نسخة تجريبية: لم يُرسل الطلب.');
   for(const fid of docs)if(!draft.f[fid]){msg('جارٍ حفظ المستندات…');if(!await saveDoc(fid))return msg('تعذر حفظ أحد المستندات. حاول مرة أخرى.')}
   const kids=Array.from({length:n},(_,i)=>({name:$('kN'+i).value.trim(),nid:$('kI'+i).value.trim(),dob:$('kD'+i).value,gender:$('kG'+i).value,doc:draft.f['kF'+i].path}));
   msg('جارٍ إرسال الطلب…');
   const row={id:draft.id,guardian_name:$('fWid').value.trim(),phone:$('fPhone').value.trim(),area:[$('fState').value,$('fLocal').value==='other'?$('fLocalX').value.trim():$('fLocal').value,$('fHood').value.trim()].join(' - '),orphan_count:n,need:$('fNeed').value,notes:$('fNotes').value.trim()||null,
-   deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:draft.f.fCert.path,children:kids};
+   deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:draft.f.fCert.path,children:kids,deceased_nid:nidOf('fDecNid'),widow_nid:nidOf('fWidNid'),widow_id_path:draft.f.fWidDoc.path};
   const {error}=await sb.from('registration_requests').insert(row);if(error)throw error;
   const {data:code}=await sb.rpc('my_reg_code',{p_id:row.id,p_phone:row.phone});
   ok.style.display='block';ok.innerHTML=`تم استلام طلبكم. سيتصل بكم الباحث الاجتماعي على الرقم <bdi dir="ltr">${esc(row.phone)}</bdi>، فاحتفظوا بأصول المستندات لإحضارها إلى المقر.${code?codeBox(code,row.phone):''}`;
   try{localStorage.setItem('famLast',JSON.stringify({code,phone:row.phone}))}catch(_){}
   draft={id:rid(),v:{},f:{}};saveDraft();e.target.reset();drawKids();restoreDraft();
- }catch(err){console.warn(err);msg(/limit/i.test(err?.message||'')?'وصلنا عدد كافٍ من الطلبات بهذا الرقم اليوم. سنتواصل معكم، أو راجعوا مقر المنظمة.':/duplicate|unique/i.test(err?.message||'')?'هذا الطلب أُرسل من قبل. لبدء طلب جديد اضغط «مسح البيانات والبدء من جديد».':'تعذر إرسال الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو قدّم الطلب في مقر المنظمة.')}finally{btn.disabled=false}});
+ }catch(err){console.warn(err);msg(/nid_dup_dec/.test(err?.message||'')?NIDMSG.dec:/nid_dup_wid/.test(err?.message||'')?NIDMSG.wid:/limit/i.test(err?.message||'')?'وصلنا عدد كافٍ من الطلبات بهذا الرقم اليوم. سنتواصل معكم، أو راجعوا مقر المنظمة.':/duplicate|unique/i.test(err?.message||'')?'هذا الطلب أُرسل من قبل. لبدء طلب جديد اضغط «مسح البيانات والبدء من جديد».':'تعذر إرسال الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو قدّم الطلب في مقر المنظمة.')}finally{btn.disabled=false}});
 
 /* التبويبات */
 const show=()=>{$('donorLogin').hidden=state.donor;$('donorIn').hidden=!state.donor;$('donorDash').style.display=state.donor?'block':'none'};

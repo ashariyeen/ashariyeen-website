@@ -885,7 +885,9 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
  <p class="draftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg> Your details are saved automatically on this device. After choosing each document, press the save button next to it so it is not lost if you leave and come back later. All fields are required except notes.</p>
  <fieldset><legend>Details of the late father</legend>
   <div class="frow3"><div><label for="fDec">Full name of the deceased (four names)</label><input id="fDec" required autocomplete="off"></div>
-  <div><label for="fDeath">Date of death</label><input id="fDeath" type="date" required></div>
+  <div><label for="fDecNid">National ID number of the deceased</label><input id="fDecNid" required inputmode="numeric" dir="ltr" autocomplete="off" data-nid><small class="fst" id="st_fDecNid"></small></div>
+  <div><label for="fDeath">Date of death</label><input id="fDeath" type="date" required></div></div>
+  <div class="frow3">
   <div><label for="fCert">Death certificate (image or PDF)</label><div class="fup"><input id="fCert" type="file" accept="image/*,application/pdf" data-doc><button class="fsave" type="button" data-save="fCert" title="Save the document now" aria-label="Save death certificate (image or PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button></div><small class="fst" id="st_fCert"></small></div></div>
  </fieldset>
  <fieldset><legend>Family details</legend>
@@ -895,6 +897,8 @@ dialog::backdrop{background:rgba(10,18,6,.6)}
   <div class="frow3"><div><label for="fState">State</label><select id="fState" required><option value="">Choose the state</option></select></div>
   <div><label for="fLocal">Locality</label><select id="fLocal" required disabled><option value="">Choose the state first</option></select><input id="fLocalX" hidden placeholder="Type the locality name" style="margin-top:8px"></div>
   <div><label for="fHood">Neighborhood</label><input id="fHood" required autocomplete="address-level3" placeholder="e.g. Al-Dakhla"></div></div>
+  <div class="frow3"><div><label for="fWidNid">National ID number of the widow / guardian</label><input id="fWidNid" required inputmode="numeric" dir="ltr" autocomplete="off" data-nid><small class="fst" id="st_fWidNid"></small></div>
+  <div><label for="fWidDoc">Copy of the widow’s / guardian’s national ID</label><div class="fup"><input id="fWidDoc" type="file" accept="image/*,application/pdf" data-doc><button class="fsave" type="button" data-save="fWidDoc" title="Save the document now" aria-label="Save the widow’s national ID copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button></div><small class="fst" id="st_fWidDoc"></small></div></div>
   <div class="frow3"><div><label for="fCount">Number of children</label><select id="fCount" required></select></div>
   <div class="wide2"><label for="fNotes">Notes (optional)</label><input id="fNotes"></div></div>
  </fieldset>
@@ -1415,7 +1419,7 @@ fillStates();
 $('fState').addEventListener('change',()=>{fillLocal();draft.v.fLocal='';saveDraft()});
 $('fLocal').addEventListener('change',lxSync);
 const famFields=()=>[...$('famForm').querySelectorAll('input:not([type=file]):not([type=checkbox]):not(.hp),select')].filter(x=>x.id);
-const docName=fid=>fid==='fCert'?'death-certificate':`child-${+fid.slice(2)+1}-id`;
+const docName=fid=>fid==='fCert'?'death-certificate':fid==='fWidDoc'?'widow-id':`child-${+fid.slice(2)+1}-id`;
 const showDoc=fid=>{const st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`);if(!st)return;const d=draft.f[fid];
  st.classList.remove('bad');st.textContent=d?`✓ Saved: ${d.name}`:'';b?.classList.toggle('saved',!!d)};
 const restoreDraft=()=>{if(draft.v.fArea&&!draft.v.fHood){draft.v.fHood=draft.v.fArea;delete draft.v.fArea}if(draft.v.fCount){$('fCount').value=draft.v.fCount;drawKids()}
@@ -1425,7 +1429,19 @@ $('famForm').addEventListener('change',e=>{const x=e.target;if(x.id==='fCount'){
  if(x.matches('[data-doc]')){const st=$('st_'+x.id),f=x.files[0];if(f&&!draft.f[x.id]){st.classList.remove('bad');st.textContent='Press the save button next to it to save the document'}}});
 const upFile=async(file,path)=>{const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
  const {error}=await sb.storage.from('family-docs').upload(`${path}.${ext}`,file,{contentType:file.type||'application/octet-stream',upsert:false});if(error)throw error;return `${path}.${ext}`};
-const saveDoc=async fid=>{const inp=$(fid),st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`),f=inp?.files[0];
+/* National ID number: يُفحص قبل رفع أي مستند حتى لا تُسجَّل أسرة مرتين */
+const nidOf=id=>String($(id).value).replace(/[\u0660-\u0669]/g,c=>'\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(c)).replace(/[\u06f0-\u06f9]/g,c=>'\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.indexOf(c)).replace(/\D/g,'');
+let nidKey='',nidRes=null;
+const NIDMSG={dec:'This national ID number of the deceased is already in an earlier request, so the family cannot be registered again. To follow up on your earlier request, contact the organization.',wid:'This national ID number of the widow is already in an earlier request, so the family cannot be registered again. To follow up on your earlier request, contact the organization.'};
+const nidCheck=async()=>{const d=nidOf('fDecNid'),w=nidOf('fWidNid');
+ ['fDecNid','fWidNid'].forEach(k=>{const st=$('st_'+k);st.textContent='';st.classList.remove('bad')});
+ if(d.length<5){const st=$('st_fDecNid');st.textContent='Enter the deceased’s national ID number first, then upload the documents';st.classList.add('bad');return false}
+ if(!sb)return true;
+ const key=d+'|'+w;if(key!==nidKey){const {data,error}=await sb.rpc('check_family_nid',{p_dec:d,p_wid:w||null});if(error){console.warn(error);return true}nidKey=key;nidRes=data||null}
+ if(nidRes){const k=nidRes==='dec'?'fDecNid':'fWidNid',st=$('st_'+k);st.textContent=NIDMSG[nidRes];st.classList.add('bad');$(k).scrollIntoView({block:'center'});return false}
+ return true};
+document.querySelectorAll('#famForm [data-nid]').forEach(x=>x.addEventListener('change',()=>{if(nidOf('fDecNid').length>=5)nidCheck()}));
+const saveDoc=async fid=>{if(!await nidCheck())return false;const inp=$(fid),st=$('st_'+fid),b=document.querySelector(`[data-save="${fid}"]`),f=inp?.files[0];
  const bad=t=>{st.textContent=t;st.classList.add('bad')};
  if(!f){if(draft.f[fid]){showDoc(fid);return true}bad('Choose the document first');return false}
  if(f.size>MAXF){bad('The file is larger than 5 MB. Photograph the document at a lower resolution.');return false}
@@ -1441,22 +1457,23 @@ const codeBox=(code,phone)=>`<div class="fcode"><span>Your family file number</s
  <p>Keep this number: you use it to follow your request and file, and to receive sponsorship, the Ramadan basket and clothing. Take a screenshot of this message or send it to yourself.</p>
  <a class="btn" href="https://wa.me/?text=${encodeURIComponent('My family file number at Al-Ash’ariyeen Organization:'+code+'\nTo follow up:'+siteUrl()+'/family.html#track')}" target="_blank" rel="noopener">Save the number on WhatsApp</a></div>`;
 $('famForm').addEventListener('submit',async e=>{e.preventDefault();const ok=$('fOk'),msg=t=>{ok.style.display='block';ok.textContent=t};if(bot(e.target))return msg('Your request was received.');
- const n=+$('fCount').value,docs=['fCert',...Array.from({length:n},(_,i)=>'kF'+i)];
+ const n=+$('fCount').value,docs=['fCert','fWidDoc',...Array.from({length:n},(_,i)=>'kF'+i)];
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
  try{
-  for(const fid of docs){if(!draft.f[fid]&&!$(fid).files[0]){$(fid).scrollIntoView({block:'center'});const st=$('st_'+fid);st.textContent=fid==='fCert'?'The death certificate is required':'The national ID photo is required';st.classList.add('bad');return msg('Complete the required documents marked in red.')}}
+  for(const fid of docs){if(!draft.f[fid]&&!$(fid).files[0]){$(fid).scrollIntoView({block:'center'});const st=$('st_'+fid);st.textContent=fid==='fCert'?'The death certificate is required':fid==='fWidDoc'?'The widow’s national ID copy is required':'The national ID photo is required';st.classList.add('bad');return msg('Complete the required documents marked in red.')}}
+  if(!await nidCheck())return msg('The request cannot be sent: the national ID number is in an earlier request.');
   if(!sb)return msg('Preview version: the request was not sent.');
   for(const fid of docs)if(!draft.f[fid]){msg('Saving documents…');if(!await saveDoc(fid))return msg('One of the documents could not be saved. Please try again.')}
   const kids=Array.from({length:n},(_,i)=>({name:$('kN'+i).value.trim(),nid:$('kI'+i).value.trim(),dob:$('kD'+i).value,gender:$('kG'+i).value,doc:draft.f['kF'+i].path}));
   msg('Submitting request…');
   const row={id:draft.id,guardian_name:$('fWid').value.trim(),phone:$('fPhone').value.trim(),area:[$('fState').value,$('fLocal').value==='other'?$('fLocalX').value.trim():$('fLocal').value,$('fHood').value.trim()].join(' - '),orphan_count:n,need:$('fNeed').value,notes:$('fNotes').value.trim()||null,
-   deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:draft.f.fCert.path,children:kids};
+   deceased_name:$('fDec').value.trim(),death_date:$('fDeath').value||null,death_cert_path:draft.f.fCert.path,children:kids,deceased_nid:nidOf('fDecNid'),widow_nid:nidOf('fWidNid'),widow_id_path:draft.f.fWidDoc.path};
   const {error}=await sb.from('registration_requests').insert(row);if(error)throw error;
   const {data:code}=await sb.rpc('my_reg_code',{p_id:row.id,p_phone:row.phone});
   ok.style.display='block';ok.innerHTML=`Your request was received. The social worker will call you at <bdi dir="ltr">${esc(row.phone)}</bdi>. Please keep the original documents to bring to the office.${code?codeBox(code,row.phone):''}`;
   try{localStorage.setItem('famLast',JSON.stringify({code,phone:row.phone}))}catch(_){}
   draft={id:rid(),v:{},f:{}};saveDraft();e.target.reset();drawKids();restoreDraft();
- }catch(err){console.warn(err);msg(/limit/i.test(err?.message||'')?'We have received enough requests from this number today. We will contact you, or please visit the organization’s office.':/duplicate|unique/i.test(err?.message||'')?'This request was already submitted. To start a new one, press “Clear the form and start over”.':'The request could not be sent right now. Check your connection and try again, or apply at the organization’s office.')}finally{btn.disabled=false}});
+ }catch(err){console.warn(err);msg(/nid_dup_dec/.test(err?.message||'')?NIDMSG.dec:/nid_dup_wid/.test(err?.message||'')?NIDMSG.wid:/limit/i.test(err?.message||'')?'We have received enough requests from this number today. We will contact you, or please visit the organization’s office.':/duplicate|unique/i.test(err?.message||'')?'This request was already submitted. To start a new one, press “Clear the form and start over”.':'The request could not be sent right now. Check your connection and try again, or apply at the organization’s office.')}finally{btn.disabled=false}});
 
 /* التبويبات */
 const show=()=>{$('donorLogin').hidden=state.donor;$('donorIn').hidden=!state.donor;$('donorDash').style.display=state.donor?'block':'none'};
